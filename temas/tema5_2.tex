@@ -1,0 +1,778 @@
+%=============================================================
+% PARTE II. TRANSISTOR DE EFECTO DE CAMPO METAL-ÓXIDO-SEMICONDUCTOR (MOSFET)
+%=============================================================
+\chapter*{Tema 5. Transistores. Parte II: Transistor de efecto de campo metal-óxido-semiconductor (MOSFET)}
+\setcounter{chapter}{5}
+\addcontentsline{toc}{chapter}{Tema 5. Transistores. Parte II: Transistor de efecto de campo metal-óxido-semiconductor (MOSFET)}
+
+%=============================================================
+% INTRODUCCIÓN
+%=============================================================
+\section*{Introducción}
+
+A diferencia del transistor bipolar (BJT), cuyo funcionamiento se basa en la inyección y difusión simultánea de portadores mayoritarios y minoritarios a través de dos uniones PN acopladas, los \textbf{transistores de efecto de campo} (FET, por sus siglas en inglés \textit{Field-Effect Transistor}) son dispositivos \textbf{unipolares}. En ellos, la corriente eléctrica está gobernada exclusivamente por el arrastre de portadores mayoritarios a través de un canal semiconductor cuya conductividad se modula mediante un campo eléctrico transversal aplicado desde un electrodo de control.
+
+\paragraph{Evolución histórica y dispositivos antecesores: JFET y MESFET}
+El principio del efecto de campo fue propuesto conceptualmente por Julius Edgar Lilienfeld en la década de 1920, planteando una estructura en la que una placa metálica superior (terminal $C$) modulaba mediante un campo eléctrico transversal la resistencia de una lámina semiconductora (como $\text{Cu}_2\text{S}$) situada entre dos contactos laterales ($A$ y $B$). Sin embargo, la elevada densidad de estados superficiales en la interfaz impedía modular eficazmente la conductividad del canal, lo que retrasó su realización práctica durante décadas y dio lugar al desarrollo previo de otras familias de transistores de efecto de campo:
+
+\begin{itemize}
+    \item \textbf{JFET (\textit{Junction Field-Effect Transistor} o transistor de efecto de campo de unión):} Utiliza una o dos uniones PN polarizadas en inversa para controlar la corriente. En un JFET de canal N, al aplicar una tensión negativa entre la puerta o rejilla ($G$) y la fuente ($S$), se ensanchan las zonas de vaciamiento de las regiones $P^+$ laterales. Este ensanchamiento estrecha la sección transversal efectiva del canal conductor neutro, aumentando su resistencia y reduciendo la corriente de electrones que circula desde la fuente ($S$) hacia el drenador ($D$) bajo la acción de una tensión $V_{DS}$.
+    
+    \item \textbf{MESFET (\textit{Metal-Semiconductor Field-Effect Transistor} o transistor de efecto de campo metal-semiconductor):} Sustituye la unión PN de control del JFET por una unión rectificadora metal-semiconductor (barrera Schottky) depositada directamente sobre el canal semiconductor (habitualmente GaAs tipo N crecido sobre un sustrato de GaAs semiaislante). Al polarizar en inversa el contacto Schottky de puerta ($G$), la zona de carga espacial penetra en el canal modulando su espesor efectivo. Gracias a la alta movilidad electrónica del GaAs y a la ausencia de almacenamiento de minoritarios, los MESFET destacan en aplicaciones de muy alta frecuencia y microondas.
+\end{itemize}
+
+\paragraph{Principio cualitativo de funcionamiento del MOSFET}
+El \textbf{MOSFET} (\textit{Metal-Oxide-Semiconductor Field-Effect Transistor}) representa la evolución definitiva del concepto original de efecto de campo al aislar eléctricamente el electrodo de control (puerta) del semiconductor mediante una delgada capa dieléctrica, típicamente dióxido de silicio ($\text{SiO}_2$).
+
+Desde el punto de vista estructural, el MOSFET es un dispositivo simétrico de \textbf{cuatro terminales}:
+\begin{enumerate}
+    \item \textbf{Fuente ($S$, \textit{Source}):} Terminal que suministra los portadores mayoritarios hacia el canal (región fuertemente dopada $N^+$ en un transistor de canal N).
+    \item \textbf{Drenador ($D$, \textit{Drain}):} Terminal que recoge los portadores procedentes del canal (segunda región $N^+$).
+    \item \textbf{Puerta ($G$, \textit{Gate}):} Electrodo de control separado del cuerpo semiconductor por el óxido aislante.
+    \item \textbf{Sustrato ($B$, \textit{Bulk} o \textit{Body}):} Cuerpo monocristalino sobre el que se fabrica el dispositivo (silicio tipo P en un MOSFET de canal N), habitualmente conectado a la tensión de referencia del circuito.
+\end{enumerate}
+
+La idea fundamental de funcionamiento consiste en \textbf{controlar la corriente longitudinal entre fuente y drenador ($I_D$) a través de la tensión aplicada al terminal de puerta ($V_{GS}$)}. En ausencia de tensión en la puerta, las regiones $N^+$ de fuente y drenador quedan aisladas entre sí por dos uniones PN enfrentadas a través del sustrato tipo P, impidiendo el paso de corriente. Al aplicar una tensión positiva suficiente en la puerta, el campo eléctrico transversal a través del óxido repele los huecos mayoritarios de la superficie del sustrato y atrae electrones, generando una fina capa conductora superficial denominada \textbf{canal de inversión} que conecta eléctricamente la fuente con el drenador. Debido a la presencia del óxido aislante, la corriente continua de puerta es prácticamente nula, lo que confiere al MOSFET una impedancia de entrada extremadamente elevada y un consumo estático mínimo.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_Introduccion.png}
+    \caption{Evolución conceptual y estructural de los transistores de efecto de campo: estructura primitiva propuesta por Lilienfeld, transistor de unión (JFET), transistor de barrera Schottky (MESFET) y transistor metal-óxido-semiconductor (MOSFET).}
+    \label{fig:t5_2_introduccion}
+\end{figure}
+
+\newpage
+%=============================================================
+% SECCIÓN: Estructura metal-óxido-semiconductor
+%=============================================================
+\section{Estructura metal-óxido-semiconductor}
+
+La \textbf{estructura metal-óxido-semiconductor (MOS)} constituye el bloque físico elemental sobre el que se asienta toda la tecnología de circuitos integrados actuales. Se trata de una estructura planar de dos terminales formada por el apilamiento de tres capas sucesivas:
+
+\begin{enumerate}
+    \item \textbf{Capa metálica de contacto (puerta):} Electrodo conductor superior (tradicionalmente aluminio o silicio policristalino fuertemente dopado) sobre el que se aplica la tensión externa de control.
+    \item \textbf{Óxido aislante:} Película dieléctrica sumamente delgada, caracterizada por su permitividad dieléctrica $\varepsilon_{\text{ox}}$ y su espesor $t_{\text{ox}}$ (típicamente $\text{SiO}_2$ o dieléctricos de alta permitividad). Esta capa actúa como barrera aislante que impide el transporte de carga continua entre el metal y el semiconductor, soportando el campo eléctrico transversal.
+    \item \textbf{Sustrato semiconductor:} Monocristal de silicio uniformemente impurificado (tipo P o tipo N) provisto en su cara posterior de un contacto óhmico metálico que actúa como segundo terminal de referencia.
+\end{enumerate}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.60\textwidth]{imagenes/tema5-2/T5-2_1.png}
+    \caption{Estructura básica de un condensador MOS.}
+    \label{fig:t5_2_1}
+\end{figure}
+
+El enorme interés tecnológico y físico de la estructura MOS radica fundamentalmente en dos aspectos:
+
+\begin{enumerate}
+    \item \textbf{Constituir el sistema de puerta de los transistores MOSFET:} Permite controlar electrostáticamente la densidad y el tipo de portadores libres en la superficie del semiconductor mediante efecto de campo, habilitando la creación y modulación del canal conductor entre fuente y drenador.
+    \item \textbf{Comportarse como un dispositivo con capacidad variable en función del voltaje aplicado (varactor MOS):} En un condensador convencional de placas plano-paralelas, la capacidad viene fijada exclusivamente por su geometría y dieléctrico ($C_{\text{ox}} = \varepsilon_{\text{ox}} A / t_{\text{ox}}$). En cambio, en la estructura MOS, la placa inferior es un semiconductor cuya distribución espacial de carga (acumulación, vaciamiento o inversión) se reorganiza al variar la polarización aplicada en la puerta. Esto equivale a modificar dinámicamente la distancia efectiva entre las armaduras del condensador, haciendo que su capacidad diferencial dependa directamente del voltaje aplicado.
+\end{enumerate}
+
+\paragraph{Aplicación ilustrativa: sintonización electrónica}
+Un ejemplo clásico de la utilidad de una capacidad variable lo encontramos en los circuitos sintonizadores de radiofrecuencia (circuitos resonantes $LC$). Antiguamente, para seleccionar distintas emisoras de radio era necesario utilizar condensadores variables mecánicos compuestos por conjuntos de placas metálicas paralelas que se desplazaban físicamente mediante un eje giratorio para alterar su área de solapamiento y variar así la capacidad. Gracias a la estructura MOS (y a los diodos varactores), esta variación de capacidad se logra de manera puramente electrónica, compacta y sin partes móviles, simplemente ajustando la tensión continua aplicada sobre el terminal de puerta.
+
+\newpage
+%=============================================================
+% SECCIÓN: SITUACIONES DE CARGA EN EL SEMICONDUCTOR: ANÁLISIS CUALITATIVO
+%=============================================================
+\section{Situaciones de carga en el semiconductor: análisis cualitativo}
+
+El funcionamiento de la estructura metal-óxido-semiconductor (MOS) se fundamenta en la capacidad de modular electrostáticamente la distribución de cargas en la superficie del semiconductor mediante la tensión continua $V$ aplicada entre la puerta metálica y el sustrato (tomando el sustrato como referencia de potencial, $V_B = 0$). Dependiendo de la polaridad y la magnitud de dicha tensión, se inducen tres regímenes de carga claramente diferenciados: \textbf{acumulación}, \textbf{vaciamiento} (o deplesión) e \textbf{inversión}.
+
+%=============================================================
+% SUBSECCIÓN: SEMICONDUCTOR TIPO P
+%=============================================================
+\subsection{Semiconductor tipo P}
+
+Consideremos una estructura MOS ideal cuyo sustrato es un semiconductor tipo P uniformemente dopado con una concentración de aceptores $N_A$, en el que los huecos ($h^+$) son los portadores mayoritarios.
+
+\paragraph{1. Régimen de acumulación ($V < 0$)}
+Cuando se aplica una tensión negativa en el terminal de puerta respecto al sustrato ($V < 0$), se deposita una densidad superficial de carga negativa en el electrodo metálico. Por analogía con un condensador de placas plano-paralelas, esta distribución de carga establece un campo eléctrico $\vec{E}$ en el interior del óxido y en la superficie del semiconductor dirigido hacia arriba (desde el semiconductor hacia la puerta).
+
+Bajo la acción de este campo eléctrico:
+\begin{itemize}
+    \item Los huecos libres ($h^+$), que poseen carga positiva y son los portadores mayoritarios del sustrato tipo P, son atraídos hacia la interfaz óxido-semiconductor.
+    \item Dado que el óxido es un material aislante, los huecos no pueden atravesarlo hacia el metal y quedan confinados en una delgada región adyacente a la interfaz, formando una \textbf{capa de acumulación}.
+    \item En esta capa, la concentración local de huecos supera ampliamente a la concentración de equilibrio en el volumen neutro del semiconductor ($p > p_0$).
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{imagenes/tema5-2/T5-2_2a.png}
+    \caption{a) Condensador de placas plano-paralelas mostrando el campo eléctrico y las cargas en los conductores. b) Condensador MOS equivalente con polarización negativa en la puerta mostrando el campo eléctrico y el flujo de carga. c) Condensador MOS con una capa de acumulación de huecos.}
+    \label{fig:mos_acumulacion}
+\end{figure}
+
+Desde el punto de vista de la fabricación de un transistor MOSFET de canal N sobre sustrato tipo P, este régimen no resulta útil para conducir corriente entre fuente y drenador, ya que el objetivo del dispositivo es inducir un canal conductor de electrones (portadores minoritarios), no acumular huecos.
+
+\paragraph{2. Régimen de vaciamiento o deplesión ($V > 0$ pequeña)}
+Si aplicamos ahora una tensión positiva y moderada en la puerta ($V > 0$), se acumula carga positiva sobre el metal, generando un campo eléctrico $\vec{E}$ orientado hacia abajo (desde la puerta hacia el interior del semiconductor).
+
+En estas condiciones:
+\begin{itemize}
+    \item Los huecos móviles ($h^+$) situados en las proximidades del óxido sienten una fuerza de repulsión hacia abajo y se desplazan hacia el interior del sustrato neutro.
+    \item Al retirarse los huecos libres de la región superficial, quedan al descubierto los iones aceptores fijos cargados negativamente ($N_A^-$) de la red cristalina.
+    \item Se forma así una \textbf{capa de vaciamiento} o \textbf{zona de carga espacial inducida} de anchura $x_d$, prácticamente desprovista de portadores móviles y cuya carga neta es negativa debido exclusivamente a las impurezas ionizadas.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{imagenes/tema5-2/T5-2_2b.png}
+    \caption{Condensador MOS con una polarización positiva moderada en la puerta, mostrando a) el campo eléctrico y el flujo de carga, y b) la zona de carga espacial inducida.}
+    \label{fig:mos_vaciamiento}
+\end{figure}
+
+En este estado todavía no existe una densidad significativa de electrones libres en la superficie que permita establecer conducción entre fuente y drenador, por lo que es necesario incrementar aún más la tensión positiva de puerta para alcanzar el régimen de inversión.
+
+\newpage
+%=============================================================
+% SUBSECCIÓN: BANDAS EN EL SEMICONDUCTOR
+%=============================================================
+\subsection{Bandas en el semiconductor}
+
+El análisis mediante diagramas de bandas de energía permite visualizar de forma precisa la evolución de las concentraciones de portadores en función de la tensión aplicada. En una estructura MOS ideal (suponiendo diferencia nula de funciones de trabajo entre metal y semiconductor y ausencia de cargas atrapadas en el óxido), y dado que el aislante impide la circulación de corriente continua a través de la puerta, el semiconductor permanece en equilibrio térmico transversal y su \textbf{nivel de Fermi $E_F$ se mantiene constante} (horizontal) en toda su extensión.
+
+\paragraph{a) Polarización nula ($V = 0$): Condición de banda plana}
+En ausencia de tensión externa aplicada, no existe campo eléctrico en el óxido ni en el semiconductor. Las bandas de energía ($E_c$, $E_{Fi}$ y $E_v$) permanecen completamente horizontales hasta la interfaz con el óxido. Al tratarse de un sustrato tipo P, el nivel de Fermi $E_F$ se sitúa próximo al borde de la banda de valencia $E_v$ y por debajo del nivel intrínseco $E_{Fi}$.
+
+\paragraph{b) Polarización negativa ($V < 0$): Acumulación}
+Una tensión negativa en la puerta eleva la energía potencial electrostática de los electrones en las proximidades del contacto, provocando que las bandas de energía del semiconductor se curven \textbf{hacia arriba} cerca de la interfaz con el óxido. Como consecuencia, el borde de la banda de valencia $E_v$ se aproxima al nivel de Fermi constante $E_F$. Dado que la concentración de huecos depende exponencialmente de la distancia energética $(E_F - E_v)$ según $p = N_v \exp[-(E_F - E_v)/k_B T]$, este acercamiento confirma la formación de una elevada densidad de huecos en la superficie (\textbf{capa de acumulación}).
+
+\paragraph{c) Polarización positiva pequeña ($V > 0$): Vaciamiento}
+Una tensión positiva moderada en la puerta reduce la energía potencial electrostática de los electrones en la superficie, haciendo que las bandas de energía se curven \textbf{hacia abajo} en la proximidad del óxido. De este modo, $E_v$ se aleja de $E_F$ en la interfaz, lo que implica una disminución exponencial de la concentración de huecos mayoritarios y la aparición de la \textbf{región de vaciamiento} de anchura $x_d$. En este régimen, $E_F$ aún permanece por debajo de $E_{Fi}$ en la superficie, por lo que el semiconductor conserva su carácter tipo P.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{imagenes/tema5-2/T5-2_2c.png}
+    \caption{Diagrama de bandas de energía de un condensador MOS con sustrato tipo P para a) sin voltaje aplicado (caso ideal de banda plana), b) polarización negativa (acumulación), y c) polarización positiva pequeña (vaciamiento).}
+    \label{fig:mos_bandas_abc}
+\end{figure}
+
+\paragraph{d) Polarización positiva suficientemente grande ($V > 0$): Inversión}
+Al continuar aumentando la tensión positiva aplicada a la puerta, las bandas de energía se curvan cada vez más hacia abajo en la interfaz, hasta que el nivel de Fermi intrínseco $E_{Fi}$ cruza por debajo del nivel de Fermi $E_F$ en las inmediaciones del óxido ($E_{Fi} < E_F$).
+
+En esta región superficial:
+\begin{itemize}
+    \item El nivel de Fermi $E_F$ queda situado más cerca del borde de la banda de conducción $E_c$ que del borde de la banda de valencia $E_v$.
+    \item Como resultado, la concentración local de electrones (portadores minoritarios en el volumen) pasa a ser superior a la de huecos ($n > p$). Se dice entonces que la superficie del semiconductor ha invertido su tipo de conductividad de P a N, formándose una delgada \textbf{capa de inversión de electrones} justo debajo del óxido.
+    \item Debajo de esta capa de inversión subsiste la zona de vaciamiento con iones aceptores negativos, cuya anchura alcanza un valor máximo de saturación $x_{dT}$ una vez que se establece la inversión fuerte (cuando la curvatura total de bandas iguala el doble del potencial de Fermi del sustrato). A partir de ese umbral, cualquier incremento adicional en la tensión de puerta se traduce casi exclusivamente en atraer más electrones hacia la capa de inversión, constituyendo el canal conductor deseado para la operación del MOSFET.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagenes/tema5-2/T5-2_2d.png}
+    \caption{Diagrama de bandas de energía de un condensador MOS con sustrato tipo P para una polarización positiva «grande» en la puerta (régimen de inversión).}
+    \label{fig:mos_bandas_inversion}
+\end{figure}
+
+\newpage
+%=============================================================
+% SUBSECCIÓN: SEMICONDUCTOR TIPO N
+%=============================================================
+\subsection{Semiconductor tipo N}
+
+El análisis cualitativo de una estructura MOS fabricada sobre un sustrato semiconductor tipo N (dopado con una concentración uniforme de donadores $N_D$, donde los electrones son los portadores mayoritarios) es completamente simétrico al del sustrato tipo P, invirtiéndose las polaridades de tensión necesarias para inducir cada régimen de carga.
+
+\paragraph{1. Régimen de acumulación ($V > 0$)}
+Cuando se aplica una tensión positiva en el terminal de puerta respecto al sustrato ($V > 0$), se deposita una carga superficial positiva sobre el metal, estableciéndose un campo eléctrico $\vec{E}$ en el óxido y en la superficie del semiconductor orientado hacia abajo (desde la puerta hacia el sustrato).
+
+Bajo la influencia de este campo:
+\begin{itemize}
+    \item Los electrones libres ($e^-$), portadores mayoritarios del sustrato tipo N con carga negativa, sienten una fuerza electrostática dirigida hacia arriba y se desplazan hacia la interfaz óxido-semiconductor.
+    \item Al no poder atravesar la barrera aislante del óxido, los electrones se concentran en las inmediaciones de la superficie formando una \textbf{capa de acumulación de electrones}, donde la densidad local supera a la de equilibrio en el volumen neutro ($n > n_0$).
+\end{itemize}
+
+\paragraph{2. Régimen de vaciamiento o deplesión ($V < 0$ pequeña)}
+Al aplicar una tensión negativa y moderada en la puerta ($V < 0$), la carga superficial negativa en el metal genera un campo eléctrico $\vec{E}$ dirigido hacia arriba (desde el semiconductor hacia la puerta).
+
+Como consecuencia:
+\begin{itemize}
+    \item Los electrones móviles cercanos al óxido son repelidos hacia el interior del sustrato neutro.
+    \item Al retirarse los electrones libres, quedan al descubierto los iones donadores fijos cargados positivamente ($N_D^+$) en la red cristalina.
+    \item Se forma una \textbf{capa de vaciamiento} o \textbf{zona de carga espacial inducida positiva} de anchura $x_d$, carente de portadores móviles.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{imagenes/tema5-2/T5-2_2e.png}
+    \caption{Condensador MOS con un sustrato tipo N para a) una polarización positiva en la puerta (acumulación) y b) una polarización negativa moderada en la puerta (vaciamiento).}
+    \label{fig:mos_tipo_n_cargas}
+\end{figure}
+
+\paragraph{3. Diagrama de bandas en los tres regímenes}
+Dado que el aislante impide el flujo de corriente continua transversal, el nivel de Fermi $E_F$ permanece constante y horizontal en todo el semiconductor:
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Polarización positiva ($V > 0$, acumulación):} La tensión positiva en la puerta reduce la energía potencial de los electrones en la superficie, curvando las bandas de energía \textbf{hacia abajo}. El borde de la banda de conducción $E_c$ se aproxima al nivel de Fermi $E_F$, reflejando el fuerte incremento en la concentración superficial de electrones mayoritarios.
+    \item \textbf{Polarización negativa moderada ($V < 0$, vaciamiento):} Las bandas de energía se curvan \textbf{hacia arriba} en la interfaz con el óxido. El borde $E_c$ se aleja de $E_F$, disminuyendo la densidad de electrones libres y dando lugar a la región de vaciamiento de anchura $x_d$. Mientras $E_F$ permanezca por encima del nivel intrínseco $E_{Fi}$ en la superficie, el material conserva su carácter tipo N.
+    \item \textbf{Polarización negativa suficientemente grande ($V < 0$, inversión):} Al aumentar el módulo de la tensión negativa en la puerta, las bandas se curvan pronunciadamente hacia arriba hasta que el nivel intrínseco $E_{Fi}$ cruza por encima del nivel de Fermi ($E_{Fi} > E_F$) en la superficie. En esta delgada región, $E_F$ queda más próximo a $E_v$ que a $E_c$, por lo que la concentración local de huecos (portadores minoritarios en el volumen) supera a la de electrones ($p > n$). Se establece así una \textbf{capa de inversión de huecos} sobre la región de vaciamiento de anchura máxima $x_{dT}$, que permite el funcionamiento de los transistores MOSFET de canal P.
+\end{enumerate}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_2f.png}
+    \caption{Diagrama de bandas de energía de un condensador MOS con sustrato tipo N para a) polarización positiva en la puerta (acumulación), b) polarización negativa moderada (vaciamiento) y c) polarización negativa suficientemente grande (inversión).}
+    \label{fig:mos_tipo_n_bandas}
+\end{figure}
+
+\newpage
+%=============================================================
+% SECCIÓN: SITUACIONES DE CARGA EN EL SEMICONDUCTOR: ANÁLISIS CUANTITATIVO
+%=============================================================
+\section{Situaciones de carga en el semiconductor: análisis cuantitativo}
+
+Para modelar de forma rigurosa el comportamiento electrostático de una estructura MOS real y determinar su tensión umbral y su capacidad diferencial, es necesario abandonar la idealización de igual función de trabajo entre el metal y el semiconductor, analizando cuantitativamente las caídas de potencial en cada región del dispositivo.
+
+%=============================================================
+% SUBSECCIÓN: SEMICONDUCTOR TIPO P
+%=============================================================
+\subsection{Semiconductor tipo P}
+
+\subsubsection{Materiales aislados}
+
+Consideremos inicialmente los tres materiales constituyentes de la estructura MOS por separado (sin contacto eléctrico entre sí), tomando como origen común de referencia energética el \textbf{nivel de vacío} ($E_{\text{vac}}$):
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.70\textwidth]{imagenes/tema5-2/T5-2_3a.png}
+    \caption{Diagrama de bandas de energía de los materiales aislados que forman la estructura MOS (metal, aislante $\text{SiO}_2$ y semiconductor tipo P) referidos al nivel de vacío.}
+    \label{fig:mos_materiales_aislados}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Metal:} Caracterizado por su función de trabajo $\phi_M$, que representa la energía necesaria para llevar un electrón desde su nivel de Fermi $E_{FM}$ hasta el nivel de vacío.
+    \item \textbf{Aislante ($\text{SiO}_2$):} Presenta una banda prohibida extremadamente ancha ($E_{g,\text{ox}} \approx \SI{9}{\eV}$) y una afinidad electrónica $\chi_A$ muy pequeña ($\chi_A \approx \SI{0.9}{\eV}$ para el $\text{SiO}_2$). Al carecer prácticamente de portadores libres, \textbf{no tiene sentido físico definir un nivel de Fermi en el interior del aislante}.
+    \item \textbf{Semiconductor tipo P:} Caracterizado por su afinidad electrónica $\chi_s$ (distancia energética entre el nivel de vacío y el fondo de la banda de conducción $E_C$) y su función de trabajo $\phi_S$ (distancia desde el nivel de vacío hasta su nivel de Fermi $E_{FS}$).
+\end{itemize}
+
+Se define el \textbf{potencial de Fermi} $\varphi_F$ (medido en voltios) como la separación energética dividida por la carga elemental $e$ entre el nivel de Fermi intrínseco $E_{Fi}$ y el nivel de Fermi extrínseco $E_F$:
+\[
+e \varphi_F = E_{Fi} - E_F > 0 \quad (\text{para semiconductor tipo P})
+\]
+donde $\varphi_F = \frac{k_B T}{e} \ln\left(\frac{N_A}{n_i}\right)$. De acuerdo con la geometría del diagrama de bandas, la función de trabajo del semiconductor se expresa como:
+\[
+\phi_S = \chi_s + \frac{E_g}{2} + e \varphi_F
+\]
+
+La diferencia entre las funciones de trabajo del metal y del semiconductor se denomina diferencia de funciones de trabajo metal-semiconductor, $\phi_{MS}$:
+\[
+\phi_{MS} = \phi_M - \phi_S
+\]
+En el caso habitual de emplear metales como el aluminio o polisilicio $N^+$ sobre un sustrato de silicio tipo P, se cumple que $\phi_M < \phi_S$, por lo que $\phi_{MS} < 0$. Esto significa que el nivel de Fermi del metal aislado se sitúa a mayor energía que el del semiconductor aislado.
+
+\paragraph{Redistribución de cargas al unir los materiales}
+Aunque la capa de óxido impide el paso directo de portadores a través de la interfaz, al conectar el metal y el sustrato mediante un circuito externo conductor se permite el flujo de carga hasta alcanzar el equilibrio térmico:
+\begin{enumerate}[label=\alph*)]
+    \item Los electrones del metal (que se encuentran a mayor energía) fluyen a través del circuito externo hacia el semiconductor tipo P, donde se recombinan rellenando los huecos de la banda de valencia próximos a la superficie.
+    \item Como consecuencia, en el semiconductor desaparecen los huecos superficiales y queda al descubierto una \textbf{capa de vaciamiento} formada por iones aceptores negativos fijos ($N_A^-$), mientras que en la superficie del metal aparece una densidad de carga positiva compensadora.
+\end{enumerate}
+
+\subsubsection{Equilibrio}
+
+Una vez alcanzado el equilibrio térmico sin tensión externa aplicada ($V = 0$, $I = 0$ en todo el dispositivo), la construcción del diagrama de bandas de energía debe respetar dos reglas fundamentales:
+\begin{enumerate}
+    \item \textbf{Continuidad del nivel de Fermi:} En equilibrio térmico, el nivel de Fermi $E_F$ es único, constante y horizontal tanto en el metal como en el semiconductor.
+    \item \textbf{Conservación de las discontinuidades de interfaz:} Las alturas de las barreras energéticas en las fronteras de contacto vienen fijadas por propiedades intrínsecas de los materiales (afinidades electrónicas y funciones de trabajo) y deben respetarse puntualmente en cada interfaz: $\phi_M - \chi_A$ en la interfaz metal-óxido ($x = O$) y $\chi_A - \chi_s$ en la interfaz óxido-semiconductor ($x = O'$).
+\end{enumerate}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.70\textwidth]{imagenes/tema5-2/T5-2_3b.png}
+    \caption{Diagrama de bandas de energía (arriba) y perfil del potencial electrostático $\varphi(x)$ (abajo) de la estructura MOS con sustrato tipo P en equilibrio térmico para $\phi_{MS} < 0$.}
+    \label{fig:mos_equilibrio_bandas_potencial}
+\end{figure}
+
+Tomando como \textbf{origen de potenciales electrostáticos el interior neutro del semiconductor sin perturbar} ($\varphi(x \to \infty) = 0$), definimos las siguientes magnitudes en equilibrio:
+\begin{itemize}
+    \item $\varphi(x)$: potencial electrostático en una posición genérica $x$ del semiconductor.
+    \item $\varphi_{S0} = \varphi(O')$: potencial superficial o caída de tensión en el semiconductor en equilibrio ($\varphi_{S0} > 0$ en este ejemplo). Produce una curvatura descendente de las bandas del semiconductor igual a $e \varphi_{S0}$.
+    \item $V_{OO'} = \varphi(O) - \varphi(O')$: caída de tensión a través del espesor del óxido en equilibrio ($V_{OO'} > 0$ en este ejemplo). Al no existir carga espacial en el interior del óxido ideal, el campo eléctrico en él es uniforme y las bandas del aislante presentan una inclinación lineal correspondiente a la variación energética $e V_{OO'}$.
+\end{itemize}
+
+Dado que el nivel de vacío permanece continuo a través de toda la estructura y la diferencia total de energía entre sus extremos viene impuesta por $\phi_{MS}$, el balance energético en equilibrio establece:
+\[
+\phi_{MS} = -e \left( V_{OO'} + \varphi_{S0} \right) < 0
+\]
+Por consiguiente, en equilibrio térmico, \textbf{el metal se encuentra a un potencial electrostático mayor (y a menor energía potencial electrónica) que el volumen neutro del semiconductor} en una cantidad exactamente igual a:
+\[
+-\frac{\phi_{MS}}{e} = V_{OO'} + \varphi_{S0} > 0
+\]
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.55\textwidth]{imagenes/tema5-2/T5-2_3c.png}
+    \caption{Distribución espacial de la densidad volumétrica de carga $\rho(x)$ en la estructura MOS con sustrato tipo P en equilibrio térmico ($\phi_{MS} < 0$).}
+    \label{fig:mos_equilibrio_carga}
+\end{figure}
+
+En correspondencia con este perfil de potencial, la distribución espacial de carga $\rho(x)$ en equilibrio presenta una lámina delgada de carga superficial positiva acumulada en la interfaz del metal ($x = O$), carga nula en el interior del aislante ($O < x < O'$), y una región de carga espacial volumétrica negativa de densidad $\rho(x) = -e N_A$ debida a los aceptores ionizados en la capa de vaciamiento del semiconductor ($x > O'$), cumpliéndose globalmente la neutralidad eléctrica del sistema.
+
+\subsubsection{Fuera de equilibrio: Banda plana}
+
+Cuando se aplica una tensión externa $V_G \neq 0$ al terminal metálico de puerta (manteniendo el sustrato semiconductor conectado a tierra como referencia de potencial), la capa aislante de $\text{SiO}_2$ impide la circulación de corriente continua a través de la estructura ($I = 0$). En consecuencia, el semiconductor permanece en equilibrio interno y su nivel de Fermi $E_{FSC}$ se mantiene constante y horizontal en toda su extensión, mientras que el nivel de Fermi del metal $E_{FM}$ se desplaza verticalmente en una cantidad $-eV_G$ respecto a $E_{FSC}$.
+
+La \textbf{condición de banda plana} (\textit{flat-band}) se alcanza al aplicar una tensión específica $V_G = V_{FB}$ que compensa exactamente la diferencia de potencial de contacto existente en equilibrio térmico debido a $\phi_{MS} \neq 0$:
+\[
+V_G = V_{FB} = \frac{\phi_{MS}}{e} < 0
+\]
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/tema5-2/T5-2_3d.png}
+    \caption{Diagrama de bandas de energía de la estructura MOS con sustrato tipo P bajo la condición de banda plana ($V_G = V_{FB} = \phi_{MS}/e < 0$).}
+    \label{fig:mos_banda_plana}
+\end{figure}
+
+Bajo esta polarización:
+\begin{itemize}
+    \item Se anulan por completo tanto la caída de potencial en el óxido ($V_{OX} = 0$) como la caída de potencial superficial en el semiconductor ($\varphi_S = 0$).
+    \item Desaparecen la carga superficial en el metal y la zona de vaciamiento en el semiconductor, recuperándose la neutralidad local en todo el volumen del dispositivo.
+    \item Las bandas de energía del semiconductor ($E_C$, $E_{Fi}$ y $E_V$) y los bordes de banda del óxido quedan completamente horizontales (planos).
+\end{itemize}
+
+\subsubsection{Acumulación}
+
+Si aplicamos al metal un voltaje negativo de mayor magnitud que la tensión de banda plana:
+\[
+V_G < V_{FB} = \frac{\phi_{MS}}{e} < 0
+\]
+la diferencia de potencial neta aplicada entre el metal y el semiconductor resulta más negativa que en el equilibrio térmico, repartiéndose entre la caída de tensión en el óxido ($V_{OX} < 0$) y la caída de tensión superficial en el semiconductor ($\varphi_S < 0$):
+\[
+V_G - \frac{\phi_{MS}}{e} = V_{OX} + \varphi_S < 0
+\]
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/tema5-2/T5-2_3e.png}
+    \caption{Diagrama de bandas de energía y distribución espacial de carga $\rho(x)$ en la estructura MOS con sustrato tipo P en régimen de acumulación ($V_G < \phi_{MS}/e < 0$).}
+    \label{fig:mos_acumulacion_cuant}
+\end{figure}
+
+Al encontrarse el metal a un potencial electrostático inferior al del semiconductor (mayor energía potencial electrónica), se producen las siguientes consecuencias físicas:
+\begin{enumerate}
+    \item Aumenta la separación energética entre los niveles de Fermi del metal y del semiconductor ($E_{FM} - E_{FSC} = -eV_G > 0$), elevándose las bandas de energía del semiconductor hacia arriba en las proximidades de la interfaz óxido-semiconductor ($O'$).
+    \item El acercamiento del borde de la banda de valencia $E_V$ al nivel de Fermi $E_{FSC}$ provoca que la concentración superficial de portadores mayoritarios (huecos) supere ampliamente su valor de equilibrio en el volumen neutro ($p(0) > p_{eq}$). Al tratarse de portadores libres, los huecos se acumulan formando una delgada lámina de carga positiva junto a la interfaz óxido-semiconductor, que equilibra la carga superficial negativa depositada en el electrodo metálico ($\sum Q = 0$).
+\end{enumerate}
+
+\subsubsection{Inversión}
+
+Si aplicamos una tensión positiva suficientemente elevada sobre la puerta ($V_G > 0$), el metal queda a un potencial electrostático superior al del semiconductor, de modo que:
+\[
+V_G - \frac{\phi_{MS}}{e} = V_{OX} + \varphi_S > 0
+\]
+con $V_{OX} > 0$ y $\varphi_S > 0$. Las bandas de energía del semiconductor se curvan pronunciadamente hacia abajo cerca de la interfaz con el óxido.
+
+Para alcanzar el régimen de \textbf{inversión fuerte} (y no permanecer únicamente en vaciamiento o inversión débil), el potencial superficial $\varphi_S$ debe cumplir la condición:
+\[
+\varphi_S \geq 2\varphi_F > 0
+\]
+donde $\varphi_F = \frac{E_{Fi} - E_F}{e} > 0$ es el potencial de Fermi del sustrato tipo P.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/tema5-2/T5-2_3f.png}
+    \caption{Diagrama de bandas de energía y distribución de carga espacial $\rho(x)$ en régimen de inversión fuerte ($\varphi_S \geq 2\varphi_F > 0$), mostrando la coexistencia de la capa de inversión superficial y la capa de vaciamiento.}
+    \label{fig:mos_inversion_cuant}
+\end{figure}
+
+Las consecuencias principales de este régimen son:
+\begin{enumerate}
+    \item En la superficie del semiconductor hay una concentración de portadores minoritarios (electrones) mayor que la concentración de portadores mayoritarios (huecos) existente en equilibrio en el interior del sustrato ($n(0) \geq p_{eq}$).
+    \item La \textbf{capa de inversión} (formada por electrones libres negativos confinados justo debajo del óxido) coexiste con la \textbf{capa de vaciamiento} (constituida por iones aceptores fijos negativos $N_A^-$ que se extienden hacia el interior del sustrato). Ambas contribuciones negativas compensan exactamente la carga superficial positiva del electrodo metálico ($\sum Q = 0$).
+\end{enumerate}
+
+\paragraph{Deducción analítica de la condición de inversión}
+Partimos de las expresiones generales de las concentraciones locales de electrones y huecos en función de la posición $x$ dentro del semiconductor, donde el potencial electrostático es $\varphi(x)$ (tomando $\varphi(x \to \infty) = 0$ en el volumen neutro):
+\[
+n(x) = N_C \exp\left(\frac{E_F - E_C + e\varphi(x)}{k_B T}\right), \qquad p(x) = N_V \exp\left(\frac{E_V - E_F - e\varphi(x)}{k_B T}\right)
+\]
+
+Sustituyendo la relación $E_F = E_{Fi} - e\varphi_F$ e introduciendo la densidad intrínseca de portadores $n_i = N_C \exp\left(\frac{E_{Fi} - E_C}{k_B T}\right) = N_V \exp\left(\frac{E_V - E_{Fi}}{k_B T}\right)$, obtenemos:
+\begin{align*}
+    n(x) &= N_C \exp\left(\frac{E_{Fi} - E_C - e\varphi_F + e\varphi(x)}{k_B T}\right) = n_i \exp\left(\frac{-e[\varphi_F - \varphi(x)]}{k_B T}\right) \\
+    p(x) &= N_V \exp\left(\frac{E_V - E_{Fi} + e\varphi_F - e\varphi(x)}{k_B T}\right) = n_i \exp\left(\frac{e[\varphi_F - \varphi(x)]}{k_B T}\right)
+\end{align*}
+
+Denotamos la concentración de portadores mayoritarios (huecos) en equilibrio en el sustrato neutro ($\varphi(x) = 0$) como:
+\[
+p_{eq} = n_i \exp\left(\frac{e\varphi_F}{k_B T}\right)
+\]
+
+El criterio físico para definir el inicio de la inversión fuerte en una posición genérica $x$ exige que la densidad local de electrones iguale o supere a la densidad de huecos mayoritarios de equilibrio del volumen:
+\[
+n(x) \geq p_{eq} \implies n_i \exp\left(\frac{-e[\varphi_F - \varphi(x)]}{k_B T}\right) \geq n_i \exp\left(\frac{e\varphi_F}{k_B T}\right)
+\]
+
+Comparando los exponentes se obtiene:
+\[
+-[\varphi_F - \varphi(x)] \geq \varphi_F \implies \varphi(x) \geq 2\varphi_F
+\]
+
+Evaluando en la interfaz óxido-semiconductor ($x = 0$, donde $\varphi(0) = \varphi_S$), se concluye que para que comience la inversión fuerte en la superficie del semiconductor es necesario que:
+\[
+\varphi_S \geq 2\varphi_F
+\]
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/tema5-2/T5-2_3g.png}
+    \caption{Detalle del curvado de bandas en la interfaz óxido-semiconductor en régimen de inversión, ilustrando la condición geométrica $\varphi_S \geq 2\varphi_F$.}
+    \label{fig:mos_condicion_inversion}
+\end{figure}
+
+\paragraph{Dependencia de las cargas superficiales con $\varphi_S$}
+Al estudiar cuantitativamente la variación de la carga por unidad de área almacenada en el semiconductor en función del potencial superficial $\varphi_S$, se obtienen tres leyes de comportamiento bien diferenciadas según el régimen:
+\begin{itemize}
+    \item \textbf{En acumulación ($\varphi_S < 0$):} $Q_{ac} \propto \exp\left(\dfrac{e|\varphi_S|}{k_B T}\right)$
+    \item \textbf{En vaciamiento ($0 < \varphi_S < 2\varphi_F$):} $Q_{vac} \propto |\varphi_S|^{1/2}$
+    \item \textbf{En inversión fuerte ($\varphi_S \geq 2\varphi_F$):} $Q_{inv} \propto \exp\left(\dfrac{e|\varphi_S|}{k_B T}\right)$
+\end{itemize}
+
+Como consecuencia de esta dependencia exponencial en inversión fuerte, una vez alcanzado el valor $\varphi_S = 2\varphi_F$, cualquier incremento adicional de la tensión de puerta $V_G$ se traduce en un aumento masivo de la carga de electrones en la capa de inversión sin apenas variar el potencial superficial $\varphi_S$. Por tanto, la anchura de la zona de vaciamiento queda fijada en su valor máximo $W_{\max} = W(2\varphi_F)$.
+
+\subsubsection{Voltaje umbral}
+
+Se define el \textbf{voltaje umbral} ($V_T$) como la tensión mínima que es preciso aplicar al terminal metálico de puerta para que comience el régimen de inversión fuerte en la superficie del semiconductor, es decir, cuando el potencial superficial alcanza exactamente el valor $\varphi_S = 2\varphi_F$ (siendo aún despreciable la carga móvil de inversión frente a la carga fija de vaciamiento).
+
+La caída de tensión neta aplicada a través de toda la estructura metal-óxido-semiconductor respecto al estado de equilibrio viene dada por:
+\[
+V_T = (V_{OX} - V_{OO'}) + (\varphi_S - \varphi_{S0}) = V_{OX} + \varphi_S - (V_{OO'} + \varphi_{S0})
+\]
+
+Recordando que en equilibrio térmico se verifica $V_{OO'} + \varphi_{S0} = -\dfrac{\phi_{MS}}{e}$, y sustituyendo la condición de umbral $\varphi_S = 2\varphi_F$, resulta:
+\[
+V_T = V_{OX} + 2\varphi_F + \frac{\phi_{MS}}{e}
+\]
+
+Para determinar la caída de potencial en el óxido $V_{OX}$, modelamos el aislante de espesor $d$ y permitividad dieléctrica $\varepsilon_{OX}$ como un condensador de placas plano-paralelas con campo eléctrico uniforme $E_{OX}$:
+\[
+V_{OX} = E_{OX} d
+\]
+
+Por la ley de Gauss, el campo eléctrico en el interior del óxido es proporcional a la densidad superficial de carga positiva acumulada en el electrodo metálico de puerta $Q_G$:
+\[
+E_{OX} = \frac{Q_G}{\varepsilon_{OX}}
+\]
+
+Por neutralidad eléctrica global de la estructura ($Q_G + Q_{S,\max} = 0$), la carga positiva en la puerta metálica es igual en módulo y de signo opuesto a la carga máxima por unidad de área de la capa de vaciamiento en el semiconductor cuando $\varphi_S = 2\varphi_F$:
+\[
+Q_{S,\max} = -e N_A W_{\max} = -e N_A W(2\varphi_F) = -\sqrt{2 e N_A \varepsilon_S (2\varphi_F)} < 0
+\]
+donde se ha utilizado la expresión de la anchura máxima de la zona de deplesión:
+\[
+W_{\max} = W(2\varphi_F) = \sqrt{\frac{2\varepsilon_S (2\varphi_F)}{e N_A}}
+\]
+
+De este modo, la carga en el metal es $Q_G = -Q_{S,\max} > 0$ y la caída de potencial a través del óxido resulta:
+\[
+V_{OX} = \frac{Q_G}{\varepsilon_{OX}} d = -\frac{Q_{S,\max}}{\varepsilon_{OX}} d = -\frac{Q_{S,\max}}{C_{OX}}
+\]
+donde $C_{OX} = \dfrac{\varepsilon_{OX}}{d}$ es la capacidad del óxido por unidad de área.
+
+Finalmente, sustituyendo $V_{OX}$ en la expresión de $V_T$, obtenemos la ecuación fundamental del \textbf{voltaje umbral} de una estructura MOS ideal (sin cargas atrapadas en el óxido):
+\[
+V_T = -\frac{Q_{S,\max}}{C_{OX}} + 2\varphi_F + \frac{\phi_{MS}}{e}
+\]
+
+\begin{ejemplo}[Calcular la anchura máxima de la zona de carga espacial dada la concentración de dopaje]
+Considere silicio a $T = 300\text{ K}$ dopado con una concentración de aceptores $N_a = 10^{16}\text{ cm}^{-3}$. La concentración de portadores intrínseca es $n_i = 1{,}5 \times 10^{10}\text{ cm}^{-3}$. Determine la anchura máxima de la zona de carga espacial inducida $x_{dT}$ en una estructura MOS fabricada sobre dicho sustrato.
+
+\tcblower
+\textbf{Solución:}
+
+A temperatura ambiente ($T = 300\text{ K}$), la tensión térmica es $V_t = \frac{k_B T}{e} \approx 0{,}0259\text{ V}$. Calculamos en primer lugar el potencial de Fermi $\varphi_{Fp}$ del sustrato tipo P:
+\[
+\varphi_{Fp} = V_t \ln\left(\frac{N_a}{n_i}\right) = (0{,}0259\text{ V}) \ln\left(\frac{10^{16}}{1{,}5 \times 10^{10}}\right) = 0{,}3473\text{ V}
+\]
+
+La anchura de la zona de vaciamiento alcanza su valor máximo $x_{dT}$ (o $W_{\max}$) en el inicio del régimen de inversión fuerte, cuando el potencial superficial iguala el doble del potencial de Fermi ($\varphi_S = 2\varphi_{Fp}$). Utilizando la permitividad dieléctrica del silicio $\varepsilon_s = \varepsilon_{r,\text{Si}}\varepsilon_0 = (11{,}7)(8{,}85 \times 10^{-14}\text{ F/cm}) \approx 1{,}035 \times 10^{-12}\text{ F/cm}$, resulta:
+\begin{align*}
+    x_{dT} & = W(2\varphi_{Fp}) = \sqrt{\frac{2\varepsilon_s (2\varphi_{Fp})}{e N_a}} = \sqrt{\frac{4\varepsilon_s \varphi_{Fp}}{e N_a}}\\
+    & = \left[ \frac{4 (11{,}7)(8{,}85 \times 10^{-14}\text{ F/cm})(0{,}3473\text{ V})}{(1{,}6 \times 10^{-19}\text{ C})(10^{16}\text{ cm}^{-3})} \right]^{1/2} \approx 0{,}30 \times 10^{-4}\text{ cm} = 0{,}30\,\mu\text{m}
+\end{align*}
+
+\begin{center}
+    \includegraphics[width=0.60\textwidth]{imagenes/tema5-2/T5-2_3h.png}
+    \captionof{figure}{Diagrama de bandas de una estructura MOS sobre sustrato tipo P al inicio de la inversión fuerte ($\varphi_S = 2\varphi_{Fp}$) y anchura máxima $x_{dT}$ de la zona de carga espacial.}
+    \label{fig:t5_2_3h}
+\end{center}
+
+\textbf{Comentario:} La anchura máxima de la zona de carga espacial inducida en una estructura MOS es del mismo orden de magnitud que la anchura de la zona de transición en una unión PN convencional con dopados similares.
+\end{ejemplo}
+
+\paragraph{Nota sobre el cálculo del potencial de Fermi según el tipo de sustrato:}
+A partir de las expresiones de equilibrio de portadores mayoritarios en semiconductores no degenerados se determina el signo y magnitud de $\varphi_F = \frac{E_{Fi} - E_F}{e}$:
+\begin{itemize}
+    \item \textbf{Semiconductor tipo P:} Dado que $N_A = N_v \exp\left(\frac{E_v - E_F}{k_B T}\right) = n_i \exp\left(\frac{E_{Fi} - E_F}{k_B T}\right)$, se cumple:
+    \[
+    e\varphi_{Fp} = E_{Fi} - E_F = k_B T \ln\left(\frac{N_A}{n_i}\right) > 0
+    \]
+    \item \textbf{Semiconductor tipo N:} Dado que $N_D = N_c \exp\left(\frac{E_F - E_c}{k_B T}\right) = n_i \exp\left(\frac{E_F - E_{Fi}}{k_B T}\right)$, el potencial de Fermi resulta negativo:
+    \[
+    e\varphi_{Fn} = E_{Fi} - E_F = k_B T \ln\left(\frac{n_i}{N_D}\right) = -k_B T \ln\left(\frac{N_D}{n_i}\right) < 0
+    \]
+\end{itemize}
+
+\newpage
+\subsubsection{Estructura real}
+
+En una estructura MOS real, los procesos de fabricación e oxidación térmica introducen inevitablemente cargas eléctricas atrapadas en el interior del dieléctrico y en la interfaz $\text{Si-SiO}_2$ (cargas fijas en el óxido, estados de interfaz, cargas iónicas móviles y cargas atrapadas por radiación). El efecto electrostático conjunto de estas imperfecciones se modela mediante una densidad superficial equivalente de carga fija $Q_{SS}$ (en $\text{C/cm}^2$) situada en la superficie de separación entre el óxido y el semiconductor (habitualmente positiva, $Q_{SS} > 0$).
+
+La presencia de esta carga $Q_{SS}$ induce una carga imagen de signo opuesto en el electrodo metálico de puerta, generando un campo eléctrico adicional en el dieléctrico de espesor $d$ (o $t_{OX}$) y permitividad $\varepsilon_{OX}$. La caída de tensión adicional debida a las cargas del óxido resulta:
+\[
+V_{SS} = \frac{Q_{SS}}{\varepsilon_{OX}} d = \frac{Q_{SS}}{C_{OX}}
+\]
+donde $C_{OX} = \frac{\varepsilon_{OX}}{d}$ es la capacidad del óxido por unidad de área.
+
+En equilibrio térmico ($V_G = 0$), esta caída de tensión se suma al balance de potenciales internos ($V_{OO'} + \varphi_{S0} = -\frac{\phi_{MS}}{e} + V_{SS}$). Por consiguiente, el voltaje externo que debe aplicarse a la puerta para compensar exactamente las caídas internas y alcanzar la condición de banda plana, denominado \textbf{voltaje de banda plana} ($V_{FB}$), debe incorporar esta contribución adicional:
+\[
+V_{FB} = \frac{\phi_{MS}}{e} - V_{SS} = \frac{\phi_{MS}}{e} - \frac{Q_{SS}}{C_{OX}}
+\]
+
+De forma general, para cualquier tensión aplicada en la puerta $V_G$ que induzca un potencial superficial $\varphi_S$ y una carga total por unidad de área en el semiconductor $Q_S$, la relación entre potenciales es:
+\[
+V_G = -\frac{Q_S}{C_{OX}} + \varphi_S + \frac{\phi_{MS}}{e} - V_{SS} = -\frac{Q_S}{C_{OX}} + \varphi_S + V_{FB}
+\]
+
+Evaluando esta expresión en el inicio de la inversión fuerte ($\varphi_S = 2\varphi_F$ y $Q_S = Q_{S,\max}$), el \textbf{voltaje umbral} real resulta:
+\[
+V_T = 2\varphi_F - \frac{Q_{S,\max}}{C_{OX}} + \frac{\phi_{MS}}{e} - V_{SS} = V_{FB} + 2\varphi_F - \frac{Q_{S,\max}}{C_{OX}}
+\]
+
+\paragraph{Influencia del signo de las cargas del óxido sobre $V_T$:}
+\begin{itemize}
+    \item \textbf{Si $V_{SS} > 0$ ($Q_{SS} > 0$, caso habitual):} El voltaje umbral $V_T$ \textbf{disminuye}. Físicamente, la carga positiva $Q_{SS} > 0$ en la interfaz atrae electrones hacia la superficie del semiconductor (y repele los huecos), facilitando la formación del canal de inversión con una menor tensión de puerta.
+    \item \textbf{Si $V_{SS} < 0$ ($Q_{SS} < 0$):} El voltaje umbral $V_T$ \textbf{aumenta}. La carga negativa $Q_{SS} < 0$ atrae huecos hacia la superficie, reforzando la acumulación del sustrato tipo P y exigiendo una tensión positiva mayor en la puerta para invertir el canal.
+\end{itemize}
+
+\newpage
+\begin{ejemplo}[Calcular el voltaje de banda plana de un condensador MOS con sustrato tipo P]
+Considere un condensador MOS con sustrato de silicio tipo P dopado con $N_a = 10^{16}\text{ cm}^{-3}$, un aislante de dióxido de silicio ($\text{SiO}_2$) de espesor $t_{OX} = 20\text{ nm} = 200\,\text{\AA}$, y una puerta de polisilicio $n^+$. El número de cargas elementales positivas por unidad de superficie en el óxido es $Q'_{SS} = 5 \times 10^{10}\text{ cm}^{-2}$. Calcule el voltaje de banda plana $V_{FB}$.
+
+\tcblower
+\textbf{Solución:}
+
+De las tablas estándar de diferencia de funciones de trabajo para una puerta de polisilicio $n^+$ sobre silicio tipo P con $N_a = 10^{16}\text{ cm}^{-3}$, extraemos $\frac{\phi_{MS}}{e} \approx -1{,}1\text{ V}$.
+
+Calculamos la capacidad por unidad de área del óxido ($\varepsilon_{OX} = 3{,}9\,\varepsilon_0 = (3{,}9)(8{,}85 \times 10^{-14}\text{ F/cm})$ y $t_{OX} = 200\,\text{\AA} = 2 \times 10^{-6}\text{ cm}$):
+\[
+C_{OX} = \frac{\varepsilon_{OX}}{t_{OX}} = \frac{(3{,}9)(8{,}85 \times 10^{-14}\text{ F/cm})}{2 \times 10^{-6}\text{ cm}} = 1{,}726 \times 10^{-7}\text{ F/cm}^2
+\]
+
+Por otro lado, la densidad superficial de carga equivalente en el óxido (en $\text{C/cm}^2$) es:
+\[
+Q_{SS} = e Q'_{SS} = (5 \times 10^{10}\text{ cm}^{-2})(1{,}6 \times 10^{-19}\text{ C}) = 8 \times 10^{-9}\text{ C/cm}^2
+\]
+
+La caída de tensión debida a las cargas del óxido vale:
+\[
+V_{SS} = \frac{Q_{SS}}{C_{OX}} = \frac{8 \times 10^{-9}\text{ C/cm}^2}{1{,}726 \times 10^{-7}\text{ F/cm}^2} \approx 0{,}0463\text{ V}
+\]
+
+Por tanto, el voltaje de banda plana resulta:
+\[
+V_{FB} = \frac{\phi_{MS}}{e} - V_{SS} = -1{,}1\text{ V} - 0{,}0463\text{ V} \approx -1{,}15\text{ V}
+\]
+
+\begin{center}
+    \includegraphics[width=0.60\textwidth]{imagenes/tema5-2/T5-2_3i.png}
+    \captionof{figure}{Estructura MOS en condición de banda plana: la carga positiva $Q_{SS}$ en la interfaz induce una carga negativa en la puerta y un campo en el óxido que desplaza $V_{FB}$ en $-V_{SS}$ (efecto exagerado en el esquema).}
+    \label{fig:t5_2_3i}
+\end{center}
+
+\textbf{Comentario:} La tensión de puerta necesaria para alcanzar la condición de banda plana en este sustrato tipo P es negativa. Si aumenta la densidad de carga positiva fija en el óxido, el voltaje de banda plana se vuelve aún más negativo.
+\end{ejemplo}
+
+\newpage
+\begin{ejemplo}[Calcular el voltaje umbral de un sistema MOS usando puerta de aluminio]
+Considere un sustrato de silicio tipo P a $T = 300\text{ K}$ dopado con $N_a = 10^{15}\text{ cm}^{-3}$. Sea $Q'_{SS} = 10^{10}\text{ cm}^{-2}$ y $t_{OX} = 12\text{ nm} = 120\,\text{\AA}$. Suponiendo que el óxido es dióxido de silicio ($\text{SiO}_2$), determine el voltaje umbral $V_T$ de la estructura e interprete físicamente su signo.
+
+\tcblower
+\textbf{Solución:}
+
+De los datos de tablas para puerta de aluminio sobre silicio tipo P ($N_a = 10^{15}\text{ cm}^{-3}$), extraemos el valor $\frac{\phi_{MS}}{e} \approx -0{,}88\text{ V}$.
+
+Calculamos en primer lugar el potencial de Fermi del sustrato tipo P ($V_t = 0{,}0259\text{ V}$ y $n_i = 1{,}5 \times 10^{10}\text{ cm}^{-3}$):
+\[
+\varphi_{Fp} = V_t \ln\left(\frac{N_a}{n_i}\right) = (0{,}0259\text{ V}) \ln\left(\frac{10^{15}}{1{,}5 \times 10^{10}}\right) = 0{,}2877\text{ V}
+\]
+
+La anchura máxima de la zona de carga espacial en el inicio de inversión fuerte ($\varphi_S = 2\varphi_{Fp}$) es:
+\[
+x_{dT} = \sqrt{\frac{4\varepsilon_s \varphi_{Fp}}{e N_a}} = \left[ \frac{4(11{,}7)(8{,}85 \times 10^{-14}\text{ F/cm})(0{,}2877\text{ V})}{(1{,}6 \times 10^{-19}\text{ C})(10^{15}\text{ cm}^{-3})} \right]^{1/2} = 8{,}63 \times 10^{-5}\text{ cm}
+\]
+
+La densidad superficial máxima de carga en la zona de vaciamiento (en módulo) resulta:
+\[
+|Q_{S,\max}| = e N_a x_{dT} = (1{,}6 \times 10^{-19}\text{ C})(10^{15}\text{ cm}^{-3})(8{,}63 \times 10^{-5}\text{ cm}) = 1{,}381 \times 10^{-8}\text{ C/cm}^2
+\]
+siendo $Q_{S,\max} = -1{,}381 \times 10^{-8}\text{ C/cm}^2$ al estar constituida por iones aceptores negativos.
+
+Calculamos ahora la capacidad del óxido ($t_{OX} = 12\text{ nm} = 1{,}2 \times 10^{-6}\text{ cm}$) y el desplazamiento de tensión $V_{SS}$:
+\[
+C_{OX} = \frac{\varepsilon_{OX}}{t_{OX}} = \frac{(3{,}9)(8{,}85 \times 10^{-14}\text{ F/cm})}{1{,}2 \times 10^{-6}\text{ cm}} = 2{,}876 \times 10^{-7}\text{ F/cm}^2
+\]
+\[
+Q_{SS} = e Q'_{SS} = (10^{10}\text{ cm}^{-2})(1{,}6 \times 10^{-19}\text{ C}) = 1{,}6 \times 10^{-9}\text{ C/cm}^2
+\]
+\[
+V_{SS} = \frac{Q_{SS}}{C_{OX}} = \frac{1{,}6 \times 10^{-9}\text{ C/cm}^2}{2{,}876 \times 10^{-7}\text{ F/cm}^2} = 0{,}00556\text{ V}
+\]
+
+Sustituyendo todos los términos en la ecuación del voltaje umbral obtenemos:
+\[
+V_T = 2\varphi_{Fp} - \frac{Q_{S,\max}}{C_{OX}} + \frac{\phi_{MS}}{e} - V_{SS} = 2(0{,}2877) + \frac{1{,}381 \times 10^{-8}}{2{,}876 \times 10^{-7}} - 0{,}88 - 0{,}00556 = -0{,}262\text{ V}
+\]
+
+\paragraph{¿Qué significa que el resultado sea negativo? Clasificación de los MOSFET:}
+El hecho de que $V_T < 0$ en un dispositivo de canal N indica que el bajo dopado del sustrato tipo P, combinado con la diferencia negativa de funciones de trabajo ($\phi_{MS}/e < 0$) y la carga positiva fija en el óxido ($Q_{SS} > 0$), curva las bandas hacia abajo lo suficiente como para que \textbf{en equilibrio térmico ($V_G = 0$), sin aplicar ningún voltaje externo en la puerta, ya exista una capa de inversión de electrones} conectando fuente y drenador.
+
+En función del signo del voltaje umbral $V_T$, los transistores MOSFET (de canal N) se clasifican en dos familias operacionales:
+\begin{itemize}
+    \item \textbf{MOSFET de enriquecimiento o acumulación ($V_T > 0$):} En ausencia de polarización en la puerta ($V_G = 0$) no existe canal conductor (dispositivo normalmente apagado). Es necesario aplicar un voltaje externo positivo $V_G > V_T > 0$ para inducir la capa de inversión y permitir que el semiconductor conduzca corriente entre fuente y drenador.
+    \item \textbf{MOSFET de deplexión o empobrecimiento ($V_T < 0$):} Sin voltaje aplicado en la puerta ($V_G = 0$), el canal de inversión ya está formado y el dispositivo conduce corriente (dispositivo normalmente encendido). Para interrumpir la conducción es preciso aplicar una tensión negativa en la puerta ($V_G \leq V_T < 0$) que vacíe el canal.
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.90\textwidth]{imagenes/tema5-2/T5-2_3j.png}
+    \captionof{figure}{MOSFET de canal N con $V_G = 0$: sin canal en el dispositivo de enriquecimiento ($V_T > 0$) y con el canal de inversión ya formado en el de deplexión ($V_T < 0$).}
+    \label{fig:t5_2_3j}
+\end{center}
+
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{imagenes/tema5-2/T5-2_3k.png}
+    \captionof{figure}{Curvas de transferencia $I_D$--$V_G$ cualitativas de un MOSFET de canal N de enriquecimiento y de deplexión.}
+    \label{fig:t5_2_3k}
+\end{center}
+\end{ejemplo}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+%========================================================
+% PROBLEMAS RESUELTOS
+%========================================================
+\section{Problemas resueltos}
+\setcounter{problemacontador}{1}
+%===================
+% Problema 10: Diagrama de bandas, voltaje umbral y estado de carga en estructura MIS
+%===================
+\begin{problema}[Diagrama de bandas, voltaje umbral y estado de carga en estructura MIS]
+De una estructura MIS se conocen los siguientes datos:
+\begin{itemize}
+    \item \textbf{Metal:} $\phi_M = \SI{3}{\eV}$.
+    \item \textbf{Aislante:} $\chi = \SI{0.5}{\eV}$, $d = \SI{0.6e-4}{\cm}$, $\varepsilon_{ox} = \SI{3.4e-13}{\F/\cm}$.
+    \item \textbf{Semiconductor} (homogéneo y con todas las impurezas ionizadas): $\chi_s = \SI{3}{\eV}$, $\text{GAP} = \SI{1.2}{\eV}$, $\varepsilon_s = \SI{1.4e-12}{\F/\cm}$, $\phi_s = \SI{3.4}{\eV}$, $n_i = \SI{5e11}{\cm^{-3}}$.
+\end{itemize}
+Además, suponemos que el nivel de Fermi intrínseco está en el centro del GAP.
+\begin{enumerate}[label=\alph*)]
+    \item Decir de qué tipo de semiconductor se trata y obtener su concentración de mayoritarios.
+    \item Dibujar el diagrama de bandas de dicha estructura en equilibrio.
+    \item Calcular el voltaje umbral suponiendo ionización total en el semiconductor.
+    \item ¿En qué estado de carga se encuentra el semiconductor en equilibrio? Razónese.
+\end{enumerate}
+\tcblower
+\textbf{a) Tipo de semiconductor y concentración de portadores mayoritarios}
+
+Tomando el nivel de vacío ($E_0$) como referencia común de energías, el fondo de la banda de conducción del semiconductor se encuentra a $\chi_s = \SI{3}{\eV}$ por debajo de $E_0$. Dado que el nivel de Fermi intrínseco $E_{Fi}$ se sitúa en el centro de la banda prohibida ($\text{GAP}/2 = \SI{0.6}{\eV}$ por debajo de $E_C$), su distancia respecto al nivel de vacío es:
+\[
+E_0 - E_{Fi} = \chi_s + \frac{E_g}{2} = \SI{3}{\eV} + \SI{0.6}{\eV} = \SI{3.6}{\eV}
+\]
+
+Por otro lado, la función de trabajo del semiconductor indica que el nivel de Fermi $E_F$ se sitúa a $\phi_s = \SI{3.4}{\eV}$ por debajo del nivel de vacío ($E_0 - E_F = \SI{3.4}{\eV}$). Comparando ambas posiciones:
+\[
+E_F - E_{Fi} = (E_0 - E_{Fi}) - (E_0 - E_F) = \SI{3.6}{\eV} - \SI{3.4}{\eV} = +\SI{0.2}{\eV} > 0
+\]
+o, expresado en términos del potencial de Fermi $\varphi_F$:
+\[
+e\varphi_F = E_{Fi} - E_F = \phi_s - \left(\chi_s + \frac{E_g}{2}\right) = \SI{3.4}{\eV} - \SI{3.6}{\eV} = -\SI{0.2}{\eV} \implies \varphi_F = -\SI{0.2}{\V}
+\]
+
+Dado que el nivel de Fermi está por encima del nivel intrínseco ($E_F > E_{Fi}$, más próximo a la banda de conducción), se trata de un \textbf{semiconductor extrínseco tipo N}, cuyos portadores mayoritarios son los \textbf{electrones}.
+
+Bajo la hipótesis de ionización total de las impurezas donadoras ($n_0 \approx N_D$) y tomando $k_B T = \SI{0.0259}{\eV}$ a $T = \SI{300}{\K}$:
+\[
+N_D \approx n_0 = n_i \exp\left(\frac{E_F - E_{Fi}}{k_B T}\right) = (\SI{5e11}{\cm^{-3}}) \exp\left(\frac{0.2}{0.0259}\right) \approx \SI{1.13e15}{\cm^{-3}}
+\]
+(Nota: empleando la aproximación $k_B T = \SI{0.025}{\eV}$, se obtiene $N_D \approx \SI{1.50e15}{\cm^{-3}}$).
+
+\textbf{b) Diagrama de bandas de la estructura MIS en equilibrio}
+
+Para construir el diagrama energético en equilibsrio térmico ($V_G = \SI{0}{\V}$), representamos primero los niveles aislados de cada material respecto al nivel de vacío y evaluamos las discontinuidades fijas en las interfaces:
+\begin{itemize}
+    \item \textbf{Barrera metal-aislante:} $\Phi_{B,\text{M-ox}} = \phi_M - \chi = \SI{3.0}{\eV} - \SI{0.5}{\eV} = \SI{2.5}{\eV}$.
+    \item \textbf{Discontinuidad semiconductor-aislante:} $\Delta E_C = \chi_s - \chi = \SI{3.0}{\eV} - \SI{0.5}{\eV} = \SI{2.5}{\eV}$.
+    \item \textbf{Posición de las bandas en el volumen del semiconductor:} $E_{C,\text{bulk}} - E_F = \phi_s - \chi_s = \SI{0.4}{\eV}$, y $E_F - E_{V,\text{bulk}} = E_g - \SI{0.4}{\eV} = \SI{0.8}{\eV}$.
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.75\textwidth]{imagenes/tema5-2/T5-2_P10_a.png}
+    \captionof{figure}{Niveles energéticos de los materiales aislados referidos al nivel de vacío.}
+    \label{fig:t5_2_p10_a}
+\end{center}
+
+Al poner en contacto los materiales en equilibrio térmico, el nivel de Fermi debe ser constante en toda la estructura ($E_{FM} = E_{FS}$). Como $\phi_M = \SI{3.0}{\eV} < \phi_s = \SI{3.4}{\eV}$, la diferencia de funciones de trabajo es negativa:
+\[
+\phi_{MS} = \phi_M - \phi_s = \SI{3.0}{\eV} - \SI{3.4}{\eV} = -\SI{0.4}{\eV}
+\]
+En equilibrio ($V_G = \SI{0}{\V}$), la caída de potencial en el aislante ($V_{ox,0}$) y el potencial superficial en el semiconductor ($\varphi_{S0}$) deben compensar esta diferencia:
+\[
+V_{ox,0} + \varphi_{S0} = -\frac{\phi_{MS}}{e} = +\SI{0.4}{\V}
+\]
+Esto implica que $\varphi_{S0} > 0$, por lo que las bandas del semiconductor se curvan \textbf{hacia abajo} en las proximidades de la interfaz con el aislante, mientras que la banda de conducción del aislante desciende linealmente desde el metal hacia el semiconductor manteniendo fijas las barreras de $\SI{2.5}{\eV}$ en ambos extremos.
+
+\begin{center}
+    \includegraphics[width=0.75\textwidth]{imagenes/tema5-2/T5-2_P10_b.png}
+    \captionof{figure}{Diagrama de bandas de energía de la estructura MIS en equilibrio térmico ($V_G = \SI{0}{\V}$).}
+    \label{fig:t5_2_p10_b}
+\end{center}
+
+\textbf{c) Cálculo del voltaje umbral ($V_T$)}
+
+La capacidad por unidad de área del aislante de espesor $d = \SI{0.6e-4}{\cm}$ es:
+\[
+C_{ox} = \frac{\varepsilon_{ox}}{d} = \frac{\SI{3.4e-13}{\F/\cm}}{\SI{0.6e-4}{\cm}} \approx \SI{5.67e-9}{\F/\cm^2}
+\]
+
+En un semiconductor tipo N, la inversión fuerte (formación de un canal de huecos en la superficie) se alcanza cuando el potencial superficial iguala el doble del potencial de Fermi ($\varphi_S = 2\varphi_F = -\SI{0.4}{\V}$). En este umbral, la densidad superficial máxima de carga espacial en la zona de vaciamiento (constituida por iones donadores positivos $N_D^+$) es:
+\begin{align*}
+Q_{S,\max} & = \sqrt{2 e \varepsilon_s N_D |2\varphi_F|}\\
+& = \sqrt{2 \times (\SI{1.6e-19}{\coulomb}) \times (\SI{1.4e-12}{\F/\cm}) \times (\SI{1.13e15}{\cm^{-3}}) \times (\SI{0.4}{\V})}\\
+& \approx +\SI{1.43e-8}{\coulomb/\cm^2}
+\end{align*}
+(Con $N_D = \SI{1.50e15}{\cm^{-3}}$ se obtiene $Q_{S,\max} \approx +\SI{1.64e-8}{\coulomb/\cm^2}$).
+
+Sustituyendo cada contribución en la expresión del voltaje umbral ideal:
+\[
+V_T = -\frac{Q_{S,\max}}{C_{ox}} + 2\varphi_F + \frac{\phi_{MS}}{e} = -\frac{\SI{1.43e-8}{\coulomb/\cm^2}}{\SI{5.67e-9}{\F/\cm^2}} - \SI{0.40}{\V} - \SI{0.40}{\V} \approx -\SI{3.33}{\V}
+\]
+(Con $k_B T = \SI{0.025}{\eV}$, resulta $V_T = -\SI{2.89}{\V} - \SI{0.40}{\V} - \SI{0.40}{\V} \approx -\SI{3.69}{\V}$).
+
+\textbf{d) Estado de carga del semiconductor en equilibrio}
+
+Puesto que la función de trabajo del metal es menor que la del semiconductor ($\phi_M < \phi_s$), al alcanzar el equilibrio termodinámico se produce una transferencia neta de electrones desde el metal hacia el semiconductor. En consecuencia, el metal queda cargado positivamente ($Q_M > 0$) y el semiconductor adquiere una carga neta negativa ($Q_S = -Q_M < 0$).
+
+Desde el diagrama de bandas, la curvatura descendente de las bandas del semiconductor en la interfaz ($\varphi_{S0} > 0$) aproxima el borde de la banda de conducción $E_C$ al nivel de Fermi $E_F$. Esto provoca un incremento exponencial de la concentración superficial de electrones mayoritarios respecto a su valor en el volumen:
+\[
+n_s = N_D \exp\left(\frac{e\varphi_{S0}}{k_B T}\right) > N_D
+\]
+Por tanto, en equilibrio térmico ($V_G = \SI{0}{\V}$), la superficie del semiconductor se encuentra en régimen de \textbf{acumulación} de electrones.
+\end{problema}
+

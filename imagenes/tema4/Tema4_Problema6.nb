@@ -1,0 +1,471 @@
+Notebook[{Cell[
+BoxData[{RowBox[{RowBox[{"(*"," ",RowBox[{"===",RowBox[{"=="," ",RowBox[
+{"BLOQUE"," ","COM\[CapitalUAcute]N"," ",RowBox[{"(",RowBox[{"ejecutar"," ","primero"}],")"}]}]}]," ","===","=="}]," ","*)"}],"\n",RowBox[
+{RowBox[{"colAzul","    ","="," ",RowBox[{"RGBColor","[",RowBox[{"0.10",","," ","0.30",","," ","0.75"}],"]"}]}],";"}]}],"\n",RowBox[
+{RowBox[{"colRojo","    ","="," ",RowBox[{"RGBColor","[",RowBox[{"0.80",","," ","0.10",","," ","0.10"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"colVerde","   ","="," ",RowBox[{"RGBColor","[",RowBox[{"0.05",","," ","0.45",","," ","0.20"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"colNaranja"," ","="," ",RowBox[{"RGBColor","[",RowBox[{"0.85",","," ","0.45",","," ","0.05"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"colGris","    ","="," ",RowBox[{"GrayLevel","[","0.35","]"}]}],";"}],"\n",RowBox[
+{RowBox[{"colMetal","   ","="," ",RowBox[{"RGBColor","[",RowBox[{"0.94",","," ","0.89",","," ","0.78"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"colZCE","     ","="," ",RowBox[{"GrayLevel","[","0.84","]"}]}],";"}],"\n",RowBox[
+{RowBox[{"colNeutra","  ","="," ",RowBox[{"RGBColor","[",RowBox[{"0.91",","," ","0.95",","," ","1.0"}],"]"}]}],";"}],RowBox[
+{"\n","\n"}],RowBox[{RowBox[{RowBox[{"est","[",RowBox[{"t_",","," ",RowBox[{"s_",":"," ","12"}],","," ",RowBox[
+{"c_",":"," ","Black"}]}],"]"}]," ",":="," ",RowBox[{"Style","[",RowBox[{"t",","," ",RowBox[
+{"FontFamily"," ","\[Rule]"," ","\"Arial\""}],","," ",RowBox[{"FontSize"," ","\[Rule]"," ","s"}],","," ",RowBox[
+{"FontColor"," ","\[Rule]"," ","c"}]}],"]"}]}],";"}],"\n",RowBox[{RowBox[{RowBox[
+{"v","[",RowBox[{"a_",","," ","b_"}],"]"}]," ",":="," ",RowBox[{"Subscript","[",RowBox[
+{RowBox[{"Style","[",RowBox[{"a",","," ","Italic"}],"]"}],","," ","b"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{RowBox[{"flecha2","[",RowBox[{"p1_",","," ","p2_",","," ",RowBox[{"c_",":"," ","Black"}],","," ",RowBox[
+{"h_",":"," ","0.02"}]}],"]"}]," ",":=","\n","  ",RowBox[{"{",RowBox[{"c",","," ",RowBox[
+{"Thickness","[","0.003","]"}],","," ",RowBox[{"Arrowheads","[","h","]"}],","," ",RowBox[
+{"Arrow","[",RowBox[{"{",RowBox[{"p1",","," ","p2"}],"}"}],"]"}],","," ",RowBox[{"Arrow","[",RowBox[
+{"{",RowBox[{"p2",","," ","p1"}],"}"}],"]"}]}],"}"}]}],";"}],"\n",RowBox[{RowBox[
+{RowBox[{"mas","[","p_","]"}],"   ",":="," ",RowBox[{"{",RowBox[{"Black",","," ",RowBox[
+{"Thickness","[","0.002","]"}],","," ",RowBox[{"Circle","[",RowBox[{"p",","," ","0.07"}],"]"}],",","\n","   ",RowBox[
+{"Line","[",RowBox[{"{",RowBox[{RowBox[{"p"," ","+"," ",RowBox[{"{",RowBox[{RowBox[
+{"-","0.04"}],","," ","0"}],"}"}]}],","," ",RowBox[{"p"," ","+"," ",RowBox[{"{",RowBox[
+{"0.04",","," ","0"}],"}"}]}]}],"}"}],"]"}],","," ",RowBox[{"Line","[",RowBox[{"{",RowBox[
+{RowBox[{"p"," ","+"," ",RowBox[{"{",RowBox[{"0",","," ",RowBox[{"-","0.04"}]}],"}"}]}],","," ",RowBox[
+{"p"," ","+"," ",RowBox[{"{",RowBox[{"0",","," ","0.04"}],"}"}]}]}],"}"}],"]"}]}],"}"}]}],";"}],"\n",RowBox[
+{RowBox[{RowBox[{"menos","[","p_","]"}]," ",":="," ",RowBox[{"{",RowBox[{"Black",","," ",RowBox[
+{"Thickness","[","0.002","]"}],","," ",RowBox[{"Circle","[",RowBox[{"p",","," ","0.07"}],"]"}],",","\n","   ",RowBox[
+{"Line","[",RowBox[{"{",RowBox[{RowBox[{"p"," ","+"," ",RowBox[{"{",RowBox[{RowBox[
+{"-","0.04"}],","," ","0"}],"}"}]}],","," ",RowBox[{"p"," ","+"," ",RowBox[{"{",RowBox[
+{"0.04",","," ","0"}],"}"}]}]}],"}"}],"]"}]}],"}"}]}],";"}],RowBox[{"\n","\n"}],RowBox[
+{RowBox[{RowBox[{"VB"," ","="," ","0.25"}],";"}],"   ",RowBox[{"(*"," ",RowBox[{"V_B"," ","en"," ",RowBox[
+{"eV",":"," ",RowBox[{"unidades"," ","de"," ","energ\[IAcute]a"," ","del"," ","diagrama"}]}]}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{RowBox[{"W0"," ","="," ","0.8"}],";"}],"    ",RowBox[{"(*"," ",RowBox[{"anchura"," ","de"," ","la"," ","ZCE"," ","en"," ","equilibrio"," ",RowBox[
+{"(",RowBox[{"unidades"," ","arbitrarias"}],")"}]}]," ","*)"}]}]}],"Input",CellLabel -> "In[1]:= ",
+ExpressionUUID -> "df6e55ef-ce7c-4b5d-a1b2-9e2de04a74a0"],Cell[
+CellGroupData[{Cell[
+BoxData[
+{RowBox[{RowBox[{"(*"," ",RowBox[{"===",RowBox[{"=="," ",RowBox[{"T4_P6",RowBox[{"_b",":"," ",RowBox[
+{RowBox[{"diagrama"," ","de"," ","bandas"," ","en"," ","equilibrio"}]," ","===","=="}]}]}]}]}]," ","*)"}],"\n",RowBox[
+{RowBox[{"Wd"," ","="," ","W0"}],";"," ",RowBox[{"xL"," ","="," ",RowBox[{"-","1.2"}]}],";"," ",RowBox[
+{"xR"," ","="," ",RowBox[{"Wd"," ","+"," ","1.6"}]}],";"}]}],"\n",RowBox[{RowBox[
+{"ySup"," ","="," ","1.2"}],";"," ",RowBox[{"yInf"," ","="," ",RowBox[{"-","1.0"}]}],";"}],"\n",RowBox[
+{RowBox[{RowBox[{"xa"," ","="," ",RowBox[{"Wd"," ","+"," ","0.3"}]}],";"}],"        ",RowBox[
+{"(*"," ",RowBox[{"posici\[OAcute]n"," ","de"," ","la"," ","cota"," ","eV_B"}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{RowBox[{"xg"," ","="," ",RowBox[{"xR"," ","-"," ","0.25"}]}],";"}],"       ",RowBox[
+{"(*"," ",RowBox[{"posici\[OAcute]n"," ","de"," ","las"," ","cotas"," ","de"," ","la"," ","zona"," ","neutra"}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{RowBox[{RowBox[{"ECb","[","x_","]"}]," ",":="," ",RowBox[{"0.75"," ","-"," ",RowBox[
+{"VB"," ",RowBox[{RowBox[{"(",RowBox[{"1"," ","-"," ",RowBox[{"x","/","Wd"}]}],")"}],"^","2"}]}]}]}],";"}],"      ",RowBox[
+{"(*"," ",RowBox[{"E_C",RowBox[{"(","x",")"}]," ","medida"," ","desde"," ","E_F"}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{"curvaC"," ","="," ",RowBox[{"Join","[",RowBox[{RowBox[{"Table","[",RowBox[
+{RowBox[{"{",RowBox[{"x",","," ",RowBox[{"ECb","[","x","]"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{"x",","," ",RowBox[{"Subdivide","[",RowBox[{"0",","," ","Wd",","," ","60"}],"]"}]}],"}"}]}],"]"}],","," ",RowBox[
+{"{",RowBox[{"{",RowBox[{"xR",","," ","0.75"}],"}"}],"}"}]}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"curvaV"," ","="," ",RowBox[{"Join","[",RowBox[{RowBox[{"Table","[",RowBox[
+{RowBox[{"{",RowBox[{"x",","," ",RowBox[{RowBox[{"ECb","[","x","]"}]," ","-"," ","1"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{"x",","," ",RowBox[{"Subdivide","[",RowBox[{"0",","," ","Wd",","," ","60"}],"]"}]}],"}"}]}],"]"}],","," ",RowBox[
+{"{",RowBox[{"{",RowBox[{"xR",","," ",RowBox[{"-","0.25"}]}],"}"}],"}"}]}],"]"}]}],";"}],RowBox[
+{"\n","\n"}],RowBox[{RowBox[{"figPb"," ","="," ",RowBox[{"Graphics","[",RowBox[{RowBox[
+{"{","\n","    ",RowBox[{"(*"," ","regiones"," ","*)"}],"\n","    ",RowBox[{RowBox[
+{"{",RowBox[{RowBox[{"EdgeForm","[","None","]"}],",","\n","     ",RowBox[{"FaceForm","[","colMetal","]"}],","," ",RowBox[
+{"Rectangle","[",RowBox[{RowBox[{"{",RowBox[{"xL",","," ","yInf"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"0",","," ","ySup"}],"}"}]}],"]"}],",","\n","     ",RowBox[{"FaceForm","[","colZCE","]"}],","," ",RowBox[
+{"Rectangle","[",RowBox[{RowBox[{"{",RowBox[{"0",","," ","yInf"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"Wd",","," ","ySup"}],"}"}]}],"]"}],",","\n","     ",RowBox[{"FaceForm","[","colNeutra","]"}],","," ",RowBox[
+{"Rectangle","[",RowBox[{RowBox[{"{",RowBox[{"Wd",","," ","yInf"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"xR",","," ","ySup"}],"}"}]}],"]"}]}],"}"}],",","\n","    ",RowBox[{"{",RowBox[
+{RowBox[{"EdgeForm","[",RowBox[{"{",RowBox[{"Black",","," ",RowBox[{"Thickness","[","0.003","]"}]}],"}"}],"]"}],","," ",RowBox[
+{"FaceForm","[","None","]"}],","," ",RowBox[{"Rectangle","[",RowBox[{RowBox[{"{",RowBox[
+{"xL",","," ","yInf"}],"}"}],","," ",RowBox[{"{",RowBox[{"xR",","," ","ySup"}],"}"}]}],"]"}]}],"}"}],",","\n","    ",RowBox[
+{"{",RowBox[{"Black",","," ",RowBox[{"Thickness","[","0.005","]"}],","," ",RowBox[
+{"Line","[",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"0",","," ","yInf"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"0",","," ","ySup"}],"}"}]}],"}"}],"]"}]}],"}"}],",","\n","    ",RowBox[
+{"{",RowBox[{"colGris",","," ",RowBox[{"Dashing","[",RowBox[{"{",RowBox[{"0.008",","," ","0.008"}],"}"}],"]"}],","," ",RowBox[
+{"Thickness","[","0.002","]"}],","," ",RowBox[{"Line","[",RowBox[{"{",RowBox[{RowBox[
+{"{",RowBox[{"Wd",","," ","yInf"}],"}"}],","," ",RowBox[{"{",RowBox[{"Wd",","," ","ySup"}],"}"}]}],"}"}],"]"}]}],"}"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{"\"Metal\"",","," ","13"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"xL","/","2"}],","," ","1.0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{"\"ZCE\"",","," ","13"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"Wd","/","2"}],","," ","1.0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{RowBox[{"Column","[",RowBox[{RowBox[
+{"{",RowBox[{"\"Semiconductor P\"",","," ","\"(zona neutra)\""}],"}"}],","," ",RowBox[
+{"Alignment"," ","\[Rule]"," ","Center"}]}],"]"}],","," ","12"}],"]"}],",","\n","     ",RowBox[
+{"{",RowBox[{RowBox[{RowBox[{"(",RowBox[{"Wd"," ","+"," ","xR"}],")"}],"/","2"}],","," ","0.98"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"(*"," ",RowBox[{"cota"," ","W"}]," ","*)"}],"\n","    ",RowBox[{"{",RowBox[{"colGris",","," ",RowBox[
+{"Dashing","[",RowBox[{"{",RowBox[{"0.008",","," ","0.008"}],"}"}],"]"}],","," ",RowBox[
+{"Thickness","[","0.002","]"}],",","\n","     ",RowBox[{"Line","[",RowBox[{"{",RowBox[
+{RowBox[{"{",RowBox[{"0",","," ","ySup"}],"}"}],","," ",RowBox[{"{",RowBox[{"0",","," ","1.55"}],"}"}]}],"}"}],"]"}],","," ",RowBox[
+{"Line","[",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"Wd",","," ","ySup"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"Wd",","," ","1.55"}],"}"}]}],"}"}],"]"}]}],"}"}],",","\n","    ",RowBox[
+{"flecha2","[",RowBox[{RowBox[{"{",RowBox[{"0",","," ","1.45"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"Wd",","," ","1.45"}],"}"}]}],"]"}],",","\n","    ",RowBox[{"Text","[",RowBox[
+{RowBox[{"est","[",RowBox[{RowBox[{"Style","[",RowBox[{"\"W\"",","," ","Italic"}],"]"}],","," ","13"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"Wd","/","2"}],","," ","1.64"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"(*"," ",RowBox[{"nivel"," ","de"," ","Fermi"," ","com\[UAcute]n"}]," ","*)"}],"\n","    ",RowBox[
+{"{",RowBox[{"Black",","," ",RowBox[{"Dashing","[",RowBox[{"{",RowBox[{"0.012",","," ","0.01"}],"}"}],"]"}],","," ",RowBox[
+{"Thickness","[","0.003","]"}],","," ",RowBox[{"Line","[",RowBox[{"{",RowBox[{RowBox[
+{"{",RowBox[{"xL",","," ","0"}],"}"}],","," ",RowBox[{"{",RowBox[{"xR",","," ","0"}],"}"}]}],"}"}],"]"}]}],"}"}],",","\n","    ",RowBox[
+{"(*"," ","bandas"," ","*)"}],"\n","    ",RowBox[{"{",RowBox[{"colAzul",","," ",RowBox[
+{"Thickness","[","0.006","]"}],","," ",RowBox[{"Line","[","curvaC","]"}]}],"}"}],",","\n","    ",RowBox[
+{"{",RowBox[{"colRojo",","," ",RowBox[{"Thickness","[","0.006","]"}],","," ",RowBox[
+{"Line","[","curvaV","]"}]}],"}"}],",","\n","    ",RowBox[{"Text","[",RowBox[{RowBox[
+{"est","[",RowBox[{RowBox[{"v","[",RowBox[{"\"E\"",","," ","\"F\""}],"]"}],","," ","13"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"xR"," ","+"," ","0.06"}],","," ","0"}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","1"}],","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{RowBox[{"v","[",RowBox[{"\"E\"",","," ","\"C\""}],"]"}],","," ","13",","," ","colAzul"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"xR"," ","+"," ","0.06"}],","," ","0.75"}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","1"}],","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{RowBox[{"v","[",RowBox[{"\"E\"",","," ","\"V\""}],"]"}],","," ","13",","," ","colRojo"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"xR"," ","+"," ","0.06"}],","," ",RowBox[{"-","0.25"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","1"}],","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"(*"," ",RowBox[{"separaciones"," ","fijas"," ","en"," ","la"," ","interfaz"," ",RowBox[
+{"(",RowBox[{"x"," ","="," ","0"}],")"}]}]," ","*)"}],"\n","    ",RowBox[{"{",RowBox[
+{"colGris",","," ",RowBox[{"Dashing","[",RowBox[{"{",RowBox[{"0.006",","," ","0.008"}],"}"}],"]"}],","," ",RowBox[
+{"Thickness","[","0.002","]"}],",","\n","     ",RowBox[{"Line","[",RowBox[{"{",RowBox[
+{RowBox[{"{",RowBox[{RowBox[{"-","0.6"}],","," ","0.5"}],"}"}],","," ",RowBox[{"{",RowBox[
+{"0",","," ","0.5"}],"}"}]}],"}"}],"]"}],","," ",RowBox[{"Line","[",RowBox[{"{",RowBox[
+{RowBox[{"{",RowBox[{RowBox[{"-","0.6"}],","," ",RowBox[{"-","0.5"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{"xa",","," ",RowBox[{"-","0.5"}]}],"}"}]}],"}"}],"]"}]}],"}"}],",","\n","    ",RowBox[
+{"flecha2","[",RowBox[{RowBox[{"{",RowBox[{RowBox[{"-","0.45"}],","," ","0"}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","0.45"}],","," ","0.5"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"flecha2","[",RowBox[{RowBox[{"{",RowBox[{RowBox[{"-","0.45"}],","," ","0"}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","0.45"}],","," ",RowBox[{"-","0.5"}]}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{"\"0.5 eV\"",","," ","11"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","0.52"}],","," ","0.3"}],"}"}],","," ",RowBox[{"{",RowBox[
+{"1",","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[{"Text","[",RowBox[{RowBox[
+{"est","[",RowBox[{"\"0.5 eV\"",","," ","11"}],"]"}],","," ",RowBox[{"{",RowBox[{RowBox[
+{"-","0.52"}],","," ",RowBox[{"-","0.3"}]}],"}"}],","," ",RowBox[{"{",RowBox[{"1",","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"(*"," ",RowBox[{"separaciones"," ","en"," ","la"," ","zona"," ","neutra"}]," ","*)"}],"\n","    ",RowBox[
+{"flecha2","[",RowBox[{RowBox[{"{",RowBox[{"xg",","," ","0"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"xg",","," ","0.75"}],"}"}]}],"]"}],",","\n","    ",RowBox[{"flecha2","[",RowBox[
+{RowBox[{"{",RowBox[{"xg",","," ","0"}],"}"}],","," ",RowBox[{"{",RowBox[{"xg",","," ",RowBox[
+{"-","0.25"}]}],"}"}],","," ","Black",","," ","0.012"}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{"\"0.75 eV\"",","," ","11"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"xg"," ","-"," ","0.07"}],","," ","0.375"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"1",","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[{"Text","[",RowBox[
+{RowBox[{"est","[",RowBox[{"\"0.25 eV\"",","," ","11"}],"]"}],","," ",RowBox[{"{",RowBox[
+{RowBox[{"xg"," ","-"," ","0.07"}],","," ",RowBox[{"-","0.125"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{"1",","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[{"(*"," ",RowBox[
+{"curvatura"," ","total"," ","de"," ","las"," ",RowBox[{"bandas",":"," ",RowBox[{"e"," ","V_B"}]}]}]," ","*)"}],"\n","    ",RowBox[
+{"flecha2","[",RowBox[{RowBox[{"{",RowBox[{"xa",","," ",RowBox[{"-","0.5"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{"xa",","," ",RowBox[{"-","0.25"}]}],"}"}],","," ","colVerde",","," ","0.012"}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{RowBox[{"Row","[",RowBox[{"{",RowBox[
+{"\"e\"",","," ",RowBox[{"v","[",RowBox[{"\"V\"",","," ","\"B\""}],"]"}],","," ","\" = 0.25 eV\""}],"}"}],"]"}],","," ","11",","," ","colVerde"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"xa"," ","+"," ","0.08"}],","," ",RowBox[{"-","0.375"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","1"}],","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"(*"," ","cargas"," ","*)"}],"\n","    ",RowBox[{"mas","[",RowBox[{"{",RowBox[{RowBox[
+{"-","0.4"}],","," ",RowBox[{"-","0.8"}]}],"}"}],"]"}],","," ",RowBox[{"mas","[",RowBox[
+{"{",RowBox[{RowBox[{"-","0.15"}],","," ",RowBox[{"-","0.8"}]}],"}"}],"]"}],",","\n","    ",RowBox[
+{"menos","[",RowBox[{"{",RowBox[{"0.16",","," ",RowBox[{"-","0.8"}]}],"}"}],"]"}],","," ",RowBox[
+{"menos","[",RowBox[{"{",RowBox[{"0.4",","," ",RowBox[{"-","0.8"}]}],"}"}],"]"}],","," ",RowBox[
+{"menos","[",RowBox[{"{",RowBox[{"0.64",","," ",RowBox[{"-","0.8"}]}],"}"}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{"\"Carga +\"",","," ","11"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","0.7"}],","," ",RowBox[{"-","1.25"}]}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{"\"x = 0\"",","," ","11"}],"]"}],","," ",RowBox[
+{"{",RowBox[{"0",","," ",RowBox[{"-","1.25"}]}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{RowBox[{"Row","[",RowBox[{"{",RowBox[
+{"\"Carga \[Minus]  (\"",","," ",RowBox[{"Subsuperscript","[",RowBox[{RowBox[{"Style","[",RowBox[
+{"\"N\"",","," ","Italic"}],"]"}],","," ","\"A\"",","," ","\"\[Minus]\""}],"]"}],","," ","\")\""}],"}"}],"]"}],","," ","11"}],"]"}],",","\n","     ",RowBox[
+{"{",RowBox[{"0.6",","," ",RowBox[{"-","1.25"}]}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{"\"Equilibrio t\[EAcute]rmico (V = 0)\"",","," ","11",","," ","colGris"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{RowBox[{"(",RowBox[{"xL"," ","+"," ","xR"}],")"}],"/","2"}],","," ",RowBox[
+{"-","1.45"}]}],"}"}]}],"]"}]}],"\n","   ","}"}],",","\n","   ",RowBox[{"PlotRange"," ","\[Rule]"," ",RowBox[
+{"{",RowBox[{RowBox[{"{",RowBox[{RowBox[{"-","1.4"}],","," ","3.0"}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","1.7"}],","," ","1.85"}],"}"}]}],"}"}]}],","," ",RowBox[
+{"ImagePadding"," ","\[Rule]"," ","5"}],",","\n","   ",RowBox[{"BaseStyle"," ","\[Rule]"," ",RowBox[
+{"{",RowBox[{"FontFamily"," ","\[Rule]"," ","\"Arial\""}],"}"}]}],","," ",RowBox[
+{"ImageSize"," ","\[Rule]"," ","520"}]}],"]"}]}],";"}],RowBox[{"\n","\n"}],"figPb","\n",RowBox[
+{RowBox[{"Export","[",RowBox[{RowBox[{"CloudObject","[","\"T4_P6_b.png\"","]"}],","," ","figPb",","," ","\"PNG\"",","," ",RowBox[
+{"Background"," ","\[Rule]"," ","None"}],","," ",RowBox[{"ImageResolution"," ","\[Rule]"," ","300"}],","," ",RowBox[
+{"ImageSize"," ","\[Rule]"," ","520"}]}],"]"}],";"}]}],"Input",CellLabel -> "In[46]:= ",
+ExpressionUUID -> "faaf64d4-4cd5-47c6-908f-7efb91dad950"],Cell[
+BoxData[GraphicsBox[
+{{EdgeForm[None],FaceForm[RGBColor[0.94`,0.89`,0.78`]],RectangleBox[{-1.2`,-1.`},
+{0,1.2`}],FaceForm[GrayLevel[0.84`]],RectangleBox[{0,-1.`},{0.8`,1.2`}],FaceForm[
+RGBColor[0.91`,0.95`,1.`]],RectangleBox[{0.8`,-1.`},{2.4000000000000004`,1.2`}]},{EdgeForm[
+{GrayLevel[0],Thickness[0.003`]}],FaceForm[None],RectangleBox[{-1.2`,-1.`},{2.4000000000000004`,1.2`}]},{GrayLevel[
+0],Thickness[0.005`],LineBox[{{0,-1.`},{0,1.2`}}]},{GrayLevel[0.35`],Dashing[{0.008`,0.008`}],Thickness[
+0.002`],LineBox[{{0.8`,-1.`},{0.8`,1.2`}}]},InsetBox[FormBox[StyleBox["\"Metal\"",
+FontFamily -> "Arial",FontSize -> 13,FontColor -> GrayLevel[0],StripOnInput -> False],
+TraditionalForm],{-0.6`,1.`}],InsetBox[FormBox[StyleBox["\"ZCE\"",FontFamily -> "Arial",
+FontSize -> 13,FontColor -> GrayLevel[0],StripOnInput -> False],TraditionalForm],
+{0.4`,1.`}],InsetBox[FormBox[StyleBox[TagBox[GridBox[{{"\"Semiconductor P\""},{"\"(zona neutra)\""}},
+GridBoxAlignment -> {"Columns" -> {{Center}}},DefaultBaseStyle -> "Column",GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}}],
+"Column"],FontFamily -> "Arial",FontSize -> 12,FontColor -> GrayLevel[0],StripOnInput -> False],
+TraditionalForm],{1.6`,0.98`}],{GrayLevel[0.35`],Dashing[{0.008`,0.008`}],Thickness[
+0.002`],LineBox[{{0,1.2`},{0,1.55`}}],LineBox[{{0.8`,1.2`},{0.8`,1.55`}}]},{GrayLevel[
+0],Thickness[0.003`],Arrowheads[0.02`],ArrowBox[{{0,1.45`},{0.8`,1.45`}}],ArrowBox[
+{{0.8`,1.45`},{0,1.45`}}]},InsetBox[FormBox[StyleBox[StyleBox["\"W\"",Italic,StripOnInput -> False],
+FontFamily -> "Arial",FontSize -> 13,FontColor -> GrayLevel[0],StripOnInput -> False],
+TraditionalForm],{0.4`,1.64`}],{GrayLevel[0],Dashing[{0.012`,0.01`}],Thickness[0.003`],LineBox[
+{{-1.2`,0},{2.4000000000000004`,0}}]},{RGBColor[0.1`,0.3`,0.75`],Thickness[0.006`],LineBox[
+CompressedData["1:eJx1lVtIVFEUhoe0jCIjMEQcNB8CESG7UFHU0nqYoKFQKYwSSUTwIculUUzR1IO++JCIJF0sS6EoGBgRMoRKLQeVolKznCbnjHMT7aFgiqLb3nvtEzFrXA/DPnxz9mX9/79PTuXJkurdFoulPln82GvqG6qX/P+EFl164Ic4fjAz2nvpQDNgrbPlds/eRfh1wI2nH/0qamL8fJrLZji6AfcZjjSXZ5H3HwD2DE2EvqYY8XyNKjcgWj11VhvjNH8vYON8cV9WI+Oh9P0X3MGHgJ8KxAYHGKf1+wHvLcg/MC7mFBM/BhpsDyTe3wCo7XnqGB9urcj//nwQcFKcLuM+47T/Z4ABhxwxXnDlZ+XIhmHAPU2jqaXps4nP5wH8lpKRt9PO+LWrskaA9L3IOJ1/DLBcCcx4csfWVzVJLwBXl7Z7s4OMU39eAq6V50gLxvNt4m0xhekfxql/r83+Ma5UnRc8W65zk3Hq7xtAZb9RxjvHl+040TkOuK5KKBxjnPo/oefPCsXzw4dkTZr+Y5z0eQsou19ey/jKqa5Tu1ZM6f60MU76CV6lDMj407IvzeufvANcLhfwMU76vtf6WsLxvGG68O6qhmlAuxQ4h3HS36vzUcR43rHLg7HcD4AyvrbjjJM/fIDq+E7GZ3yqAJW8Nxgn/3zU+epjvE3K2zoD+FuomzrOOPnLDyjcKVrIeLfsfpdf3w9LI4n9Z+j9WRl3uoNCIUPnYxPj5E9D3282xo9I+coCgDK+7UcZJ/8GTP8wvmWzrFkzv4yTvwVX7W9hPFUZIAg4Jpb33mKc/C+4iq+LcemOzKjgYXF95fUzTvkI6Xx4GB+K5QoHCV6icsw45Ses++NlXNmrI2zeP4xTviKAC0oIxs+ekRXR98tnxil/gt9RHyDG1baLo4DnZKN+ME75jJrfD8aleyvy53Q+/jBO+Z0z8xtNrH9S4T/+F3BDrNk="]]},{RGBColor[
+0.8`,0.1`,0.1`],Thickness[0.006`],LineBox[CompressedData["1:eJxtlV1Ik2EUx2eOLoyCoo8LJQgrRggFSYtIjzerQVEkJAqC4IWlENlx0IhRdNGFiRQSQZYhKHRhVAMhoci1SpNQdNNNp3MfTZ10E5lB0EXPeY5PxHvewxgbv73Px/n//2f7Gq9WN1U6HI42p3o729zma9r0/zd0bNTGh/SwhZ8vzg/ePtcBuL8g9bbbn7LnjwGf7up0BtYWrTyw88XpzI1+wNaKonhfq+D8/ADgE39N+Y7vSSvfrisIWDJ6Tb0E5/UHAX+56u+F1xesfGnPmZvB3GvAg/qAgvP+bwBf6R8IPrT3zrcLQ+8A74fX1Q7z9ud7D/iZjlci+EhXQ9nvT2FAut34QML+/B8BT1J7KgQ/8vBP49jhEcDAWku2bmrO/n6jgLR6+yXBux9RjcGGvoLz/b8AniolgWet3NlzbLK5cBxQbe4NuQXn/kwAxvpI4biVu9XTagnjH8G5f1Omf4KrxdUOiuv2h2P2/Y0A7ib7tQjeG9184kpvFDDkfqkUFpz7P23Wn7HymotUM8Z/grM+McAJ1X1PqeBb4rovpj/T9vopfpyO1yl4qPZHx4HhWUAtr0dw1nfO6Cu4L1H1bKsvAXjZQwJH7fWfN/kQ/BClyrUAWKn9KTj7Iwn4nK5fIHgqqQuQGxix98+iyZfgD0jerhSgUwdAcPZXGjDiJYUF79dzJ23mw5S9/zLmfILfCuaUQhmTD8HZnxkz3wSvI/lqs4A/Kb5ewdm/WeMfwcuPUn01+grO/lb8LrU/NWnl27QBcoB6+5Dg7H/FuVGCkzuK84rr8dUuOOdjyeRD8A86VoprH9ULzvlZNv0RXNurZ9nMH8E5XyuAWl6X4P7rVCtmvgjO+VNcDSc1ogWv1gbNA2r7FwnO+cyb/w/Byb0NZasmH4JzfleNvoKz/oVV//hfEOLAYw=="]]},InsetBox[
+FormBox[StyleBox[SubscriptBox[StyleBox["\"E\"",Italic,StripOnInput -> False],"\"F\""],
+FontFamily -> "Arial",FontSize -> 13,FontColor -> GrayLevel[0],StripOnInput -> False],
+TraditionalForm],{2.4600000000000004`,0},NCache[ImageScaled[{0,Rational[1,2]}],ImageScaled[
+{0,0.5`}]]],InsetBox[FormBox[StyleBox[SubscriptBox[StyleBox["\"E\"",Italic,StripOnInput -> False],
+"\"C\""],FontFamily -> "Arial",FontSize -> 13,FontColor -> RGBColor[0.1`,0.3`,0.75`],
+StripOnInput -> False],TraditionalForm],{2.4600000000000004`,0.75`},NCache[ImageScaled[
+{0,Rational[1,2]}],ImageScaled[{0,0.5`}]]],InsetBox[FormBox[StyleBox[SubscriptBox[
+StyleBox["\"E\"",Italic,StripOnInput -> False],"\"V\""],FontFamily -> "Arial",FontSize -> 13,
+FontColor -> RGBColor[0.8`,0.1`,0.1`],StripOnInput -> False],TraditionalForm],{2.4600000000000004`,-0.25`},
+NCache[ImageScaled[{0,Rational[1,2]}],ImageScaled[{0,0.5`}]]],{GrayLevel[0.35`],Dashing[
+{0.006`,0.008`}],Thickness[0.002`],LineBox[{{-0.6`,0.5`},{0,0.5`}}],LineBox[{{-0.6`,-0.5`},{1.1`,-0.5`}}]},{GrayLevel[
+0],Thickness[0.003`],Arrowheads[0.02`],ArrowBox[{{-0.45`,0},{-0.45`,0.5`}}],ArrowBox[
+{{-0.45`,0.5`},{-0.45`,0}}]},{GrayLevel[0],Thickness[0.003`],Arrowheads[0.02`],ArrowBox[
+{{-0.45`,0},{-0.45`,-0.5`}}],ArrowBox[{{-0.45`,-0.5`},{-0.45`,0}}]},InsetBox[FormBox[
+StyleBox["\"0.5 eV\"",FontFamily -> "Arial",FontSize -> 11,FontColor -> GrayLevel[
+0],StripOnInput -> False],TraditionalForm],{-0.52`,0.3`},NCache[ImageScaled[{1,Rational[
+1,2]}],ImageScaled[{1,0.5`}]]],InsetBox[FormBox[StyleBox["\"0.5 eV\"",FontFamily -> "Arial",
+FontSize -> 11,FontColor -> GrayLevel[0],StripOnInput -> False],TraditionalForm],
+{-0.52`,-0.3`},NCache[ImageScaled[{1,Rational[1,2]}],ImageScaled[{1,0.5`}]]],{GrayLevel[
+0],Thickness[0.003`],Arrowheads[0.02`],ArrowBox[{{2.1500000000000004`,0},{2.1500000000000004`,0.75`}}],ArrowBox[
+{{2.1500000000000004`,0.75`},{2.1500000000000004`,0}}]},{GrayLevel[0],Thickness[0.003`],Arrowheads[
+0.012`],ArrowBox[{{2.1500000000000004`,0},{2.1500000000000004`,-0.25`}}],ArrowBox[
+{{2.1500000000000004`,-0.25`},{2.1500000000000004`,0}}]},InsetBox[FormBox[StyleBox[
+"\"0.75 eV\"",FontFamily -> "Arial",FontSize -> 11,FontColor -> GrayLevel[0],StripOnInput -> False],
+TraditionalForm],{2.0800000000000005`,0.375`},NCache[ImageScaled[{1,Rational[1,2]}],
+ImageScaled[{1,0.5`}]]],InsetBox[FormBox[StyleBox["\"0.25 eV\"",FontFamily -> "Arial",
+FontSize -> 11,FontColor -> GrayLevel[0],StripOnInput -> False],TraditionalForm],
+{2.0800000000000005`,-0.125`},NCache[ImageScaled[{1,Rational[1,2]}],ImageScaled[{1,0.5`}]]],{RGBColor[
+0.05`,0.45`,0.2`],Thickness[0.003`],Arrowheads[0.012`],ArrowBox[{{1.1`,-0.5`},{1.1`,-0.25`}}],ArrowBox[
+{{1.1`,-0.25`},{1.1`,-0.5`}}]},InsetBox[FormBox[StyleBox[TemplateBox[{"\"e\"",SubscriptBox[
+StyleBox["\"V\"",Italic,StripOnInput -> False],"\"B\""],"\" = 0.25 eV\""},"RowDefault"],
+FontFamily -> "Arial",FontSize -> 11,FontColor -> RGBColor[0.05`,0.45`,0.2`],StripOnInput -> False],
+TraditionalForm],{1.1800000000000002`,-0.375`},NCache[ImageScaled[{0,Rational[1,2]}],
+ImageScaled[{0,0.5`}]]],{GrayLevel[0],Thickness[0.002`],CircleBox[{-0.4`,-0.8`},0.07`],LineBox[
+{{-0.44`,-0.8`},{-0.36000000000000004`,-0.8`}}],LineBox[{{-0.4`,-0.8400000000000001`},{-0.4`,-0.76`}}]},{GrayLevel[
+0],Thickness[0.002`],CircleBox[{-0.15`,-0.8`},0.07`],LineBox[{{-0.19`,-0.8`},{-0.10999999999999999`,-0.8`}}],LineBox[
+{{-0.15`,-0.8400000000000001`},{-0.15`,-0.76`}}]},{GrayLevel[0],Thickness[0.002`],CircleBox[
+{0.16`,-0.8`},0.07`],LineBox[{{0.12`,-0.8`},{0.2`,-0.8`}}]},{GrayLevel[0],Thickness[
+0.002`],CircleBox[{0.4`,-0.8`},0.07`],LineBox[{{0.36000000000000004`,-0.8`},{0.44`,-0.8`}}]},{GrayLevel[
+0],Thickness[0.002`],CircleBox[{0.64`,-0.8`},0.07`],LineBox[{{0.6`,-0.8`},{0.68`,-0.8`}}]},InsetBox[
+FormBox[StyleBox["\"Carga +\"",FontFamily -> "Arial",FontSize -> 11,FontColor -> GrayLevel[
+0],StripOnInput -> False],TraditionalForm],{-0.7`,-1.25`}],InsetBox[FormBox[StyleBox[
+"\"x = 0\"",FontFamily -> "Arial",FontSize -> 11,FontColor -> GrayLevel[0],StripOnInput -> False],
+TraditionalForm],{0,-1.25`}],InsetBox[FormBox[StyleBox[TemplateBox[{"\"Carga \[Minus]  (\"",TemplateBox[
+{StyleBox["\"N\"",Italic,StripOnInput -> False],"\"A\"","\"\[Minus]\""},"Subsuperscript",
+SyntaxForm -> SubsuperscriptBox],"\")\""},"RowDefault"],FontFamily -> "Arial",FontSize -> 11,
+FontColor -> GrayLevel[0],StripOnInput -> False],TraditionalForm],{0.6`,-1.25`}],InsetBox[
+FormBox[StyleBox["\"Equilibrio t\[EAcute]rmico (V = 0)\"",FontFamily -> "Arial",FontSize -> 11,
+FontColor -> GrayLevel[0.35`],StripOnInput -> False],TraditionalForm],{0.6000000000000002`,-1.45`}]},
+PlotRange -> {{-1.4`,3.`},{-1.7`,1.85`}},ImagePadding -> 5,BaseStyle -> {FontFamily -> "Arial"},
+ImageSize -> 520,ExpressionUUID -> "afc86486-a47c-4f98-bdfb-b2e3553385b0"],StandardForm],
+"Output",CellLabel -> "Out[54]= ",ExpressionUUID -> "3f71ce3f-b29a-4c67-97a7-790343abe33e"]},
+Open],ExpressionUUID -> "4c1b4440-e990-4f88-b81b-8d2741aae0b6"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{"(*"," ",RowBox[{"===",RowBox[{"=="," ",RowBox[{"T4_P6",RowBox[
+{"_c",":"," ",RowBox[{RowBox[{"diagrama"," ","de"," ","bandas"," ","en"," ","polarizaci\[OAcute]n"," ","inversa"}]," ","===","=="}]}]}]}]}]," ","*)"}],"\n",RowBox[
+{RowBox[{"Va"," ","="," ","0.4"}],";"}],"                                   ",RowBox[
+{"(*"," ",RowBox[{"e","|","V","|"," ",RowBox[{"en"," ",RowBox[{"eV",":"," ",RowBox[
+{"valor"," ","ilustrativo"," ",RowBox[{"(",RowBox[{"mantener"," ","<"," ","0.5"}],")"}]}]}]}]}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{RowBox[{"Wv"," ","="," ",RowBox[{"W0"," ",RowBox[{"Sqrt","[",RowBox[{RowBox[
+{"(",RowBox[{"VB"," ","+"," ","Va"}],")"}],"/","VB"}],"]"}]}]}],";"}],"                 ",RowBox[
+{"(*",RowBox[{" ",RowBox[{RowBox[{RowBox[{"W",RowBox[{"(","V",")"}]}]," ",">"," ","W0"}],","," ",RowBox[
+{"seg\[UAcute]n"," ","el"," ","apartado"," ","d"}]}],")"}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{"xL"," ","="," ",RowBox[{"-","1.2"}]}],";"," ",RowBox[{"xR"," ","="," ",RowBox[
+{"Wv"," ","+"," ","1.9"}]}],";"}],"\n",RowBox[{RowBox[{"ySup"," ","="," ","1.75"}],";"," ",RowBox[
+{"yInf"," ","="," ",RowBox[{"-","1.0"}]}],";"}],"\n",RowBox[{RowBox[{RowBox[{"xe"," ","="," ",RowBox[
+{"Wv"," ","+"," ","0.3"}]}],";"}],"                              ",RowBox[{"(*"," ",RowBox[
+{RowBox[{"posici\[OAcute]n"," ","de"," ","la"," ","cota"," ","e"}],"|","V","|"}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{RowBox[{"xb"," ","="," ",RowBox[{"Wv"," ","+"," ","0.9"}]}],";"}],"                              ",RowBox[
+{"(*"," ",RowBox[{"posici\[OAcute]n"," ","de"," ","la"," ","cota"," ","de"," ","curvatura"," ","total"}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{RowBox[{RowBox[{"ECc","[","x_","]"}]," ",":="," ",RowBox[{RowBox[{"(",RowBox[
+{"Va"," ","+"," ","0.75"}],")"}]," ","-"," ",RowBox[{RowBox[{"(",RowBox[{"VB"," ","+"," ","Va"}],")"}]," ",RowBox[
+{RowBox[{"(",RowBox[{"1"," ","-"," ",RowBox[{"x","/","Wv"}]}],")"}],"^","2"}]}]}]}],";"}],"      ",RowBox[
+{"(*"," ",RowBox[{"E_C",RowBox[{"(","x",")"}]," ","medida"," ","desde"," ","E_FM"}]," ","*)"}]}],"\n",RowBox[
+{RowBox[{"curvaC"," ","="," ",RowBox[{"Join","[",RowBox[{RowBox[{"Table","[",RowBox[
+{RowBox[{"{",RowBox[{"x",","," ",RowBox[{"ECc","[","x","]"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{"x",","," ",RowBox[{"Subdivide","[",RowBox[{"0",","," ","Wv",","," ","80"}],"]"}]}],"}"}]}],"]"}],","," ",RowBox[
+{"{",RowBox[{"{",RowBox[{"xR",","," ",RowBox[{"Va"," ","+"," ","0.75"}]}],"}"}],"}"}]}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"curvaV"," ","="," ",RowBox[{"Join","[",RowBox[{RowBox[{"Table","[",RowBox[
+{RowBox[{"{",RowBox[{"x",","," ",RowBox[{RowBox[{"ECc","[","x","]"}]," ","-"," ","1"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{"x",","," ",RowBox[{"Subdivide","[",RowBox[{"0",","," ","Wv",","," ","80"}],"]"}]}],"}"}]}],"]"}],","," ",RowBox[
+{"{",RowBox[{"{",RowBox[{"xR",","," ",RowBox[{"Va"," ","-"," ","0.25"}]}],"}"}],"}"}]}],"]"}]}],";"}],RowBox[
+{"\n","\n"}],RowBox[{RowBox[{"figPc"," ","="," ",RowBox[{"Graphics","[",RowBox[{RowBox[
+{"{","\n","    ",RowBox[{"(*"," ","regiones"," ","*)"}],"\n","    ",RowBox[{RowBox[
+{"{",RowBox[{RowBox[{"EdgeForm","[","None","]"}],",","\n","     ",RowBox[{"FaceForm","[","colMetal","]"}],","," ",RowBox[
+{"Rectangle","[",RowBox[{RowBox[{"{",RowBox[{"xL",","," ","yInf"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"0",","," ","ySup"}],"}"}]}],"]"}],",","\n","     ",RowBox[{"FaceForm","[","colZCE","]"}],","," ",RowBox[
+{"Rectangle","[",RowBox[{RowBox[{"{",RowBox[{"0",","," ","yInf"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"Wv",","," ","ySup"}],"}"}]}],"]"}],",","\n","     ",RowBox[{"FaceForm","[","colNeutra","]"}],","," ",RowBox[
+{"Rectangle","[",RowBox[{RowBox[{"{",RowBox[{"Wv",","," ","yInf"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"xR",","," ","ySup"}],"}"}]}],"]"}]}],"}"}],",","\n","    ",RowBox[{"{",RowBox[
+{RowBox[{"EdgeForm","[",RowBox[{"{",RowBox[{"Black",","," ",RowBox[{"Thickness","[","0.003","]"}]}],"}"}],"]"}],","," ",RowBox[
+{"FaceForm","[","None","]"}],","," ",RowBox[{"Rectangle","[",RowBox[{RowBox[{"{",RowBox[
+{"xL",","," ","yInf"}],"}"}],","," ",RowBox[{"{",RowBox[{"xR",","," ","ySup"}],"}"}]}],"]"}]}],"}"}],",","\n","    ",RowBox[
+{"{",RowBox[{"Black",","," ",RowBox[{"Thickness","[","0.005","]"}],","," ",RowBox[
+{"Line","[",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"0",","," ","yInf"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"0",","," ","ySup"}],"}"}]}],"}"}],"]"}]}],"}"}],",","\n","    ",RowBox[
+{"{",RowBox[{"colGris",","," ",RowBox[{"Dashing","[",RowBox[{"{",RowBox[{"0.008",","," ","0.008"}],"}"}],"]"}],","," ",RowBox[
+{"Thickness","[","0.002","]"}],","," ",RowBox[{"Line","[",RowBox[{"{",RowBox[{RowBox[
+{"{",RowBox[{"Wv",","," ","yInf"}],"}"}],","," ",RowBox[{"{",RowBox[{"Wv",","," ","ySup"}],"}"}]}],"}"}],"]"}]}],"}"}],",","\n","    ",RowBox[
+{"(*"," ",RowBox[{"anchura"," ","en"," ","equilibrio"," ","como"," ","referencia"}]," ","*)"}],"\n","    ",RowBox[
+{"{",RowBox[{RowBox[{"GrayLevel","[","0.55","]"}],","," ",RowBox[{"Dashing","[",RowBox[
+{"{",RowBox[{"0.004",","," ","0.01"}],"}"}],"]"}],","," ",RowBox[{"Thickness","[","0.002","]"}],","," ",RowBox[
+{"Line","[",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"W0",","," ","yInf"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"W0",","," ","ySup"}],"}"}]}],"}"}],"]"}]}],"}"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{"\"Metal\"",","," ","13"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"xL","/","2"}],","," ","1.5"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{"\"ZCE\"",","," ","13"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"Wv","/","2"}],","," ","1.5"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{RowBox[{"Column","[",RowBox[{RowBox[
+{"{",RowBox[{"\"Semiconductor P\"",","," ","\"(zona neutra)\""}],"}"}],","," ",RowBox[
+{"Alignment"," ","\[Rule]"," ","Center"}]}],"]"}],","," ","12"}],"]"}],",","\n","     ",RowBox[
+{"{",RowBox[{RowBox[{RowBox[{"(",RowBox[{"Wv"," ","+"," ","xR"}],")"}],"/","2"}],","," ","1.48"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"(*"," ",RowBox[{"cota"," ","W",RowBox[{"(","V",")"}]}]," ","*)"}],"\n","    ",RowBox[
+{"{",RowBox[{"colGris",","," ",RowBox[{"Dashing","[",RowBox[{"{",RowBox[{"0.008",","," ","0.008"}],"}"}],"]"}],","," ",RowBox[
+{"Thickness","[","0.002","]"}],",","\n","     ",RowBox[{"Line","[",RowBox[{"{",RowBox[
+{RowBox[{"{",RowBox[{"0",","," ","ySup"}],"}"}],","," ",RowBox[{"{",RowBox[{"0",","," ","2.1"}],"}"}]}],"}"}],"]"}],","," ",RowBox[
+{"Line","[",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"Wv",","," ","ySup"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"Wv",","," ","2.1"}],"}"}]}],"}"}],"]"}]}],"}"}],",","\n","    ",RowBox[
+{"flecha2","[",RowBox[{RowBox[{"{",RowBox[{"0",","," ","2.0"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"Wv",","," ","2.0"}],"}"}]}],"]"}],",","\n","    ",RowBox[{"Text","[",RowBox[
+{RowBox[{"est","[",RowBox[{RowBox[{"Row","[",RowBox[{"{",RowBox[{RowBox[{"Style","[",RowBox[
+{"\"W\"",","," ","Italic"}],"]"}],","," ","\"(\"",","," ",RowBox[{"Style","[",RowBox[
+{"\"V\"",","," ","Italic"}],"]"}],","," ","\")\""}],"}"}],"]"}],","," ","13"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"Wv","/","2"}],","," ","2.2"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"(*"," ",RowBox[{"niveles"," ","de"," ",RowBox[{"Fermi",":"," ",RowBox[{"metal"," ",RowBox[
+{"(","E_FM",")"}]," ","y"," ","semiconductor"," ",RowBox[{"(","E_FS",")"}]}]}]}]," ","*)"}],"\n","    ",RowBox[
+{"{",RowBox[{"Black",","," ",RowBox[{"Dashing","[",RowBox[{"{",RowBox[{"0.012",","," ","0.01"}],"}"}],"]"}],","," ",RowBox[
+{"Thickness","[","0.003","]"}],",","\n","     ",RowBox[{"Line","[",RowBox[{"{",RowBox[
+{RowBox[{"{",RowBox[{"xL",","," ","0"}],"}"}],","," ",RowBox[{"{",RowBox[{"0",","," ","0"}],"}"}]}],"}"}],"]"}],","," ",RowBox[
+{"Line","[",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"0",","," ","Va"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"xR",","," ","Va"}],"}"}]}],"}"}],"]"}]}],"}"}],",","\n","    ",RowBox[
+{"{",RowBox[{"colGris",","," ",RowBox[{"Dashing","[",RowBox[{"{",RowBox[{"0.004",","," ","0.01"}],"}"}],"]"}],","," ",RowBox[
+{"Thickness","[","0.002","]"}],","," ",RowBox[{"Line","[",RowBox[{"{",RowBox[{RowBox[
+{"{",RowBox[{"0",","," ","0"}],"}"}],","," ",RowBox[{"{",RowBox[{"xR",","," ","0"}],"}"}]}],"}"}],"]"}]}],"}"}],",","   ",RowBox[
+{"(*"," ",RowBox[{"referencia"," ","E_FM"}]," ","*)"}],"\n","    ",RowBox[{"Text","[",RowBox[
+{RowBox[{"est","[",RowBox[{RowBox[{"v","[",RowBox[{"\"E\"",","," ","\"FM\""}],"]"}],","," ","12"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"xL"," ","+"," ","0.06"}],","," ","0.12"}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","1"}],","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"(*"," ","bandas"," ","*)"}],"\n","    ",RowBox[{"{",RowBox[{"colAzul",","," ",RowBox[
+{"Thickness","[","0.006","]"}],","," ",RowBox[{"Line","[","curvaC","]"}]}],"}"}],",","\n","    ",RowBox[
+{"{",RowBox[{"colRojo",","," ",RowBox[{"Thickness","[","0.006","]"}],","," ",RowBox[
+{"Line","[","curvaV","]"}]}],"}"}],",","\n","    ",RowBox[{"Text","[",RowBox[{RowBox[
+{"est","[",RowBox[{RowBox[{"v","[",RowBox[{"\"E\"",","," ","\"C\""}],"]"}],","," ","13",","," ","colAzul"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"xR"," ","+"," ","0.06"}],","," ",RowBox[{"Va"," ","+"," ","0.75"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","1"}],","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{RowBox[{"v","[",RowBox[{"\"E\"",","," ","\"FS\""}],"]"}],","," ","13"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"xR"," ","+"," ","0.06"}],","," ","Va"}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","1"}],","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{RowBox[{"v","[",RowBox[{"\"E\"",","," ","\"V\""}],"]"}],","," ","13",","," ","colRojo"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"xR"," ","+"," ","0.06"}],","," ",RowBox[{"Va"," ","-"," ","0.25"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","1"}],","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"(*"," ",RowBox[{"separaciones"," ","fijas"," ","en"," ","la"," ","interfaz"," ",RowBox[
+{"(",RowBox[{"x"," ","="," ","0"}],")"}]}]," ","*)"}],"\n","    ",RowBox[{"{",RowBox[
+{"colGris",","," ",RowBox[{"Dashing","[",RowBox[{"{",RowBox[{"0.006",","," ","0.008"}],"}"}],"]"}],","," ",RowBox[
+{"Thickness","[","0.002","]"}],",","\n","     ",RowBox[{"Line","[",RowBox[{"{",RowBox[
+{RowBox[{"{",RowBox[{RowBox[{"-","0.6"}],","," ","0.5"}],"}"}],","," ",RowBox[{"{",RowBox[
+{"0",","," ","0.5"}],"}"}]}],"}"}],"]"}],","," ",RowBox[{"Line","[",RowBox[{"{",RowBox[
+{RowBox[{"{",RowBox[{RowBox[{"-","0.6"}],","," ",RowBox[{"-","0.5"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{"xb",","," ",RowBox[{"-","0.5"}]}],"}"}]}],"}"}],"]"}]}],"}"}],",","\n","    ",RowBox[
+{"flecha2","[",RowBox[{RowBox[{"{",RowBox[{RowBox[{"-","0.45"}],","," ","0"}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","0.45"}],","," ","0.5"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"flecha2","[",RowBox[{RowBox[{"{",RowBox[{RowBox[{"-","0.45"}],","," ","0"}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","0.45"}],","," ",RowBox[{"-","0.5"}]}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{"\"0.5 eV\"",","," ","11"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","0.52"}],","," ","0.32"}],"}"}],","," ",RowBox[{"{",RowBox[
+{"1",","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[{"Text","[",RowBox[{RowBox[
+{"est","[",RowBox[{"\"0.5 eV\"",","," ","11"}],"]"}],","," ",RowBox[{"{",RowBox[{RowBox[
+{"-","0.52"}],","," ",RowBox[{"-","0.32"}]}],"}"}],","," ",RowBox[{"{",RowBox[{"1",","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"(*"," ",RowBox[{RowBox[{"desplazamiento"," ","e"}],"|","V","|"," ",RowBox[{"entre"," ","E_FM"," ","y"," ","E_FS"}]}]," ","*)"}],"\n","    ",RowBox[
+{"flecha2","[",RowBox[{RowBox[{"{",RowBox[{"xe",","," ","0"}],"}"}],","," ",RowBox[
+{"{",RowBox[{"xe",","," ","Va"}],"}"}],","," ","colNaranja",","," ","0.014"}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{RowBox[{"Row","[",RowBox[{"{",RowBox[
+{"\"e|\"",","," ",RowBox[{"Style","[",RowBox[{"\"V\"",","," ","Italic"}],"]"}],","," ","\"|\""}],"}"}],"]"}],","," ","12",","," ","colNaranja"}],"]"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"xe"," ","+"," ","0.08"}],","," ","0.275"}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","1"}],","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"(*"," ",RowBox[{"curvatura"," ","total"," ","de"," ","las"," ",RowBox[{"bandas",":"," ",RowBox[
+{"e",RowBox[{"(",RowBox[{RowBox[{"V_B"," ","+"}]," ","|","V","|"}],")"}]}]}]}]," ","*)"}],"\n","    ",RowBox[
+{"flecha2","[",RowBox[{RowBox[{"{",RowBox[{"xb",","," ",RowBox[{"-","0.5"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{"xb",","," ",RowBox[{"Va"," ","-"," ","0.25"}]}],"}"}],","," ","colVerde"}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{RowBox[{"Row","[",RowBox[{"{",RowBox[
+{"\"e(\"",","," ",RowBox[{"v","[",RowBox[{"\"V\"",","," ","\"B\""}],"]"}],","," ","\" + |\"",","," ",RowBox[
+{"Style","[",RowBox[{"\"V\"",","," ","Italic"}],"]"}],","," ","\"|)\""}],"}"}],"]"}],","," ","12",","," ","colVerde"}],"]"}],",","\n","     ",RowBox[
+{"{",RowBox[{RowBox[{"xb"," ","+"," ","0.08"}],","," ",RowBox[{"-","0.25"}]}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","1"}],","," ","0"}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"(*"," ",RowBox[{"r\[OAcute]tulos"," ","inferiores"}]," ","*)"}],"\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{"\"x = 0\"",","," ","11"}],"]"}],","," ",RowBox[
+{"{",RowBox[{"0",","," ",RowBox[{"-","1.25"}]}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{RowBox[{"Subscript","[",RowBox[{RowBox[
+{"Style","[",RowBox[{"\"W\"",","," ","Italic"}],"]"}],","," ","\"0\""}],"]"}],","," ","11",","," ","colGris"}],"]"}],","," ",RowBox[
+{"{",RowBox[{"W0",","," ",RowBox[{"-","1.25"}]}],"}"}]}],"]"}],",","\n","    ",RowBox[
+{"Text","[",RowBox[{RowBox[{"est","[",RowBox[{"\"V < 0  (semiconductor negativo respecto al metal)\"",","," ","11",","," ","colGris"}],"]"}],",","\n","     ",RowBox[
+{"{",RowBox[{RowBox[{RowBox[{"(",RowBox[{"xL"," ","+"," ","xR"}],")"}],"/","2"}],","," ",RowBox[
+{"-","1.55"}]}],"}"}]}],"]"}]}],"\n","   ","}"}],",","\n","   ",RowBox[{"PlotRange"," ","\[Rule]"," ",RowBox[
+{"{",RowBox[{RowBox[{"{",RowBox[{RowBox[{"-","1.4"}],","," ","3.85"}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"-","1.8"}],","," ","2.4"}],"}"}]}],"}"}]}],","," ",RowBox[{"ImagePadding"," ","\[Rule]"," ","5"}],",","\n","   ",RowBox[
+{"BaseStyle"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"FontFamily"," ","\[Rule]"," ","\"Arial\""}],"}"}]}],","," ",RowBox[
+{"ImageSize"," ","\[Rule]"," ","540"}]}],"]"}]}],";"}],RowBox[{"\n","\n"}],"figPc","\n",RowBox[
+{RowBox[{"Export","[",RowBox[{RowBox[{"CloudObject","[","\"T4_P6_c.png\"","]"}],","," ","figPc",","," ","\"PNG\"",","," ",RowBox[
+{"Background"," ","\[Rule]"," ","None"}],","," ",RowBox[{"ImageResolution"," ","\[Rule]"," ","300"}],","," ",RowBox[
+{"ImageSize"," ","\[Rule]"," ","540"}]}],"]"}],";"}]}],"Input",CellLabel -> "In[56]:= ",
+ExpressionUUID -> "20030ca4-eb14-488b-bcdb-8b5a4dcdd5a3"],Cell[
+BoxData[GraphicsBox[
+{{EdgeForm[None],FaceForm[RGBColor[0.94`,0.89`,0.78`]],RectangleBox[{-1.2`,-1.`},
+{0,1.75`}],FaceForm[GrayLevel[0.84`]],RectangleBox[{0,-1.`},{1.2899612397277682`,1.75`}],FaceForm[
+RGBColor[0.91`,0.95`,1.`]],RectangleBox[{1.2899612397277682`,-1.`},{3.189961239727768`,1.75`}]},{EdgeForm[
+{GrayLevel[0],Thickness[0.003`]}],FaceForm[None],RectangleBox[{-1.2`,-1.`},{3.189961239727768`,1.75`}]},{GrayLevel[
+0],Thickness[0.005`],LineBox[{{0,-1.`},{0,1.75`}}]},{GrayLevel[0.35`],Dashing[{0.008`,0.008`}],Thickness[
+0.002`],LineBox[{{1.2899612397277682`,-1.`},{1.2899612397277682`,1.75`}}]},{GrayLevel[
+0.55`],Dashing[{0.004`,0.01`}],Thickness[0.002`],LineBox[{{0.8`,-1.`},{0.8`,1.75`}}]},InsetBox[
+FormBox[StyleBox["\"Metal\"",FontFamily -> "Arial",FontSize -> 13,FontColor -> GrayLevel[
+0],StripOnInput -> False],TraditionalForm],{-0.6`,1.5`}],InsetBox[FormBox[StyleBox[
+"\"ZCE\"",FontFamily -> "Arial",FontSize -> 13,FontColor -> GrayLevel[0],StripOnInput -> False],
+TraditionalForm],{0.6449806198638841`,1.5`}],InsetBox[FormBox[StyleBox[TagBox[GridBox[
+{{"\"Semiconductor P\""},{"\"(zona neutra)\""}},GridBoxAlignment -> {"Columns" -> {{Center}}},
+DefaultBaseStyle -> "Column",GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}}],
+"Column"],FontFamily -> "Arial",FontSize -> 12,FontColor -> GrayLevel[0],StripOnInput -> False],
+TraditionalForm],{2.2399612397277684`,1.48`}],{GrayLevel[0.35`],Dashing[{0.008`,0.008`}],Thickness[
+0.002`],LineBox[{{0,1.75`},{0,2.1`}}],LineBox[{{1.2899612397277682`,1.75`},{1.2899612397277682`,2.1`}}]},{GrayLevel[
+0],Thickness[0.003`],Arrowheads[0.02`],ArrowBox[{{0,2.`},{1.2899612397277682`,2.`}}],ArrowBox[
+{{1.2899612397277682`,2.`},{0,2.`}}]},InsetBox[FormBox[StyleBox[TemplateBox[{StyleBox[
+"\"W\"",Italic,StripOnInput -> False],"\"(\"",StyleBox["\"V\"",Italic,StripOnInput -> False],"\")\""},
+"RowDefault"],FontFamily -> "Arial",FontSize -> 13,FontColor -> GrayLevel[0],StripOnInput -> False],
+TraditionalForm],{0.6449806198638841`,2.2`}],{GrayLevel[0],Dashing[{0.012`,0.01`}],Thickness[
+0.003`],LineBox[{{-1.2`,0},{0,0}}],LineBox[{{0,0.4`},{3.189961239727768`,0.4`}}]},{GrayLevel[
+0.35`],Dashing[{0.004`,0.01`}],Thickness[0.002`],LineBox[{{0,0},{3.189961239727768`,0}}]},InsetBox[
+FormBox[StyleBox[SubscriptBox[StyleBox["\"E\"",Italic,StripOnInput -> False],"\"FM\""],
+FontFamily -> "Arial",FontSize -> 12,FontColor -> GrayLevel[0],StripOnInput -> False],
+TraditionalForm],{-1.14`,0.12`},NCache[ImageScaled[{0,Rational[1,2]}],ImageScaled[
+{0,0.5`}]]],{RGBColor[0.1`,0.3`,0.75`],Thickness[0.006`],LineBox[CompressedData["1:eJxt1X1M1HUYAPCTGELjULEydS18vZYyNgfDEHmw6AVJIWAXRku54QnMwXqwlukyCcaMZToWcaNLUXsbxoDdlIzR1U5mBzkgpAzOQ5C3k5eDg4Qa0fO972+t/Z77/nHb7bPf757v83brDAWpxlSNRlPoTx8v5xYeMfr9/xtqlIP/LIrjBJWHaQdcU0VnAOOi3riWWNzn288Deha63hkNuKv2+vL0vjzb14BrX8ve4SxlLp+vA7yWGOy3ZWm/2nPaqw7WXrQAtolTzFy+vxEwbeCLKptmQO3zem2mbrAJMPmjT/NDjzGXv28F/MFe/fwVD3NbPjyVUv4TIL09rC7vnu/4bIAyfcy12+YuBFtaAG8+oAjTBn3HfwMw9AOrvfo68/TZuid+7rIDesOLGvJ9vzbAOZGAS8w/a8ytLJm9CVhporNi2Pf92wFrMefs+HHmnp1ng9aVdQDGOCmDQ8xlfjoV3zui9opz4y+cqPoVsE6838Jc5q9LiW/1qNpjluwudtTcAvxT3O84c5nfbiU/DuZOw5c/7mj6TcnvTpfv/P+u1KeKeZHNb9HUdlup7wPmsj5/AF4S/ZF6X+26zftj53p7AK0iwBrmsn69gCmiPx8aU3tr6fdH9eMOwHTR3xnMZX3vKPNxmXn+6KqrlgUn4HdivhaZy/r3KfOZPK72U5ti3g1aehdwWsz358xlf5CD2A9jzDP1I5Xbl/Ur+Yue8N0/5JH0eHAR8/DSiquHVg0A3hEDbGcu+4tchLd5xaTaNY0J3RVP3gOk5oYoPXPZf+Qm72HeOTI9c103CPjYbeqQHuayP8n99SHhDVq32i+url45GzEEGH1q14HBrcxl/5JvCjj5yXNJzN/anbxt4/Zhpb45zGV/k0c4NgacLGH+4rGFlLT4EcAkEUA1c9n/5Bt65t/La2K+5nJNQdFLo4CWG283n+tmLueD3Psv4mY+1rvvdH2KC1Bcryxwyvf8kLeIAMOYN2sDv+3LuA9I2WtfH81czhc5RbcmYg/zj+OutC7LGgM0imNgLuePfHnGM3RF5lkF2a643HHAI+WP++s/ZC7nk1xwiJl55PnQoPw3JwAPD//9zVQtczm/E0r+rMwDOqw689FJwL0GirCduZxvctF+ZifzsfejNwzFuwFFeOETzOX8k1N1KEReH9PphgWbW+m/wGnf+2EKUKTf8Qjz5vrBXY8mkuc1UQbDmMv9Qd6xnhrwaeY6e2zH1l/Ipzr3GJZHMpf7ZVqJL5b5mf7yAwmvkIv0WRKYy/1D3mCe/Kolifn8X67JzFvkInz/VOZyP3kARXsffpW5YeWzJwr3eZT6vs5c7i9y0X3N+5m3bjGFlDnIw0WABuZyv80Aesc3m3lkgtt8IYvcW96DzOX+m1Hmw8j80NolxodLguL/838B7pbJkg=="]]},{RGBColor[
+0.8`,0.1`,0.1`],Thickness[0.006`],LineBox[CompressedData["1:eJxt1X1M1GUcAPCDGHGtU6dTiWphCbjEYYQT1HyOIkureb7sBrLZwQjBGNSDOq2WiBowyiCCJLoJolJJ7sDzuBDhoKMuQHa8CnInF3S8Bd4BklK76vvwnFv7/n7PH9y4z+73e57v27MqPm134m6JRJLuBX/eTE4/lOj5//+oxL2ox8KHrQG5v2x4Yjozj9BTha/kpty/I+6lhPp5KRetm7FiryrYazto/JbQljc25kQ6LeK/1xD6acro399ND2BPMpe8c6VcS2hSIqw/b4s/X0/ovgit6cg//djnlbLYIHsdofF287MDUoHz9xsIzTxYd6jAtw+7MZWsURQ0EaozHak/9/wt8f0ZCWVfS+S92GWhD84/rv2Z0IQl0RHa6B7x/ZsItcx/DDvoxr53TvP0r90thKaw7X3ZJX6+NkLZ4026Tuzf6JPPnp5rJ9TcBsvSIX5+M6EX/EKsq70FPvtSvnRVbgfkJ1JlN4eaxePTSajvSUNLWXM79qJzU9uOl3QRKt+wv3Z78E3x+HUTWlrMViv2TR47Tlkv9xC6RkOT8mUt4vHtJbTv6HjgC9km7IPxlxo3190iVD/r6j4q/UU8/n2EmvzZC5qxZxo9/y1u6yeUfSPxN4rn5zah7+VPfUSuNWEPCnx7ywPLAKGSHtjgrkbx/FkIzWD9NdqAvTXr+jHllJVQFavfiBvi+b3zMH612FPHV9ZoXYOEhlerHRXeevH82yC+LP0nrmHPCdj0gfTR3+B8rMB8rorXB7gPtH+1WoM9Vjl2NnzxENQni19GpXj9gBue2pewebAC+7qsopoDK4cJ9fdcm7Uiply8vsBVCwFSY5foo3qLnvmdUNtb8XCCQvH6AzcsxC8He+fYzL3mIDvk73CBr5eSitcnc59KOMG7BHn5E2XL5kJGIL8lRqiwT7Dz+gWX57AG+wL74R07Q1eHj8LzX2Tra+y8vsFtF9kLSrG/9qFLsUc+BvGB9vAJvoCd1z9ziP7Ozyqw+1VeTst8fRz2v6K//X7X99h5f4Dza+QK9klLzJkqxQQ8n9VPtgY77x/mbL55VWOvl/n8YIv+A+qH3S/0KnbeX+Aqdn10arF/vlXXujhuEpzdH4E67Lz/wCUnWAPWYI9LS5jYmjwF+YHrS3VRj533J/j6hfz9iD2sdKk09f27UF9wffg5arHz/r37MH512L07DEHqYw7IL3Rn4SM3sPP+drjnw7zAJzM2Pjcid0L+2PaG6rHz/gdXsPuzvkGQn+Iz1S6j0x2/bQbsfD5ME+qE8Tp+SeD1VfbI5dvBFcNQoJJG7Hx+gGez+toj8KCWLR3BN5l/lbr0ZKnA+XyZce9vROB5QwWqqF3gS9j9FNCEnc8f8DwY3xv2C3z+rwlHbM+Mu7/yBM7n0yzMP9b+1wUev+zl4+kxs+782gTO5xe4qexV3axL4K1rixflWsGT2P2y/CfsfL7dg/sPojccIPCwKKf6fBy4LxuvIQLn8w98/cJ8EfiBJz0SHzstldMwt/8Hqm6pJA=="]]},InsetBox[
+FormBox[StyleBox[SubscriptBox[StyleBox["\"E\"",Italic,StripOnInput -> False],"\"C\""],
+FontFamily -> "Arial",FontSize -> 13,FontColor -> RGBColor[0.1`,0.3`,0.75`],StripOnInput -> False],
+TraditionalForm],{3.249961239727768`,1.15`},NCache[ImageScaled[{0,Rational[1,2]}],
+ImageScaled[{0,0.5`}]]],InsetBox[FormBox[StyleBox[SubscriptBox[StyleBox["\"E\"",Italic,
+StripOnInput -> False],"\"FS\""],FontFamily -> "Arial",FontSize -> 13,FontColor -> GrayLevel[
+0],StripOnInput -> False],TraditionalForm],{3.249961239727768`,0.4`},NCache[ImageScaled[
+{0,Rational[1,2]}],ImageScaled[{0,0.5`}]]],InsetBox[FormBox[StyleBox[SubscriptBox[
+StyleBox["\"E\"",Italic,StripOnInput -> False],"\"V\""],FontFamily -> "Arial",FontSize -> 13,
+FontColor -> RGBColor[0.8`,0.1`,0.1`],StripOnInput -> False],TraditionalForm],{3.249961239727768`,0.15000000000000002`},
+NCache[ImageScaled[{0,Rational[1,2]}],ImageScaled[{0,0.5`}]]],{GrayLevel[0.35`],Dashing[
+{0.006`,0.008`}],Thickness[0.002`],LineBox[{{-0.6`,0.5`},{0,0.5`}}],LineBox[{{-0.6`,-0.5`},{2.189961239727768`,-0.5`}}]},{GrayLevel[
+0],Thickness[0.003`],Arrowheads[0.02`],ArrowBox[{{-0.45`,0},{-0.45`,0.5`}}],ArrowBox[
+{{-0.45`,0.5`},{-0.45`,0}}]},{GrayLevel[0],Thickness[0.003`],Arrowheads[0.02`],ArrowBox[
+{{-0.45`,0},{-0.45`,-0.5`}}],ArrowBox[{{-0.45`,-0.5`},{-0.45`,0}}]},InsetBox[FormBox[
+StyleBox["\"0.5 eV\"",FontFamily -> "Arial",FontSize -> 11,FontColor -> GrayLevel[
+0],StripOnInput -> False],TraditionalForm],{-0.52`,0.32`},NCache[ImageScaled[{1,Rational[
+1,2]}],ImageScaled[{1,0.5`}]]],InsetBox[FormBox[StyleBox["\"0.5 eV\"",FontFamily -> "Arial",
+FontSize -> 11,FontColor -> GrayLevel[0],StripOnInput -> False],TraditionalForm],
+{-0.52`,-0.32`},NCache[ImageScaled[{1,Rational[1,2]}],ImageScaled[{1,0.5`}]]],{RGBColor[
+0.85`,0.45`,0.05`],Thickness[0.003`],Arrowheads[0.014`],ArrowBox[{{1.5899612397277683`,0},{1.5899612397277683`,0.4`}}],ArrowBox[
+{{1.5899612397277683`,0.4`},{1.5899612397277683`,0}}]},InsetBox[FormBox[StyleBox[
+TemplateBox[{"\"e|\"",StyleBox["\"V\"",Italic,StripOnInput -> False],"\"|\""},"RowDefault"],
+FontFamily -> "Arial",FontSize -> 12,FontColor -> RGBColor[0.85`,0.45`,0.05`],StripOnInput -> False],
+TraditionalForm],{1.6699612397277683`,0.275`},NCache[ImageScaled[{0,Rational[1,2]}],
+ImageScaled[{0,0.5`}]]],{RGBColor[0.05`,0.45`,0.2`],Thickness[0.003`],Arrowheads[
+0.02`],ArrowBox[{{2.189961239727768`,-0.5`},{2.189961239727768`,0.15000000000000002`}}],ArrowBox[
+{{2.189961239727768`,0.15000000000000002`},{2.189961239727768`,-0.5`}}]},InsetBox[
+FormBox[StyleBox[TemplateBox[{"\"e(\"",SubscriptBox[StyleBox["\"V\"",Italic,StripOnInput -> False],
+"\"B\""],"\" + |\"",StyleBox["\"V\"",Italic,StripOnInput -> False],"\"|)\""},"RowDefault"],
+FontFamily -> "Arial",FontSize -> 12,FontColor -> RGBColor[0.05`,0.45`,0.2`],StripOnInput -> False],
+TraditionalForm],{2.269961239727768`,-0.25`},NCache[ImageScaled[{0,Rational[1,2]}],
+ImageScaled[{0,0.5`}]]],InsetBox[FormBox[StyleBox["\"x = 0\"",FontFamily -> "Arial",
+FontSize -> 11,FontColor -> GrayLevel[0],StripOnInput -> False],TraditionalForm],
+{0,-1.25`}],InsetBox[FormBox[StyleBox[SubscriptBox[StyleBox["\"W\"",Italic,StripOnInput -> False],
+"\"0\""],FontFamily -> "Arial",FontSize -> 11,FontColor -> GrayLevel[0.35`],StripOnInput -> False],
+TraditionalForm],{0.8`,-1.25`}],InsetBox[FormBox[StyleBox["\"V < 0  (semiconductor negativo respecto al metal)\"",
+FontFamily -> "Arial",FontSize -> 11,FontColor -> GrayLevel[0.35`],StripOnInput -> False],
+TraditionalForm],{0.9949806198638841`,-1.55`}]},PlotRange -> {{-1.4`,3.85`},{-1.8`,2.4`}},
+ImagePadding -> 5,BaseStyle -> {FontFamily -> "Arial"},ImageSize -> 540,ExpressionUUID -> "70d8af55-f079-4213-b26c-19d1a6b61e73"],
+StandardForm],"Output",CellLabel -> "Out[66]= ",ExpressionUUID -> "a4593752-4e3f-459a-a00e-e6ca0c270221"]},
+Open],ExpressionUUID -> "621f6a30-6478-40be-ba63-402535015a90"]},StyleDefinitions -> "Default.nb",
+FrontEndVersion -> "15. for Wolfram Cloud 1.77.1 (August 27, 2026)"]
