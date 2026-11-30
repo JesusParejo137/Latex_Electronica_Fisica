@@ -1,0 +1,365 @@
+\chapter*{Exámenes y Cuestiones}
+\setcounter{chapter}{8}
+\addcontentsline{toc}{chapter}{Exámenes y Cuestiones}
+
+\newpage
+%========================================================
+% CUESTIONES DEL PARCIAL RESUELTAS (04-12-2019)
+%========================================================
+\section{Parcial 2019}
+%===================
+% Cuestión 01: Corriente de base en un PNP
+%===================
+\begin{cuestion}
+¿Qué tipo de portadores forman la corriente de base en un transistor bipolar PNP? ¿En qué se emplea esa corriente?
+\end{cuestion}
+
+\begin{respuesta}
+En un transistor bipolar PNP la base es de tipo N, por lo que su portador mayoritario es el \textbf{electrón}. La corriente del terminal de base está constituida por un flujo de \textbf{electrones que entran desde el circuito exterior} hacia la base (con el criterio habitual de corrientes entrantes al dispositivo, $I_B < 0$). El flujo principal entre emisor y colector es de naturaleza distinta: lo forman \textbf{huecos}, que son portadores minoritarios en la base.
+
+Esa corriente de electrones suministrada por el terminal de base se emplea en dos procesos físicos:
+\begin{enumerate}
+    \item \textbf{Recombinación en la base neutra:} Reponer los electrones mayoritarios que se recombinan con los huecos inyectados durante su tránsito por la base. Aunque la base es estrecha ($W \ll L_{pb}$), su anchura no es nula y una pequeña fracción de los huecos se pierde por recombinación antes de alcanzar el colector.
+    \item \textbf{Retroinyección hacia el emisor:} Suministrar los electrones que la base inyecta hacia el emisor a través de la unión emisor-base polarizada en directa. Se trata de una componente parásita que no contribuye a la corriente de colector.
+\end{enumerate}
+
+Sin este aporte continuo de electrones desde el exterior, la base acumularía carga positiva neta, elevaría su potencial y la unión emisor-base dejaría de estar polarizada en directa. Desde el punto de vista circuital, $I_B$ actúa como corriente de control del transistor ($I_C = \beta_F I_B$) y señal de entrada en configuración de emisor común.
+
+Idealmente se persigue que $I_B \to 0$, de modo que $|I_C| \to |I_E|$ ($\alpha_F \to 1$, $\beta_F \to \infty$). Para aproximarse a este límite en el diseño del dispositivo se emplea una \textbf{base muy estrecha} ($W \ll L_{pb}$, minimizando la recombinación) y un \textbf{emisor mucho más dopado que la base} ($N_{Ae} \gg N_{Db}$, minimizando la retroinyección).
+\end{respuesta}
+
+%===================
+% Cuestión 02: Identificar la región de un NPN a partir de los perfiles
+%===================
+\begin{cuestion}
+¿A qué región de funcionamiento de un transistor bipolar NPN corresponden las distribuciones de minoritarios de la figura? ¿De qué signo serán $V_{BE}$ y $V_{CB}$? ¿De qué signo será $V_{CE}$? Justifica.
+
+\begin{center}
+    \includegraphics[width=0.82\textwidth]{imagenes/examenes/Parcial19_1.png}
+    \captionof{figure}{Distribución espacial de portadores minoritarios en las tres regiones neutras del transistor bipolar.}
+    \label{fig:parcial19_1}
+\end{center}
+\end{cuestion}
+
+\begin{respuesta}
+\begin{enumerate}
+    \item \textbf{Tipo de transistor:} En el emisor y el colector se representan concentraciones de huecos ($p_E$, $p_C$) y en la base de electrones ($n_b$), lo que confirma que el emisor y el colector son de tipo N y la base de tipo P (transistor \textbf{NPN}).
+
+    \item \textbf{Región de funcionamiento:} Las condiciones de contorno de Shockley en los bordes de la base neutra son:
+    \[
+    n_b(0) = n_{b0} \exp\left(\frac{e V_{BE}}{k_B T}\right), \qquad n_b(W_B) = n_{b0} \exp\left(\frac{e V_{BC}}{k_B T}\right)
+    \]
+    Una concentración de minoritarios por encima del nivel de equilibrio térmico exige una tensión positiva en la unión correspondiente, es decir, polarización directa. Como en la figura existe exceso de minoritarios en \textbf{ambos bordes de la base} (así como en emisor y colector), ambas uniones están polarizadas en directa: el transistor trabaja en \textbf{saturación}.
+
+    \item \textbf{Signos de $V_{BE}$ y $V_{CB}$:} Al estar la unión emisor-base en directa, se cumple $V_{BE} > 0$. Al estar también en directa la unión base-colector, se tiene $V_{BC} > 0$ y, por tanto, $V_{CB} = -V_{BC} < 0$.
+
+    \item \textbf{Signo de $V_{CE}$:} La tensión colector-emisor se relaciona con las tensiones de unión mediante:
+    \[
+    V_{CE} = V_{CB} + V_{BE} = V_{BE} - V_{BC}
+    \]
+    Dado que el perfil en la base decrece desde el emisor hacia el colector, $n_b(0) > n_b(W_B)$, lo que implica $V_{BE} > V_{BC}$ (es decir, $|V_{BE}| > |V_{BC}|$) y, en consecuencia, $V_{CE} > 0$. Se trata de una tensión positiva pequeña, típicamente $V_{CE,\text{sat}} \approx \SI{0.2}{\V}$, coherente con el transporte neto de electrones por difusión desde el emisor hacia el colector ($I_C > 0$ entrante por el colector).
+\end{enumerate}
+
+\paragraph{Criterio general de identificación para un NPN}
+El exceso de minoritarios en un borde de la base indica unión polarizada en directa, mientras que una concentración próxima a cero indica unión en inversa:
+\begin{itemize}
+    \item \textbf{Activa directa:} Exceso en el borde del emisor y $\approx 0$ en el del colector ($V_{BE} > 0$, $V_{CB} > 0$, $V_{CE} > 0$).
+    \item \textbf{Activa inversa:} $\approx 0$ en el borde del emisor y exceso en el del colector ($V_{BE} < 0$, $V_{CB} < 0$, $V_{CE} < 0$).
+    \item \textbf{Saturación:} Exceso en ambos bordes ($V_{BE} > 0$, $V_{CB} < 0$, y $V_{CE} > 0$ si $n_b(0) > n_b(W_B)$).
+    \item \textbf{Corte:} $\approx 0$ en ambos bordes ($V_{BE} < 0$, $V_{CB} > 0$, $V_{CE} \approx V_{CC}$).
+\end{itemize}
+\end{respuesta}
+
+%===================
+% Cuestión 03: Tipo de MOSFET, conducción, saturación y características
+%===================
+\begin{cuestion}
+¿A qué tipo de transistor MOSFET corresponden los símbolos de la figura? ¿En qué condiciones conduce? ¿De qué signo es su tensión umbral? ¿Cuándo está saturado? Dibuja sus características de salida y de transferencia.
+
+\begin{center}
+    \includegraphics[width=0.72\textwidth]{imagenes/examenes/Parcial19_2.png}
+    \captionof{figure}{Símbolos circuitales del MOSFET analizado.}
+    \label{fig:parcial19_2}
+\end{center}
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{Lectura de los símbolos e identificación del transistor:}
+\begin{itemize}
+    \item \textbf{Símbolo de 4 terminales ($G, D, B, S$):} La línea del canal es continua, lo que indica que el canal ya existe sin aplicar tensión de puerta (\textbf{vaciamiento} o deplexión); si estuviera formada por tres trazos separados, sería de enriquecimiento. La flecha del sustrato $B$ apunta siempre de P a N: al apuntar hacia fuera del canal, el \textbf{canal es de tipo P} y el sustrato de tipo N.
+    \item \textbf{Símbolo simplificado:} La barra gruesa representa un canal ya existente (\textbf{vaciamiento}), frente a la barra fina empleada en los dispositivos de enriquecimiento.
+\end{itemize}
+Por tanto, se trata de un \textbf{MOSFET de canal P de vaciamiento (deplexión), con sustrato N}.
+
+\paragraph{Tensión umbral, conducción y saturación}
+\begin{itemize}
+    \item \textbf{Tensión umbral:} $V_T > 0$. El canal P ya existe en equilibrio con $V_{GS} = 0$. Para extinguirlo es necesario repeler los huecos aplicando una tensión de puerta positiva; $V_T$ es precisamente el valor positivo de $V_{GS}$ al que desaparece el canal.
+    \item \textbf{Condiciones de conducción:} Conduce cuando $V_{GS} < V_T$ (lo que incluye $V_{GS} = 0$ y tensiones negativas $V_{GS} < 0$, que ensanchan el canal atrayendo más huecos), aplicando $V_{DS} < 0$. La corriente sale por el drenador, por lo que con el criterio de corrientes entrantes $I_D < 0$ (tercer cuadrante). Si $V_{GS} \ge V_T$, el dispositivo está en corte ($I_D = 0$).
+    \item \textbf{Saturación:} El transistor entra en saturación cuando $V_{DS} \le V_{DS,\text{sat}} = V_{GS} - V_T$, es decir, $|V_{DS}| \ge |V_{GS} - V_T|$. En este régimen el canal se estrangula en el extremo del drenador y la corriente se hace prácticamente independiente de $V_{DS}$, siguiendo una ley cuadrática $I_D \propto (V_{GS} - V_T)^2$. Entre $V_{DS,\text{sat}}$ y $0$ se sitúa la zona óhmica (lineal o triodo).
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.90\textwidth]{imagenes/examenes/Parcial19_3.png}
+    \captionof{figure}{Características de salida (tercer cuadrante) y de transferencia en saturación del MOSFET de canal P de vaciamiento.}
+    \label{fig:parcial19_3}
+\end{center}
+
+\paragraph{Resumen de los cuatro tipos de MOSFET}
+\begin{itemize}
+    \item \textbf{Canal N, enriquecimiento:} $V_T > 0$. Conduce si $V_{GS} > V_T$. Satura si $V_{DS} \ge V_{GS} - V_T$. Primer cuadrante ($V_{DS} > 0, I_D > 0$).
+    \item \textbf{Canal N, vaciamiento:} $V_T < 0$. Conduce si $V_{GS} > V_T$. Satura si $V_{DS} \ge V_{GS} - V_T$. Primer cuadrante ($V_{DS} > 0, I_D > 0$).
+    \item \textbf{Canal P, enriquecimiento:} $V_T < 0$. Conduce si $V_{GS} < V_T$. Satura si $V_{DS} \le V_{GS} - V_T$. Tercer cuadrante ($V_{DS} < 0, I_D < 0$).
+    \item \textbf{Canal P, vaciamiento:} $V_T > 0$. Conduce si $V_{GS} < V_T$. Satura si $V_{DS} \le V_{GS} - V_T$. Tercer cuadrante ($V_{DS} < 0, I_D < 0$).
+\end{itemize}
+\end{respuesta}
+
+\newpage
+%========================================================
+% CUESTIONES ADICIONALES SEGUNDO PARCIAL (TEMA 5: BJT Y MOSFET)
+%========================================================
+\section{Cuestiones Adicionales Segundo Parcial}
+
+%===================
+% Cuestión 01: Portadores de IC e IB en un NPN
+%===================
+\begin{cuestion}
+¿Qué tipo de portadores forman la corriente de colector de un transistor bipolar NPN en activa directa? ¿Y la corriente de base? ¿Por qué $I_B \ll I_C$, y qué dos rasgos del diseño del transistor lo favorecen?
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{Corriente de colector ($I_C$):} Con la unión emisor-base polarizada en directa ($V_{BE} > 0$), el emisor fuertemente dopado ($N^{++}$) inyecta electrones en la base tipo P, alcanzando en su borde una concentración de minoritarios $n_B(0) = n_{B0}\exp(e V_{BE}/k_B T)$. Como la anchura de la base neutra es mucho menor que la longitud de difusión ($W_B \ll L_n$), estos electrones difunden a través de la base con un perfil prácticamente lineal hasta $n_B(W_B) \approx 0$, donde el intenso campo eléctrico de la zona de carga espacial (ZCE) de la unión base-colector (polarizada en inversa) los barre hacia el colector. Por tanto, $I_C$ es una corriente de \textbf{electrones} (portadores minoritarios en la base) y su magnitud casi coincide con la de los electrones inyectados desde el emisor.
+
+\textbf{Corriente de base ($I_B$):} Es una corriente de \textbf{huecos}, que son los portadores mayoritarios de la base tipo P. Está formada por dos componentes:
+\begin{enumerate}
+    \item $i_{Ba} = i_{E2}$: huecos que la base inyecta hacia el emisor a través de la unión emisor-base polarizada en directa (componente de retroinyección).
+    \item $i_{Bb}$: huecos que entran desde el terminal de base para reponer aquellos que desaparecen al recombinarse con los electrones en tránsito por la base neutra.
+\end{enumerate}
+De este modo, las corrientes terminales se relacionan mediante $i_E = i_{E1} + i_{E2}$, $i_B = i_{Ba} + i_{Bb}$ e $i_C = i_{E1} - i_{Bb}$.
+
+\begin{center}
+    \includegraphics[width=0.80\textwidth]{imagenes/examenes/Adicionales_1.png}
+    \captionof{figure}{Componentes internas del flujo de portadores en un transistor bipolar NPN polarizado en activa directa.}
+    \label{fig:adicionales_1}
+\end{center}
+
+\textbf{Por qué $I_B \ll I_C$ y rasgos de diseño que lo favorecen:}
+Cada componente de $I_B$ representa una pequeña pérdida respecto al flujo principal de electrones, y cada una se minimiza mediante un criterio específico de fabricación:
+\begin{itemize}
+    \item \textbf{Base muy estrecha ($W_B \ll L_n$):} Minimiza la recombinación en la base neutra. La fracción de electrones inyectados que alcanza el colector viene dada por el factor de transporte:
+    \[
+    \alpha_T \approx 1 - \frac{1}{2}\left(\frac{W_B}{L_n}\right)^2
+    \]
+    Cuando $W_B \ll L_n$, $\alpha_T \to 1$ y la componente de recombinación $i_{Bb}$ se hace despreciable.
+    \item \textbf{Emisor mucho más dopado que la base ($N_{DE} \gg N_{AB}$):} Minimiza la retroinyección de huecos hacia el emisor. La eficiencia de inyección del emisor es:
+    \[
+    \gamma_E = \frac{1}{1 + \left(\dfrac{\mu_p}{\mu_n}\right)\left(\dfrac{N_{AB}}{N_{DE}}\right)\left(\dfrac{W_B}{L_{pe}}\right)}
+    \]
+    Con $N_{DE} \gg N_{AB}$ se logra $\gamma_E \to 1$, haciendo despreciable $i_{Ba}$.
+\end{itemize}
+
+Al cumplirse $\alpha_F = \gamma_E \alpha_T \to 1$, la ganancia de corriente en emisor común resulta muy elevada:
+\[
+\beta_F = \frac{\alpha_F}{1 - \alpha_F} \approx \frac{1}{(1 - \gamma_E) + (1 - \alpha_T)} \gg 1
+\]
+Por ejemplo, en un silicio típico con $1 - \gamma_E \approx \num{1.3e-6}$ y $1 - \alpha_T \approx \num{9.3e-5}$, el modelo ideal predice $\beta_F \sim 10^4$ (si bien en dispositivos reales es menor debido a la recombinación en la ZCE y efectos de alto dopado).
+\end{respuesta}
+
+%===================
+% Cuestión 02: Perfiles de un PNP en activa inversa
+%===================
+\begin{cuestion}
+La figura corresponde a un transistor PNP (emisor $P^{++}$, base $N$, colector $P$). En la base, $p_b(x)$ es una recta creciente, casi nula en el borde del emisor y muy por encima de $p_{b0}$ en el borde del colector. En el emisor, $n_e(x)$ cae por debajo de $n_{e0}$ cerca de la unión y se recupera al alejarse. En el colector, $n_c(x)$ está por encima de $n_{c0}$ cerca de la unión y decae hasta $n_{c0}$. ¿A qué región de funcionamiento corresponde? ¿De qué signo son $V_{EB}$ y $V_{CB}$? ¿De qué signo es $V_{CE}$? ¿En qué sentido fluyen los huecos por la base y qué signo tiene $I_C$ con el criterio de corrientes entrantes?
+
+\begin{center}
+    \includegraphics[width=0.82\textwidth]{imagenes/examenes/Adicionales_2.png}
+    \captionof{figure}{Distribución espacial de portadores minoritarios en las tres regiones neutras del transistor bipolar PNP.}
+    \label{fig:adicionales_2}
+\end{center}
+\end{cuestion}
+
+\begin{respuesta}
+Aplicamos las condiciones de contorno de Shockley en los bordes de ambas zonas de carga espacial para identificar el estado de polarización de cada unión:
+\begin{itemize}
+    \item \textbf{Unión emisor-base (E-B):} En el borde del emisor de la base se observa $p_b(0) \approx 0$ y en el emisor $n_e(x) < n_{e0}$ junto a la ZCE. Al existir extracción de minoritarios por debajo del equilibrio térmico, la unión E-B está polarizada en \textbf{inversa}, por lo que $V_{EB} < 0$.
+    \item \textbf{Unión colector-base (C-B):} En el borde del colector de la base se cumple $p_b(W) = p_{b0}\exp(e V_{CB}/k_B T) \gg p_{b0}$ y en el colector $n_c(x) > n_{c0}$ junto a la ZCE. Al existir inyección de minoritarios por encima del equilibrio térmico, la unión C-B está polarizada en \textbf{directa}, por lo que $V_{CB} > 0$.
+\end{itemize}
+
+\paragraph{Región de funcionamiento y signos de las tensiones}
+\begin{itemize}
+    \item \textbf{Región:} Con la unión E-B en inversa y la unión C-B en directa, el transistor trabaja en \textbf{región activa inversa}.
+    \item \textbf{Signos de $V_{EB}$ y $V_{CB}$:} $V_{EB} < 0$ y $V_{CB} > 0$.
+    \item \textbf{Signo de $V_{CE}$:} Relacionando las tensiones nodales respecto a la base:
+    \[
+    V_{CE} = V_C - V_E = (V_C - V_B) - (V_E - V_B) = V_{CB} - V_{EB}
+    \]
+    Al ser $V_{CB} > 0$ y $V_{EB} < 0$, la diferencia $V_{CB} - V_{EB}$ es la suma de dos cantidades positivas, por lo que $V_{CE} > 0$.
+\end{itemize}
+
+\paragraph{Sentido del flujo de huecos y signo de $I_C$}
+El colector (polarizado en directa respecto a la base) inyecta huecos en $x = W$, los cuales difunden a favor de gradiente decreciente de concentración desde $x = W$ hacia $x = 0$ (donde el campo de la ZCE del emisor los recolecta). Por consiguiente:
+\begin{itemize}
+    \item Los huecos fluyen por la base \textbf{desde el colector hacia el emisor}.
+    \item Con el criterio habitual de corrientes entrantes al dispositivo, los huecos entran por el colector y salen por el emisor, de modo que $I_C > 0$ e $I_E < 0$ (mientras que la base sigue aportando electrones para recombinación y retroinyección al colector, con $I_B < 0$).
+\end{itemize}
+
+\textit{Nota:} En este régimen la ganancia inversa es muy baja ($\beta_R \ll \beta_F$), ya que el colector está mucho menos dopado que el emisor ($n_{c0} = n_i^2/N_{Ac}$ es elevado) y retroinyecta una gran corriente de electrones hacia la base, degradando la eficiencia de inyección inversa $\alpha_R$.
+\end{respuesta}
+
+%===================
+% Cuestión 03: MOSFET de canal N de enriquecimiento
+%===================
+\begin{cuestion}
+Los símbolos de la figura corresponden a un MOSFET con el canal dibujado en tres trazos separados y la flecha del terminal $B$ apuntando hacia el canal (en el símbolo simplificado, barra fina). ¿A qué tipo de transistor corresponden? ¿De qué signo es su tensión umbral? ¿En qué condiciones conduce y cuándo está saturado? Dibuja sus características de salida ($I_D - V_{DS}$) y de transferencia ($I_D - V_{GS}$).
+
+\begin{center}
+    \includegraphics[width=0.72\textwidth]{imagenes/examenes/Adicionales_3a.png}
+    \captionof{figure}{Símbolos circuitales del MOSFET analizado.}
+    \label{fig:adicionales_3a}
+\end{center}
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{Identificación del transistor:}
+\begin{itemize}
+    \item En el símbolo de 4 terminales ($G, D, B, S$), el canal está dibujado en \textbf{tres trazos separados} (y mediante barra fina en el simplificado), lo que indica que el canal no existe en equilibrio y debe inducirse mediante tensión de puerta (\textbf{enriquecimiento}).
+    \item La flecha del sustrato $B$ apunta siempre de región P a región N: al apuntar \textbf{hacia el canal}, el canal es de tipo N y el sustrato de tipo P.
+\end{itemize}
+Por tanto, corresponde a un \textbf{MOSFET de canal N de enriquecimiento} (con sustrato tipo P).
+
+\paragraph{Tensión umbral, conducción y saturación}
+\begin{itemize}
+    \item \textbf{Tensión umbral:} $V_T > 0$. A $V_{GS} = 0$ no existe canal conductor entre fuente y drenador; es necesario aplicar una tensión positiva suficiente en puerta ($V_{GS} > V_T$) para atraer electrones e invertir la superficie del sustrato tipo P.
+    \item \textbf{Condiciones de conducción:} Conduce cuando $V_{GS} > V_T$ y $V_{DS} > 0$, entrando la corriente por el drenador ($I_D > 0$, funcionamiento en el \textbf{primer cuadrante}). Si $V_{GS} \le V_T$, el transistor permanece en corte ($I_D = 0$).
+    \item \textbf{Saturación:} El dispositivo entra en saturación cuando $V_{DS} \ge V_{DS,\text{sat}} = V_{GS} - V_T$. En este régimen el canal se estrangula junto al extremo del drenador y la corriente se vuelve casi independiente de $V_{DS}$, siguiendo una dependencia cuadrática $I_D \propto (V_{GS} - V_T)^2$. Para $0 < V_{DS} < V_{GS} - V_T$, el transistor opera en zona óhmica (lineal o triodo).
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.90\textwidth]{imagenes/examenes/Adicionales_3b.png}
+    \captionof{figure}{Características de salida (primer cuadrante) y de transferencia en saturación del MOSFET de canal N de enriquecimiento.}
+    \label{fig:adicionales_3b}
+\end{center}
+\end{respuesta}
+
+%===================
+% Cuestión 04: Cálculo de conducción y saturación en canal P
+%===================
+\begin{cuestion}
+Un MOSFET de canal P de enriquecimiento tiene $V_T = \SI{-1.5}{\V}$.
+\begin{enumerate}[label=\alph*)]
+    \item ¿Conduce con $V_{GS} = \SI{-1}{\V}$? ¿Y con $V_{GS} = \SI{-3}{\V}$?
+    \item Para $V_{GS} = \SI{-3}{\V}$, ¿para qué valores de $V_{DS}$ está saturado?
+    \item Si fuese de vaciamiento con $V_T = \SI{+2}{\V}$ y se polariza con $V_{GS} = \SI{0}{\V}$, ¿conduce? ¿A partir de qué $V_{DS}$ satura?
+\end{enumerate}
+\end{cuestion}
+
+\begin{respuesta}
+Para todo MOSFET de canal P, la condición de conducción es $V_{GS} < V_T$ (es decir, sobretensión $V_{GS} - V_T < 0$) y la condición de saturación viene dada por $V_{DS} \le V_{DS,\text{sat}} = V_{GS} - V_T$ (operando en el tercer cuadrante, con $V_{DS} < 0$ e $I_D < 0$).
+
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Evaluación de conducción (enriquecimiento, $V_T = \SI{-1.5}{\V}$):}
+    \begin{itemize}
+        \item Con $V_{GS} = \SI{-1}{\V}$: se cumple $\SI{-1}{\V} > \SI{-1.5}{\V}$ ($V_{GS} > V_T$), por lo que \textbf{no conduce} (está en corte, $I_D = 0$).
+        \item Con $V_{GS} = \SI{-3}{\V}$: se cumple $\SI{-3}{\V} < \SI{-1.5}{\V}$ ($V_{GS} < V_T$), por lo que \textbf{sí conduce}, con una tensión efectiva $V_{GS} - V_T = \SI{-1.5}{\V}$.
+    \end{itemize}
+
+    \item \textbf{Condición de saturación para $V_{GS} = \SI{-3}{\V}$:}
+    La tensión de estrangulamiento drenador-fuente vale:
+    \[
+    V_{DS,\text{sat}} = V_{GS} - V_T = \SI{-3}{\V} - (\SI{-1.5}{\V}) = \SI{-1.5}{\V}
+    \]
+    Por tanto, el transistor está \textbf{saturado para $V_{DS} \le \SI{-1.5}{\V}$} (mientras que para $\SI{-1.5}{\V} < V_{DS} < \SI{0}{\V}$ opera en zona óhmica o triodo).
+
+    \item \textbf{Caso de vaciamiento ($V_T = \SI{+2}{\V}$) con $V_{GS} = \SI{0}{\V}$:}
+    \begin{itemize}
+        \item Como $V_{GS} = \SI{0}{\V} < V_T = \SI{+2}{\V}$, el dispositivo \textbf{sí conduce}, puesto que en un transistor de vaciamiento el canal P ya existe en equilibrio y proporciona la corriente $I_{DSS}$ a $V_{GS} = \SI{0}{\V}$.
+        \item La tensión de saturación resulta:
+        \[
+        V_{DS,\text{sat}} = V_{GS} - V_T = \SI{0}{\V} - \SI{2}{\V} = \SI{-2}{\V}
+        \]
+        De modo que \textbf{satura a partir de $V_{DS} \le \SI{-2}{\V}$}. Si se eleva $V_{GS}$ desde $\SI{0}{\V}$ hasta $\SI{+2}{\V}$, el canal se va estrechando y $|I_D|$ disminuye hasta anularse en $V_{GS} = V_T = \SI{+2}{\V}$.
+    \end{itemize}
+\end{enumerate}
+
+\begin{center}
+    \includegraphics[width=0.84\textwidth]{imagenes/examenes/Adicionales_4.png}
+    \captionof{figure}{Regímenes de conducción en función de $V_{GS}$ y curva de salida en el tercer cuadrante para $V_{GS} = \SI{-3}{\V}$.}
+    \label{fig:adicionales_4}
+\end{center}
+\end{respuesta}
+
+%===================
+% Cuestión 05: Efecto Early y perforación
+%===================
+\begin{cuestion}
+Un BJT trabaja en activa directa con $V_{BE}$ constante y se aumenta la tensión inversa de la unión base-colector. ¿Cómo cambia el perfil de minoritarios en la base? ¿Cómo cambia $I_C$ y cómo se llama el fenómeno? ¿Qué ocurre si se sigue aumentando $|V_{CB}|$ hasta valores extremos y qué decisión de dopado lo retrasa?
+\end{cuestion}
+
+\begin{respuesta}
+Al aumentar la tensión inversa $|V_{CB}|$ manteniendo $V_{BE}$ constante en región activa directa, se produce la siguiente secuencia física:
+\begin{enumerate}
+    \item \textbf{Ensanchamiento de la ZCE base-colector:} La anchura de la zona de carga espacial de la unión B-C crece con la tensión inversa ($\propto \sqrt{V_{bi} + |V_{CB}|}$) y penetra en mayor medida hacia el interior de la base.
+    \item \textbf{Estrechamiento de la base neutra:} La longitud efectiva de la base neutra disminuye desde su valor inicial $W$ hasta $W' = L - x_e - x_c < W$.
+    \item \textbf{Aumento de pendiente del perfil de minoritarios:} En el borde del emisor ($x = 0$), la concentración $n_B(0)$ permanece invariable porque viene fijada por $V_{BE}$ constante, mientras que en el nuevo borde del colector sigue cumpliéndose $n_B(W') \approx 0$. El perfil en base corta continúa siendo lineal, pero adquiere una pendiente mayor en módulo:
+    \[
+    \left|\frac{dn_B}{dx}\right| \approx \frac{n_B(0)}{W'} > \frac{n_B(0)}{W}
+    \]
+    \item \textbf{Incremento de $I_C$ (Efecto Early):} Dado que la corriente de colector es proporcional al gradiente de difusión ($I_C \propto D_n \frac{n_B(0)}{W'}$), $I_C$ aumenta ligeramente al crecer $|V_{CB}|$ (y por tanto $V_{CE}$). Este fenómeno se denomina \textbf{efecto Early} (o modulación del ancho de base) y explica por qué las curvas de salida $I_C - V_{CE}$ en activa directa tienen una ligera pendiente positiva ($\partial I_C / \partial V_{CE} > 0$) en lugar de ser estrictamente horizontales. Asimismo, el menor ancho $W'$ reduce la recombinación en base y eleva ligeramente $\alpha_F$ y $\beta_F$.
+\end{enumerate}
+
+\begin{center}
+    \includegraphics[width=0.90\textwidth]{imagenes/examenes/Adicionales_5.png}
+    \captionof{figure}{Estrechamiento de la base neutra y aumento de pendiente del perfil de minoritarios (izquierda) y pendiente positiva en las curvas de salida $I_C - V_{CE}$ debida al efecto Early (derecha).}
+    \label{fig:adicionales_5}
+\end{center}
+
+\paragraph{Perforación (\textit{punch-through}) y diseño del dopado}
+\begin{itemize}
+    \item \textbf{Comportamiento a valores extremos de $|V_{CB}|$:} Si se sigue incrementando $|V_{CB}|$ hasta que la anchura de la base neutra se anula ($W' \to 0$), la ZCE del colector entra en contacto con la ZCE del emisor. En ese instante desaparece la barrera de potencial de la unión emisor-base y se produce una inyección masiva por arrastre directo entre emisor y colector, fenómeno conocido como \textbf{perforación} (\textit{punch-through}), que dispara la corriente y puede destruir térmicamente el transistor.
+    \item \textbf{Decisión de dopado que lo retrasa:} Se debe \textbf{dopar la base más fuertemente que el colector} ($N_{Ab} > N_{Dc}$ en un NPN). De este modo, al polarizar en inversa la unión B-C, la ZCE se extiende mayoritariamente hacia el interior del colector (menos dopado) y penetra muy poco en la base, retrasando tanto la perforación como la ruptura por avalancha.
+\end{itemize}
+\end{respuesta}
+
+%===================
+% Cuestión 06: Estructura MOS con sustrato N
+%===================
+\begin{cuestion}
+En una estructura MOS $\text{Al}/\text{SiO}_2/\text{Si}$ con sustrato tipo N y sin carga en el óxido:
+\begin{enumerate}[label=\alph*)]
+    \item ¿Qué signo debe tener $V_G$ para llevar la superficie a inversión y qué portadores forman la capa de inversión?
+    \item Describe la carga del semiconductor en acumulación, vaciamiento e inversión, ordenando las tres situaciones según $V_G$, $V_{FB}$ y $V_T$.
+    \item Si $V_{FB} = \SI{-0.2}{\V}$, ¿en qué situación de carga está la estructura en equilibrio ($V_G = 0$)? Justifica.
+\end{enumerate}
+\end{cuestion}
+
+\begin{respuesta}
+La tensión aplicada a la puerta respecto al sustrato se reparte según la ecuación fundamental de la estructura MOS (sin carga en el óxido):
+\[
+V_G = V_{\text{ox}} + \psi_s + V_{FB} = -\frac{Q_s}{C_{\text{ox}}} + \psi_s + V_{FB}
+\]
+donde en condición de banda plana ($V_G = V_{FB}$) la carga neta en el semiconductor es nula ($Q_s = 0$ y $\psi_s = 0$).
+
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Signo de $V_G$ y portadores en inversión:} Para invertir la superficie de un semiconductor tipo N se debe aplicar una tensión de puerta \textbf{negativa}, por debajo de la tensión umbral ($V_G < V_T < 0$). El campo eléctrico resultante repele los electrones mayoritarios hacia el interior del sustrato y atrae \textbf{huecos} (portadores minoritarios del sustrato tipo N) hacia la interfaz $\text{Si}/\text{SiO}_2$, formando así una capa de inversión de huecos.
+
+    \item \textbf{Regímenes de carga ordenados según $V_G$, $V_{FB}$ y $V_T$ (con $V_T < V_{FB}$):}
+    \begin{itemize}
+        \item \textbf{Acumulación ($V_G > V_{FB}$):} La puerta se carga positivamente respecto a banda plana y atrae electrones mayoritarios hacia la superficie del silicio. No existe ZCE y la carga neta del semiconductor es \textbf{negativa} ($Q_s < 0$).
+        \item \textbf{Vaciamiento ($V_T < V_G < V_{FB}$):} La puerta se carga negativamente respecto a banda plana y repele los electrones de la superficie, dejando al descubierto una ZCE de iones donadores fijos positivos ($N_D^+$). La carga del semiconductor es \textbf{positiva} ($Q_s = +e N_D W > 0$) y crece al disminuir $V_G$ al ensancharse la ZCE.
+        \item \textbf{Inversión ($V_G < V_T$):} La ZCE alcanza su anchura máxima $W_{\text{máx}}$ y deja de ensancharse; cualquier incremento adicional de carga negativa en puerta se compensa mediante la acumulación de huecos minoritarios en la superficie. La carga total del semiconductor sigue siendo \textbf{positiva} ($Q_s > 0$, suma de los donadores ionizados en la ZCE máxima y los huecos de la capa de inversión).
+    \end{itemize}
+
+
+\begin{center}
+    \includegraphics[width=0.88\textwidth]{imagenes/examenes/Adicionales_6.png}
+    \captionof{figure}{Distribución de cargas en los tres regímenes de polarización de una estructura MOS con sustrato tipo N y ubicación del punto de equilibrio ($V_G = \SI{0}{\V}$).}
+    \label{fig:adicionales_6}
+\end{center}
+
+    \item \textbf{Estado en equilibrio térmico ($V_G = \SI{0}{\V}$) para $V_{FB} = \SI{-0.2}{\V}$:}
+    En equilibrio térmico la puerta está cortocircuitada con el sustrato ($V_G = \SI{0}{\V}$). Puesto que $V_{FB} = \SI{-0.2}{\V}$, se cumple:
+    \[
+    V_G = \SI{0}{\V} > V_{FB} = \SI{-0.2}{\V}
+    \]
+    Por consiguiente, la estructura se encuentra en \textbf{acumulación débil}: existe una ligera acumulación de electrones mayoritarios en la superficie del silicio y la carga del semiconductor es ligeramente negativa ($Q_s < 0$). Este resultado es coherente con una diferencia de funciones de trabajo $\phi_{ms} < 0$, ya que el aluminio posee menor función de trabajo que el silicio tipo N y cede electrones al semiconductor hasta alinear los niveles de Fermi en equilibrio.
+\end{enumerate}
+\end{respuesta}

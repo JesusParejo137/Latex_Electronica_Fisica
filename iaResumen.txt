@@ -1,0 +1,28 @@
+Claude: Elabora el código mathematica para generar unos diagramas que ayuden a visualizar los conceptos clave del problema adjunto.
+Indicaciones de estilo:
+1- Estilo sencillo, no quiero desarrollos de fórmulas físicas en el diagrama, son solo un apoyo visual.
+2- Voy a imprimir los apuntes, puedes utilizar colores porque lo estoy viendo en digital, pero cuando lo imprima será en blanco y negro así que tenlo en cuenta para que toda la información sea legible sin distinguir colores
+Indicaciones de contenido:
+2- Añade al final un código de exportación con el tamaño de imagen que tenga cada diagrama, sino se ven mal
+3- Escribe el código aquí, no generes un archivo a parte
+
+
+
+Elabora el código latex de los enunciados y resoluciones de las cuestiones siguientes. Te escribo el esbozo de la solución y tú debes hacer una versión definitiva con las siguientes indicaciones:
+1- Quiero soluciones concisas, directas y sencillas, pero bien explicadas y desarrolladas. Pero no es necesario que escribas todas las cuentas numéricas.
+2- Sé riguroso con las matemáticas
+Indicaciones de estilo
+3- No utilices ** (para negrita usa \textbf{}), ni escribas [cite:]
+4. Utiliza los entornos "cuestion" para el enunciado, "respuesta" para la resolucion.
+Además, quiero que dejes isertadas las figuras como imagenes/tema5-2/nombre.png, deja un comentario explicativo porque luego le pasaré el código a otra ia que generará dichas imágenes, ponles el nombre: T5-2_Cuestion1.png (si hay varias pon _a.png, _b.png, etc.)
+
+Cuestión 8. ¿Qué es la tensión de banda plana? Dibujar las bandas en esa condición. ¿Cuánto vale en un MOS ideal y en uno con $\phi_{MS}\neq0$? ¿Cómo afecta la carga fija positiva $Q_{SS}$ del óxido? Deducir $V_{FB}=\phi_{MS}/e-Q_{SS}/C_{ox}$.
+Cuestión 9. Definir la tensión umbral de un MOS sobre sustrato P y escribir su expresión explicando cada término. ¿Cómo cambia $V_T$ al (a) aumentar el dopado del sustrato, (b) aumentar el espesor del óxido, (c) aparecer carga positiva en el óxido? ¿Qué significaría $V_T<0$ en un sustrato P? Justificar.
+Cuestión 10. Dibujar la curva C–V ideal de alta frecuencia de un MOS sobre sustrato P, señalando los tres regímenes, $V_{FB}$ y $V_T$. Explicar el valor de la capacidad en acumulación, su caída en vaciamiento y su valor en inversión.
+Claves
+8. Es la tensión de puerta que anula el curvado de bandas: $\varphi_S=0$, $V_{ox}=0$ y $Q_S=0$, con todas las bandas planas. En un MOS ideal ($\phi_{MS}=0$, $Q_{SS}=0$), $V_{FB}=0$. Con $\phi_{MS}\neq0$, $V_{FB}=\phi_{MS}/e$. Una carga $Q_{SS}>0$ en la interfaz induce carga negativa en la puerta y una caída $V_{SS}=Q_{SS}/C_{ox}$. En equilibrio $V_{OO'}+\varphi_{S0}=-\phi_{MS}/e+V_{SS}$, y la banda plana ($V_G=V_{FB}$) debe cancelarlo: $V_{FB}=\phi_{MS}/e-Q_{SS}/C_{ox}$. En P con $\phi_{MS}<0$ se vuelve más negativa.
+9. $V_T$ es la tensión mínima de puerta para tener inversión fuerte ($\varphi_S=2\varphi_F$). Se escribe $V_T=\phi_{MS}/e-Q_{SS}/C_{ox}+2\varphi_F-Q_{S,máx}/C_{ox}$. El primer término es $V_{FB}$ y compensa las diferencias de función de trabajo y las cargas. $2\varphi_F$ es el curvado de bandas necesario. $-Q_{S,máx}/C_{ox}$ (positivo en P, con $Q_{S,máx}=-\sqrt{2eN_A\varepsilon_s\,2\varphi_F}$) es la caída en el óxido para sostener la carga máxima de vaciamiento. (a) Más dopado: $V_T$ sube, porque $2\varphi_F$ crece más de lo que baja $\phi_{MS}/e$ y además crece $|Q_{S,máx}|/C_{ox}$. (b) Más espesor: baja $C_{ox}$ y $V_T$ sube. (c) $Q_{SS}>0$: $V_T$ baja, porque atrae electrones a la superficie y facilita la inversión. $V_T<0$ en P significa que con $V_G=0$ ya hay una capa de inversión de electrones en equilibrio.
+10. Acumulación: $C\approx C_{ox}$, porque la capacidad del semiconductor es muy grande y la serie se reduce a $C_{ox}$. Vaciamiento: $1/C=1/C_{ox}+W/\varepsilon_s$, y $C$ decrece al ensancharse $W$. Inversión (alta frecuencia): $W$ queda fijo en $W_{máx}$ y la capa de inversión no sigue la señal, así que $C=C_{mín}$ constante, con $1/C_{mín}=1/C_{ox}+W_{máx}/\varepsilon_s$. A baja frecuencia sí la sigue y $C$ vuelve a $C_{ox}$. $V_{FB}$ marca el paso de acumulación a vaciamiento y $V_T$ el de vaciamiento a inversión.
+
+
+

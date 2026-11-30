@@ -1064,6 +1064,7 @@ La capacidad de deplesión por unidad de área satisface la relación lineal:
 
 Graficando $1/C^2$ frente al voltaje inverso $V_R$, la intersección con el eje horizontal permite extraer experimentalmente el potencial de difusión $V_B$, mientras que la pendiente determina la concentración de dopado $N_D$.
 
+\newpage
 \subsubsection*{b) Caso $\phi_m < \phi_s$: Contacto Óhmico Ideal}
 
 \paragraph{1. Estado de equilibrio y región de acumulación}
@@ -1106,7 +1107,7 @@ En la práctica, las interfaces reales presentan una elevada densidad de \textbf
 Para superar este problema y fabricar contactos óhmicos de baja resistencia en dispositivos reales, se utilizan dos estrategias tecnológicas:
 \begin{enumerate}
     \item \textbf{Aleación metal-semiconductor:} Se realiza un recocido térmico para difundir el metal en el semiconductor, creando una zona de transición gradual sin discontinuidades bruscas.
-    \item \textbf{Impurificación degenerada ($N^+$ o $N^{++}$):} Se impurifica fuertemente la superficie del semiconductor bajo el metal ($N_D > 10^{19}\,\text{cm}^{-3}$). Esto reduce la anchura de deplesión $d$ a apenas unos nanómetros ($d < 2-3\,\text{nm}$), permitiendo que los electrones atraviesen la barrera por **efecto túnel cuántico directo**.
+    \item \textbf{Impurificación degenerada ($N^+$ o $N^{++}$):} Se impurifica fuertemente la superficie del semiconductor bajo el metal ($N_D > 10^{19}\,\text{cm}^{-3}$). Esto reduce la anchura de deplesión $d$ a apenas unos nanómetros ($d < 2-3\,\text{nm}$), permitiendo que los electrones atraviesen la barrera por \textbf{efecto túnel cuántico directo}.
 \end{enumerate}
 
 \newpage
@@ -1199,6 +1200,7 @@ La densidad de corriente responde a la ecuación del diodo rectificador:
 J = J_0 \left[ \exp\left(\frac{e V}{k_B T}\right) - 1 \right]
 \]
 
+\newpage
 \subsubsection*{b) Caso $\phi_m > \phi_s$: Contacto Óhmico Ideal (Tipo P)}
 
 \paragraph{1. Estado de equilibrio y acumulación}
@@ -1206,7 +1208,7 @@ Cuando la función de trabajo del metal supera a la del semiconductor ($\phi_m >
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.65\textwidth]{imagenes/tema4/T4_2_l.png}
+    \includegraphics[width=0.55\textwidth]{imagenes/tema4/T4_2_l.png}
     \caption{Diagrama de bandas de energía para una unión metal-semiconductor tipo P con $\phi_m > \phi_s$ (Contacto Óhmico) en equilibrio térmico, mostrando la región de acumulación de huecos.}
     \label{fig:ohmic_p_equilibrio}
 \end{figure}
@@ -1254,7 +1256,7 @@ Al hacerse la barrera de deplesión extremadamente estrecha (del orden de decena
 Por esta razón, en la fabricación de dispositivos microelectrónicos es práctica habitual depositar los contactos metálicos sobre regiones fuertemente impurificadas ($N^+$ o $P^+$) para asegurar un contacto óhmico de alta calidad.
 
 \newpage
-\begin{ejemplo}{Anchura de deplesión en una barrera Schottky sobre semiconductor altamente dopado}
+\begin{ejemplo}[Anchura de deplesión en una barrera Schottky sobre semiconductor altamente dopado]
 Considerar una unión metal-semiconductor sobre Silicio tipo N a $T = \SI{300}{\kelvin}$ fuertemente dopado con $N_D = \SI{7e18}{\cm^{-3}}$. Suponer una barrera Schottky de altura $\phi_{Bn} = \SI{0.67}{\V}$, pudiendo asumirse $V_{bi} \approx \phi_{Bn}$. Calcular la anchura de la zona de carga espacial y evaluar la viabilidad del transporte por efecto túnel. Neglect el efecto de reducción de barrera.
 
 \tcblower
@@ -1454,11 +1456,9 @@ V_B = \SI{0.83}{\V}
 
 Por tratarse de una unión asimétrica $P^+-N$ ($N_A \gg N_D$), la zona de carga espacial penetra de forma casi exclusiva en el lado menos dopado N ($x_p \approx 0$), resultando $W(V) \approx x_n(V)$:
 
-\begin{align*}
-    x_n(V) & = \sqrt{\frac{2\epsilon (V_B - V)}{e N_D}} = \\[8pt]
-    & = \SI{1.82e-4}{\cm} \sqrt{0.84 - V} = \\[8pt]
-    & = 1.82 \sqrt{0.84 - V} \quad (\si{\um}, \text{con } V \text{ en voltios})
-\end{align*}
+\begin{equation*}
+    x_n(V) = \sqrt{\frac{2\epsilon (V_B - V)}{e N_D}} = 1.82 \sqrt{0.84 - V} \quad (\si{\um}, \text{con } V \text{ en voltios})
+\end{equation*}
 
 La capacidad de transición $C(V)$ para la superficie $A = L^2$ es:
 \[
@@ -2063,8 +2063,7 @@ e V_B = E_{FM} - E_{FS} = \phi_s - \phi_m = \SI{0.75}{\eV} - \SI{0.5}{\eV} = \SI
 \]
 
 \begin{center}
-    \includegraphics[width=0.62\textwidth]{imagenes/tema4/T4_P6_b.png}
-    \captionof{figure}{Diagrama de bandas en equilibrio térmico: metal a la izquierda y semiconductor tipo P a la derecha, separados por una línea vertical en $x = 0$; línea horizontal discontinua constante indicando $E_F$. En la interfaz ($x = 0$), la separación entre $E_V$ y $E_C$ es de $\SI{1}{\eV}$ (gap constante en todo el semiconductor), situándose $E_V$ a $\SI{0.5}{\eV}$ por debajo de $E_F$ y $E_C$ a $\SI{0.5}{\eV}$ por encima de $E_F$. Al avanzar hacia el interior del semiconductor ($x \ge W$), las bandas se curvan suavemente hacia arriba hasta que $E_V$ queda a $\SI{0.25}{\eV}$ por debajo de $E_F$ y $E_C$ a $\SI{0.75}{\eV}$ por encima de $E_F$, reflejando una caída total de energía de $e V_B = \SI{0.25}{\eV}$.}
+    \includegraphics[width=0.75\textwidth]{imagenes/tema4/T4_P6_b.png}
     \label{fig:t4_p6_b}
 \end{center}
 
@@ -2107,8 +2106,7 @@ Al ser el semiconductor más negativo que el metal, la energía potencial de los
 \end{itemize}
 
 \begin{center}
-    \includegraphics[width=0.62\textwidth]{imagenes/tema4/T4_P6_c.png}
-    \captionof{figure}{Diagrama de bandas en polarización inversa ($V < 0$, semiconductor negativo respecto al metal): metal a la izquierda de $x = 0$ con nivel de Fermi horizontal $E_{FM}$; semiconductor tipo P a la derecha con nivel de Fermi horizontal $E_{FS}$ desplazado verticalmente por encima de $E_{FM}$ una distancia $e|V|$. En $x = 0$ se mantienen fijas las separaciones respecto a $E_{FM}$ ($E_C(0) - E_{FM} = \SI{0.5}{\eV}$ y $E_{FM} - E_V(0) = \SI{0.5}{\eV}$). Hacia la derecha ($x > 0$), las bandas $E_C(x)$ y $E_V(x)$ ascienden suavemente a lo largo de una zona de vaciamiento más ancha $W(V)$ hasta alcanzar la zona neutra, donde $E_V$ queda a $\SI{0.25}{\eV}$ por debajo de $E_{FS}$ y $E_C$ a $\SI{0.75}{\eV}$ por encima de $E_{FS}$, mostrando una curvatura total mayor igual a $e(V_B + |V|)$.}
+    \includegraphics[width=0.75\textwidth]{imagenes/tema4/T4_P6_c.png}
     \label{fig:t4_p6_c}
 \end{center}
 
@@ -2135,3 +2133,832 @@ Esta expresión es formalmente idéntica a la capacidad de transición de una un
 \]
 de modo que representando $1/C^2$ frente a $V$ es posible extraer el potencial de contacto $V_B$ (corte con el eje de abscisas) y la densidad de aceptores $N_A$ (a partir de la pendiente).
 \end{problema}
+
+\newpage
+%=====================================================
+% PROBLEMAS ADICIONALES
+%=====================================================
+\section{Problemas adicionales}
+\setcounter{problemacontador}{1}
+%===================
+% Problema 01: Unión N-P+ polarizada (Diodo corto con semiconductor compensado)
+%===================
+\begin{problema}[Unión $N-P^+$ compensada en régimen de polarización y diodo corto]
+Para el silicio a $T = \SI{300}{\kelvin}$ ($k_B T = \SI{0.026}{\eV}$), se consideran los siguientes parámetros:
+\[
+N_c = \SI{2.83e19}{\cm^{-3}}, \quad N_v = \SI{1.10e19}{\cm^{-3}}, \quad n_i = \SI{6.9e9}{\cm^{-3}}, \quad E_g = \SI{1.12}{\eV}
+\]
+\[
+\mu_n = \SI{1500}{\cm^2/\V\second}, \quad \mu_p = \SI{450}{\cm^2/\V\second}, \quad \epsilon = \SI{1.05e-12}{\farad\per\cm}
+\]
+siendo las longitudes de difusión de los portadores $L_n = \SI{60}{\um}$ y $L_p = \SI{50}{\um}$.
+
+Se fabrica una unión abrupta $N-P^+$ de sección transversal $A = \SI{2.5e-3}{\cm^2}$ con este semiconductor. El lado $N$ tiene una longitud física total $W_N = \SI{6.0}{\um}$, finaliza en un contacto óhmico ideal y está impurificado uniformemente con una concentración de donadores $N_D = \SI{3.2e14}{\cm^{-3}}$ y de aceptores $N_A = \SI{1.2e14}{\cm^{-3}}$ (totalmente ionizados). El semiconductor tipo $P^+$ está fuertemente degenerado, de modo que su nivel de Fermi coincide con el techo de la banda de valencia ($E_{Fp} = E_V$).
+
+\begin{enumerate}[label=\alph*)]
+    \item Calcular la polarización $V$ que se debe aplicar a la unión para que la longitud de la región neutra del lado $N$ quede reducida a $W_N' = \SI{4.9}{\um}$.
+    \item Determinar la corriente total $I$ que circula por la unión y la carga de portadores minoritarios en exceso $Q_p$ almacenada en la zona neutra del lado $N$ en dicha situación de polarización.
+\end{enumerate}
+\tcblower
+\textbf{Consideración previa: Dopado efectivo y modelo de diodo corto}
+
+Al encontrarse el lado $N$ compensado con impurezas donadoras y aceptoras, la concentración neta de impurezas ionizadas que determina tanto el equilibrio térmico como la carga espacial es:
+\[
+N_D^* = N_D - N_A = \SI{3.2e14}{\cm^{-3}} - \SI{1.2e14}{\cm^{-3}} = \SI{2.0e14}{\cm^{-3}}
+\]
+
+Puesto que la longitud física del lado $N$ es $W_N = \SI{6.0}{\um}$ y se desea una región neutra efectiva $W_N' = \SI{4.9}{\um}$, la anchura de la zona de carga espacial en el lado $N$ debe ser:
+\[
+x_n = W_N - W_N' = \SI{6.0}{\um} - \SI{4.9}{\um} = \SI{1.1}{\um}
+\]
+
+Dado que $W_N' = \SI{4.9}{\um} \ll L_p = \SI{50}{\um}$, la región $N$ opera en régimen de \textbf{diodo corto}, por lo que se puede despreciar la recombinación en el volumen de su zona neutra.
+
+\subsubsection*{a) Cálculo de la polarización aplicada $V$}
+
+Por tratarse de una unión fuertemente asimétrica $N-P^+$ ($N_{A,P^+} \gg N_D^*$), la zona de carga espacial penetra casi exclusivamente en el lado menos dopado ($N$), de modo que $|x_p| \approx 0$ y $W \approx x_n$.
+
+La anchura de la zona de carga espacial en el lado $N$ bajo una tensión aplicada $V$ viene dada por:
+\[
+x_n = \sqrt{\frac{2\epsilon (V_B - V)}{e N_D^*}} \implies V = V_B - \frac{e N_D^* x_n^2}{2\epsilon}
+\]
+
+Para hallar el potencial de contacto $V_B$, calculamos la posición del nivel de Fermi en el lado $N$ respecto al fondo de la banda de conducción:
+\[
+n_{n0} = N_D^* = N_c \exp\left(-\frac{E_C - E_{Fn}}{k_B T}\right) \implies E_C - E_{Fn} = k_B T \ln\left(\frac{N_c}{N_D^*}\right) \approx \SI{0.308}{\eV}
+\]
+
+Dado que en el semiconductor $P^+$ el nivel de Fermi coincide con el techo de la banda de valencia ($E_{Fp} = E_V$), la barrera de potencial interna $V_B$ resulta:
+\[
+e V_B = E_{Fn} - E_{Fp} = E_{Fn} - E_V = E_g - (E_C - E_{Fn}) = \SI{1.12}{\eV} - \SI{0.308}{\eV} = \SI{0.812}{\eV}
+\]
+\[
+V_B = \SI{0.812}{\V}
+\]
+
+A modo de comprobación, la anchura de deplesión en equilibrio térmico ($V = 0$) sería:
+\[
+x_n\big|_{V=0} = \sqrt{\frac{2 \epsilon V_B}{e N_D^*}} = \sqrt{\frac{2 \times (\num{1.05e-12}) \times 0.812}{(\num{1.6e-19}) \times (\num{2.0e14})}} = \SI{2.31e-4}{\cm} = \SI{2.31}{\um}
+\]
+
+Para reducir la zona de carga espacial a $x_n = \SI{1.1}{\um} = \SI{1.1e-4}{\cm}$, la polarización directa $V$ que se debe aplicar es:
+\begin{align*}
+    V & = \SI{0.812}{\V} - \frac{(\num{1.6e-19}\,\text{C}) \times (\num{2.0e14}\,\text{cm}^{-3}) \times (\num{1.1e-4}\,\text{cm})^2}{2 \times (\num{1.05e-12}\,\text{F/cm})} \\
+    & = 0.812 - 0.184 = \SI{0.628}{\V} \approx \SI{0.63}{\V}
+\end{align*}
+
+\begin{center}
+    \includegraphics[width=0.62\textwidth]{imagenes/tema4/T4_Ad1_a.png}
+    \captionof{figure}{Unión $N-P^+$ en equilibrio y bajo polarización directa: la zona de carga espacial se estrecha ($x_n = \SI{1.1}{\um}$) y la región neutra del lado $N$ se reduce a $W_N' = \SI{4.9}{\um}$.}
+    \label{fig:t4_p1_a}
+\end{center}
+
+\subsubsection*{b) Cálculo de la corriente $I$ y de la carga almacenada $Q_p$}
+
+En una unión $N-P^+$, la corriente total está dominada ampliamente por la inyección de huecos minoritarios hacia el lado $N$ ($I \approx I_p$).
+
+La ecuación de continuidad estacionaria sin recombinación en la zona neutra se reduce a:
+\[
+\frac{d^2 p_n}{dx^2} = 0 \implies p_n(x) \text{ varía linealmente}
+\]
+
+Imponiendo las condiciones de contorno en los extremos de la región neutra $N$ (entre el borde de la Z.C.E. en $x_n = \SI{1.1}{\um}$ y el contacto óhmico en $x_L = \SI{6.0}{\um}$):
+\begin{enumerate}
+    \item En la frontera de la Z.C.E. ($x = x_n$): $p_n(x_n) = p_{n0} \exp\left(\frac{e V}{k_B T}\right)$.
+    \item En el contacto óhmico ideal ($x = x_L$): $p_n(x_L) = p_{n0}$.
+\end{enumerate}
+
+El gradiente constante de huecos minoritarios en la zona neutra resulta:
+\[
+\frac{dp_n}{dx} = \frac{p_n(x_L) - p_n(x_n)}{x_L - x_n} = -\frac{p_{n0} \left[ \exp\left(\frac{e V}{k_B T}\right) - 1 \right]}{W_N'}
+\]
+
+Evaluamos las magnitudes características involucradas:
+\begin{itemize}
+    \item Coeficiente de difusión de huecos:
+    \[
+    D_p = \frac{k_B T}{e} \mu_p = (\SI{0.026}{\V}) \times (\SI{450}{\cm^2/\V\second}) = \SI{11.7}{\cm^2/\second}
+    \]
+    \item Concentración de huecos minoritarios en equilibrio en el lado $N$:
+    \[
+    p_{n0} = \frac{n_i^2}{N_D^*} = \frac{(\num{6.9e9})^2}{\num{2.0e14}} = \SI{2.381e5}{\cm^{-3}}
+    \]
+    \item Longitud de la región neutra: $W_N' = \SI{4.9}{\um} = \SI{4.9e-4}{\cm}$.
+\end{itemize}
+
+La corriente total de difusión de huecos para una sección $A = \SI{2.5e-3}{\cm^2}$ es:
+\[
+I \approx I_p = -e A D_p \frac{dp_n}{dx} = \frac{e A D_p p_{n0}}{W_N'} \left[ \exp\left(\frac{e V}{k_B T}\right) - 1 \right] \approx \SI{75.9}{\mA}
+\]
+
+Por su parte, el exceso de concentración $\delta p_n(x) = p_n(x) - p_{n0}$ describe un perfil triangular de base $W_N'$ y altura $\delta p_n(x_n) = p_{n0}\left[\exp\left(\frac{e V}{k_B T}\right) - 1\right]$, por lo que la carga positiva de huecos minoritarios en exceso almacenada en la zona neutra $N$ vale:
+\[
+Q_p = \int_{x_n}^{x_L} e A \bigl[p_n(x) - p_{n0}\bigr] \, dx = \frac{1}{2} e A W_N' p_{n0} \left[ \exp\left(\frac{e V}{k_B T}\right) - 1 \right] \approx \SI{778}{\pico\coulomb}
+\]
+\begin{center}
+    \includegraphics[width=0.95\textwidth]{imagenes/tema4/T4_Ad1_b.png}
+    \captionof{figure}{Perfil lineal de huecos minoritarios en la región neutra $N$ (diodo corto). El área sombreada es el exceso almacenado, que da lugar a la carga $Q_p$.}
+    \label{fig:t4_p1_b}
+\end{center}
+
+\textit{Nota:} Si se emplea el valor sin redondear $V = \SI{0.6276}{\V}$, se obtiene $I \approx \SI{69.2}{\mA}$ y $Q_p \approx \SI{710}{\pico\coulomb}$.
+\end{problema}
+\newpage
+%===================
+% Problema 02: Diodo corto N+-P bilateral y perforación
+%===================
+\begin{problema}[Diodo corto $N^+-P$ con deplesión bilateral y perforación de la zona neutra]
+Sobre un bloque prismático de silicio tipo P no degenerado, de longitud $L = \SI{8.0}{\um}$ y sección transversal cuadrada de lado $a = \SI{20}{\um}$, se construye un diodo corto ($L_n \gg \SI{8.0}{\um}$) depositando sobre una cara extrema un contacto óhmico ideal (sumidero perfecto del exceso de portadores) y sobre la cara opuesta silicio tipo $N^+$ no degenerado impurificado uniformemente con $N_D = \SI{4.0e15}{\cm^{-3}}$. A $T = \SI{300}{\kelvin}$, la resistencia eléctrica de la región tipo P medida entre sus caras paralelas extremas es $R = \SI{3.47}{\kilo\ohm}$.
+
+Calcular:
+\begin{enumerate}[label=\alph*)]
+    \item Potencial de contacto $V_B$ de la unión $N^+-P$ así formada.
+    \item Anchura total de la zona de transición $W(V)$, penetración de la misma en el lado P $x_p(V)$ y capacidad de transición $C(V)$ en función del potencial aplicado $V$.
+    \item Distribución espacial de portadores minoritarios en la zona P, evaluando la influencia que en ella ejerce el potencial aplicado $V$.
+    \item Característica $I-V$ de la unión. Coméntese el comportamiento en polarización inversa y determínese la tensión de perforación (\textit{punch-through}) del dispositivo.
+\end{enumerate}
+
+\textbf{Datos del semiconductor a $T = \SI{300}{\kelvin}$ ($k_B T = \SI{0.026}{\eV}$):}
+\[
+n_i = \SI{6.9e9}{\cm^{-3}}, \quad N_c = \SI{2.83e19}{\cm^{-3}}, \quad N_v = \SI{1.10e19}{\cm^{-3}}, \quad E_g = \SI{1.12}{\eV}
+\]
+\[
+\mu_n = \SI{1500}{\cm^2/\V\second}, \quad \mu_p = \SI{450}{\cm^2/\V\second}, \quad \epsilon = \SI{1.061e-12}{\farad\per\cm}
+\]
+\tcblower
+\subsubsection*{a) Potencial de contacto de la unión $N^+-P$}
+
+La resistencia de la región semiconductora tipo P de longitud $L = \SI{8.0}{\um} = \SI{8.0e-4}{\cm}$ y sección transversal $A = a^2 = (\SI{20e-4}{\cm})^2 = \SI{4.0e-6}{\cm^2}$ se expresa como:
+\[
+R = \frac{L}{\sigma A} = \frac{L}{e \mu_p p_{p0} A}
+\]
+
+Despejando la concentración de huecos mayoritarios en equilibrio $p_{p0} \approx N_A$:
+\[
+N_A = p_{p0} = \frac{L}{e \, \mu_p \, R \, A}
+= \frac{\SI{8.0e-4}{\centi\meter}}{(\num{1.6e-19}) \times 450 \times (\num{3.47e3}) \times (\SI{4.0e-6}{\centi\meter\squared})}
+= \SI{8.005e14}{\per\cubic\centi\meter} \approx \SI{8.0e14}{\per\cubic\centi\meter}
+\]
+
+Dado que ambos lados de la unión son semiconductores no degenerados ($N_D = \SI{4.0e15}{\cm^{-3}} < N_c$ y $N_A = \SI{8.0e14}{\cm^{-3}} < N_v$), el potencial de contacto $V_B$ viene dado por:
+\[
+V_B = \frac{k_B T}{e} \ln\left(\frac{N_D N_A}{n_i^2}\right) = \SI{0.026}{\V} \cdot \ln\left(\frac{(\num{4.0e15})(\num{8.0e14})}{(\num{6.9e9})^2}\right) = \SI{0.648}{\V} \approx \SI{0.65}{\V}
+\]
+
+\subsubsection*{b) Anchura de transición, penetración en el lado P y capacidad en función de $V$}
+
+En esta unión la relación de dopados es $N_D / N_A = 5$, por lo que no es estrictamente válida la aproximación unilateral ($N_D \gg N_A$) y debe emplearse la formulación completa de unión abrupta bilateral. La anchura total de la zona de carga espacial $W(V) = |x_n(V)| + x_p(V)$ resulta:
+\begin{align*}
+    W(V) & = \sqrt{\frac{2\epsilon (V_B - V)}{e} \left(\frac{1}{N_A} + \frac{1}{N_D}\right)} = \\
+    & = \SI{1.41e-4}{\cm} \sqrt{0.65 - V} = 1.41 \sqrt{0.65 - V} \quad (\si{\um}, \text{ con } V \text{ en voltios})
+\end{align*}
+
+Por conservación de la carga espacial ($N_D |x_n| = N_A x_p$), la fracción que penetra exclusivamente en el lado P es:
+\begin{align*}
+    x_p(V) & = \frac{N_D}{N_A + N_D} W(V) = \sqrt{\frac{2\epsilon (V_B - V)}{e N_A \left(1 + \dfrac{N_A}{N_D}\right)}} = \\
+    & = \SI{1.17e-4}{\cm} \sqrt{0.65 - V} = 1.17 \sqrt{0.65 - V} \quad (\si{\um}, \text{ con } V \text{ en voltios})
+\end{align*}
+
+La capacidad de transición $C(V)$ depende de la anchura total $W(V)$ entre las placas de carga espacial:
+\[
+C(V) = \frac{\epsilon A}{W(V)} = \frac{(\num{1.061e-12}) \times (\num{4.0e-6})}{\num{1.41e-4} \sqrt{0.65 - V}} = \num{3.01e-14}\,(0.65 - V)^{-1/2} \quad (\si{\farad})
+\]
+
+\begin{center}
+    \includegraphics[width=0.85\textwidth]{imagenes/tema4/T4_Ad2_b.png}
+    \captionof{figure}{Zona de carga espacial bilateral del diodo $N^+-P$ en equilibrio, en polarización inversa y en el límite de perforación ($x_p = L$). La escala horizontal respeta los valores de $x_p(V)$ y $x_n(V)$.}
+    \label{fig:t4_p2_b}
+\end{center}
+
+\subsubsection*{c) Distribución de portadores minoritarios en la zona P}
+
+Al tratarse de un diodo corto ($W_P'(V) = L - x_p(V) \ll L_n$), se desprecia la recombinación en el volumen de la región neutra P ($x_p \le x \le L$). La ecuación de continuidad estacionaria simplificada se reduce a:
+\[
+\frac{d^2 n_p}{dx^2} = 0 \implies n_p(x) \text{ presenta una variación lineal}
+\]
+
+Imponiendo las condiciones de contorno en los extremos de la región neutra P:
+\begin{enumerate}
+    \item En la frontera de la Z.C.E. ($x = x_p$): $n_p(x_p) = n_{p0} \exp\left(\frac{e V}{k_B T}\right)$.
+    \item En el contacto óhmico ideal ($x = L$): $n_p(L) = n_{p0}$ (sumidero perfecto de portadores).
+\end{enumerate}
+
+La recta que interpola ambos valores es:
+\[
+n_p(x) = n_{p0} + \frac{n_{p0}\left[\exp\left(\frac{e V}{k_B T}\right) - 1\right]}{L - x_p(V)} (L - x)
+\]
+
+Bajo polarización directa ($V > 0$), se inyecta un perfil lineal decreciente desde $x_p$ hacia el contacto óhmico en $x = L$. Bajo polarización inversa ($V < 0$), el borde $x_p(V)$ se desplaza hacia $L$ y el perfil adquiere pendiente positiva con extracción de minoritarios en $x = x_p$.
+
+\begin{center}
+    \includegraphics[width=0.65\textwidth]{imagenes/tema4/T4_Ad2_c.png}
+    \captionof{figure}{Perfiles lineales de electrones minoritarios en la zona $P$ para $V>0$, $V=0$ y dos tensiones inversas.}
+    \label{fig:t4_p2_c}
+\end{center}
+
+\subsubsection*{d) Característica $I-V$ y comportamiento en polarización inversa}
+
+Aunque el dopado del lado $N^+$ no es degenerado, se cumple $N_D = 5 N_A$ y $\mu_n > \mu_p$, además de que el lado $N^+$ es largo ($L_p \gg W_P'$), por lo que la corriente total sigue estando dominada por la difusión de electrones minoritarios en el lado P corto ($I \approx I_n$):
+\[
+I(V) \approx A \, e D_n \left.\frac{dn_p}{dx}\right|_{x_p} = \frac{e D_n n_{p0} A}{L - x_p(V)} \left[ \exp\left(\frac{e V}{k_B T}\right) - 1 \right]
+\]
+
+Con $D_n = \frac{k_B T}{e} \mu_n = (\SI{0.026}{\V}) \times (\SI{1500}{\cm^2/\V\second}) = \SI{39.0}{\cm^2/\second}$, $n_{p0} = \frac{n_i^2}{N_A} = \frac{(\num{6.9e9})^2}{\num{8.0e14}} = \SI{5.95e4}{\cm^{-3}}$ y $A = \SI{4.0e-6}{\cm^2}$, el factor preexponencial vale $e D_n n_{p0} A = \SI{1.48e-18}{\A\cdot\cm}$, resultando:
+\[
+I(V) = \frac{\num{1.48e-18}}{8{,}0 \times 10^{-4} - 1{,}17 \times 10^{-4}\sqrt{0{,}65 - V}} \left[ \exp\left(\frac{e V}{k_B T}\right) - 1 \right] \quad (\si{\A})
+\]
+
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{imagenes/tema4/T4_Ad2_d.png}
+    \captionof{figure}{Corriente inversa del diodo corto, normalizada a su valor en $V=0$, frente a la tensión aplicada. Diverge en $V_{PT}$.}
+    \label{fig:t4_p2_d}
+\end{center}
+
+\subsubsection*{Comentario sobre la polarización inversa y efecto de perforación (Punch-through):}
+\begin{itemize}
+    \item Para polarización inversa ($V < 0$ con $|V| \gg k_B T / e$), $\exp(e V / k_B T) \approx 0$ y la corriente inversa vale:
+    \[
+    I_{\text{rev}}(V) \approx -\frac{e D_n n_{p0} A}{L - x_p(V)}
+    \]
+    A diferencia de un diodo largo ideal (cuya corriente inversa satura a un valor constante), en un diodo corto el ensanchamiento de $x_p(V)$ con $|V|$ estrecha la región neutra $W_P'(V) = L - x_p(V)$, incrementando la pendiente del perfil de electrones minoritarios. Por ello, \textbf{la corriente inversa crece en módulo de forma continua al aumentar la tensión inversa aplicada}.
+    
+    \item \textbf{Perforación (Punch-through):} El fenómeno de perforación ocurre cuando la zona de carga espacial en el lado P alcanza el contacto óhmico opuesto ($x_p(V_{PT}) = L = \SI{8.0}{\um} = \SI{8.0e-4}{\cm}$), momento en el que $W_P' \to 0$ (nótese que en ese instante la anchura total de deplesión $W(V_{PT}) = 1{,}2\,x_p(V_{PT}) = \SI{9.6}{\um}$ es mayor que $L$ debido a la penetración en el lado $N^+$):
+    \[
+    1{,}17 \times 10^{-4} \sqrt{0{,}65 - V_{PT}} = 8{,}0 \times 10^{-4} \implies 0{,}65 - V_{PT} = \left(\frac{8{,}0}{1{,}17}\right)^2 \approx 46{,}75 \implies V_{PT} \approx \SI{-46.1}{\V}
+    \]
+    Al alcanzarse $V_{PT} \approx \SI{-46.1}{\V}$, desaparece la región neutra y se suprime la barrera de potencial para la inyección desde el contacto óhmico, disparándose la corriente hasta destruir térmicamente el dispositivo.
+\end{itemize}
+
+\end{problema}
+
+
+
+\newpage
+%========================================================
+% RESUMEN DEL TEMA: UNIÓN METAL-SEMICONDUCTOR
+%========================================================
+\section{Resumen: Unión Metal-Semiconductor}
+La unión puede comportarse como \textbf{rectificadora (diodo Schottky)} o como \textbf{no rectificadora (contacto óhmico)} según la relación entre $\phi_{\text{m}}$ y $\phi_{\text{s}}$ y el tipo de dopado:
+\[
+\phi_{\text{s}} = \chi + (E_{\text{C}} - E_{\text{Fs}}) \quad (\text{tipo } n), \qquad \phi_{\text{s}} = \chi + E_{\text{g}} - (E_{\text{Fs}} - E_{\text{V}}) \quad (\text{tipo } p)
+\]
+donde $\chi$ es la afinidad electrónica del semiconductor y $E_{\text{g}}$ su anchura de banda prohibida. , .
+
+%--------------------------------------------------------
+\subsection{Diodo Schottky (unión rectificadora)}
+%--------------------------------------------------------
+
+\noindent\textbf{1. Formación de la barrera y equilibrio térmico ($V = 0$)}
+
+\begin{itemize}
+    \item \textbf{Semiconductor tipo $n$ ($\phi_{\text{m}} > \phi_{\text{s}}$):}
+    Antes del contacto, el nivel de Fermi del semiconductor está por encima del nivel de Fermi del metal ($E_{\text{Fs}} > E_{\text{Fm}}$). Al unirse, los \textbf{electrones mayoritarios pasan del semiconductor al metal}, dejando en el semiconductor una \textbf{zona de carga espacial (ZCE) positiva} de anchura $W$ constituida por los iones donadores fijos ($+e N_D^+$) y una lámina superficial de carga negativa ($\sigma_{\text{m}} < 0$) en el metal. El campo eléctrico dirigido del semiconductor hacia el metal curva las bandas de energía \textbf{hacia arriba} al acercarse a la interfaz:
+    \[
+    e V_{\text{B}} = \phi_{\text{m}} - \phi_{\text{s}}, \qquad \phi_{\text{B0}} = \phi_{\text{m}} - \chi = e V_{\text{B}} + (E_{\text{C}} - E_{\text{Fs}})
+    \]
+    Electrostáticamente es equivalente a una \textbf{unión abrupta unilateral $P^+N$} ($\text{Metal} \equiv P^+$), quedando el metal a potencial negativo ($-V_{\text{B}}$) respecto al semiconductor neutro.
+
+    \begin{center}
+        \includegraphics[width=0.78\textwidth]{imagenes/tema4/Schottky_n_emision_termoionica.png}
+        \label{fig:resumen_schottky_n}
+    \end{center}
+
+    \item \textbf{Semiconductor tipo $p$ ($\phi_{\text{m}} < \phi_{\text{s}}$):}
+    Antes del contacto se cumple $E_{\text{Fs}} < E_{\text{Fm}}$. Al establecerse la unión, los electrones fluyen del metal al semiconductor recombinándose con los huecos (equivalentemente, los \textbf{huecos mayoritarios salen del semiconductor hacia el metal}). En el semiconductor queda una \textbf{ZCE negativa} de anchura $W$ formada por los iones aceptores fijos ($-e N_A^-$) frente a una carga superficial positiva ($\sigma_{\text{m}} > 0$) en el metal. Las bandas del semiconductor se curvan \textbf{hacia abajo} en la interfaz:
+    \[
+    e V_{\text{B}} = \phi_{\text{s}} - \phi_{\text{m}}, \qquad \phi_{\text{Bp0}} = \chi + E_{\text{g}} - \phi_{\text{m}} = e V_{\text{B}} + (E_{\text{Fs}} - E_{\text{V}})
+    \]
+    Electrostáticamente equivale a una \textbf{unión abrupta unilateral $N^+P$} ($\text{Metal} \equiv N^+$), quedando el metal a potencial positivo ($+V_{\text{B}}$) respecto al semiconductor neutro.
+
+    \begin{center}
+        \includegraphics[width=0.78\textwidth]{imagenes/tema4/Schottky_p_emision_termoionica.png}
+        \label{fig:resumen_schottky_p}
+    \end{center}
+\end{itemize}
+
+\noindent\textbf{2. Mecanismo de transporte y característica $J-V$ (emisión termoiónica)}
+
+A diferencia de las uniones $PN$ (gobernadas por la difusión de portadores minoritarios), el diodo Schottky es un \textbf{dispositivo unipolar} en el que la conducción está dominada por \textbf{portadores mayoritarios} que superan la barrera interfacial mediante \textbf{emisión termoiónica}:
+\begin{itemize}
+    \item \textbf{Del semiconductor al metal ($\text{SC} \to \text{M}$):} Los portadores mayoritarios del semiconductor ven una barrera igual al potencial de contacto $e(V_{\text{B}} - V)$, la cual \textbf{varía directamente con la tensión aplicada $V$}.
+    \item \textbf{Del metal al semiconductor ($\text{M} \to \text{SC}$):} Los portadores del metal ven la barrera Schottky $\phi_{\text{B0}}$ (en tipo $n$) o $\phi_{\text{Bp0}}$ (en tipo $p$), la cual \textbf{permanece constante e independiente de $V$} en el modelo ideal.
+\end{itemize}
+
+En equilibrio térmico ($V = 0$), ambas corrientes termoiónicas opuestas se compensan exactamente ($J_{\text{SC}\to\text{M}} = J_{\text{M}\to\text{SC}}$) y la corriente neta es nula ($J = 0$). Al aplicar una tensión externa $V$ (con $V > 0$ en polarización directa: metal positivo en tipo $n$ y metal negativo en tipo $p$), la densidad de corriente neta sigue la ecuación:
+\[
+J(V) = J_0 \left[ \exp\left(\frac{V}{V_t}\right) - 1 \right], \qquad V_t = \frac{k_B T}{e}
+\]
+donde $J_0$ es la \textbf{densidad de corriente inversa de saturación por emisión termoiónica}:
+\[
+J_0 = A^* T^2 \exp\left(-\frac{\phi_{\text{B0}}}{k_B T}\right) \quad (\text{tipo } n), \qquad J_0 = A_p^* T^2 \exp\left(-\frac{\phi_{\text{Bp0}}}{k_B T}\right) \quad (\text{tipo } p)
+\]
+siendo $A^*$ ($A_p^*$) la constante efectiva de Richardson del semiconductor. Dado que $\phi_{\text{B0}}$ suele ser menor que $E_{\text{g}}$, la corriente $J_0$ de un diodo Schottky es órdenes de magnitud mayor que la de una unión $PN$, lo que se traduce en una menor tensión umbral de conducción en directa ($\sim \SI{0.2}{\V} - \SI{0.4}{\V}$ en Si).
+
+\noindent\textbf{3. Comportamiento bajo polarización y régimen capacitivo}
+
+\begin{itemize}
+    \item \textbf{Polarización directa ($V > 0$):} La barrera vista desde el semiconductor se reduce a $e(V_{\text{B}} - V)$, la ZCE se \textbf{estrecha} ($W(V) < W(0)$) y la inyección termoiónica desde el semiconductor hacia el metal crece exponencialmente ($J \approx J_0 e^{V/V_t}$ para $V \gg V_t$).
+    \item \textbf{Polarización inversa ($V = -V_R < 0$):} La barrera vista desde el semiconductor aumenta hasta $e(V_{\text{B}} + V_R)$, la ZCE se \textbf{ensancha} ($W(V_R) > W(0)$) y queda suprimido el flujo desde el semiconductor, circulando únicamente la corriente inversa de saturación debida a los portadores emitidos desde el metal ($J \approx -J_0$ para $V_R \gg V_t$).
+    \item \textbf{Anchura de la ZCE y capacidad de transición ($C_T$):} Bajo la aproximación de vaciamiento total en un semiconductor uniformemente dopado con concentración $N$ ($N_D$ en tipo $n$, $N_A$ en tipo $p$):
+    \[
+    W(V) = \sqrt{\frac{2\epsilon (V_{\text{B}} - V)}{e N}}, \qquad C(V) = \frac{C_T(V)}{A} = \frac{\epsilon}{W(V)} = \sqrt{\frac{\epsilon e N}{2(V_{\text{B}} - V)}}
+    \]
+    En polarización inversa ($V = -V_R$), la representación de $1/C^2$ frente a $V_R$ es una recta:
+    \[
+    \frac{1}{C^2} = \frac{2}{\epsilon e N}(V_{\text{B}} + V_R)
+    \]
+    cuya \textbf{pendiente} $\frac{2}{\epsilon e N}$ permite determinar el dopado $N$ y cuya \textbf{intersección extrapolada con el eje horizontal} ($1/C^2 = 0 \implies V_R = -V_{\text{B}}$) proporciona el potencial de contacto $V_{\text{B}}$.
+    \item \textbf{Velocidad de conmutación:} Al no existir inyección ni almacenamiento significativo de portadores minoritarios en la zona neutra, la \textbf{capacidad de difusión es despreciable ($C_d \approx 0$)}. Por ello, el diodo Schottky carece de tiempo de almacenamiento de minoritarios y conmuta mucho más rápido que una unión $PN$.
+\end{itemize}
+
+\newpage
+%--------------------------------------------------------
+\subsection{Contacto óhmico (unión no rectificadora)}
+%--------------------------------------------------------
+
+Un \textbf{contacto óhmico} es una unión metal-semiconductor con resistencia de contacto despreciable frente a la del volumen del semiconductor y característica $I-V$ lineal y simétrica (bidireccional), de modo que no introduce caídas de tensión apreciables ni rectificación en ningún sentido de polarización.
+
+En el modelo ideal, se obtiene un contacto óhmico cuando el alineamiento de los niveles de Fermi ($E_{\text{Fm}} = E_{\text{Fs}} = E_{\text{F}}$) induce una \textbf{capa de acumulación de portadores mayoritarios} en el semiconductor junto a la interfaz, eliminando la barrera de potencial:
+
+\begin{itemize}
+    \item \textbf{Semiconductor tipo $n$ ($\phi_{\text{m}} < \phi_{\text{s}}$):}
+    Como $E_{\text{Fm}} > E_{\text{Fs}}$ antes del contacto, los electrones pasan del metal al semiconductor y forman una \textbf{capa de acumulación negativa} ($\ominus$) en la interfaz. Las bandas del semiconductor se curvan \textbf{hacia abajo}, acercando $E_{\text{C}}$ a $E_{\text{F}}$ y haciendo despreciable la barrera ($\phi_{\text{B0}} = \phi_{\text{m}} - \chi \lesssim 0$), por lo que los electrones fluyen libremente en ambos sentidos.
+
+    \begin{center}
+        \includegraphics[width=0.78\textwidth]{imagenes/tema4/Contacto_ohmico_n.png}
+        \label{fig:resumen_ohmico_n}
+    \end{center}
+
+    \item \textbf{Semiconductor tipo $p$ ($\phi_{\text{m}} > \phi_{\text{s}}$):}
+    Como $E_{\text{Fm}} < E_{\text{Fs}}$ antes del contacto, los electrones pasan del semiconductor al metal (equivalentemente, se acumulan huecos en el semiconductor), creando una \textbf{capa de acumulación positiva} ($\oplus$) en la interfaz. Las bandas se curvan \textbf{hacia arriba}, acercando $E_{\text{V}}$ a $E_{\text{F}}$ y anulando la barrera para los huecos ($\phi_{\text{Bp0}} = \chi + E_{\text{g}} - \phi_{\text{m}} \approx 0$).
+
+    \begin{center}
+        \includegraphics[width=0.78\textwidth]{imagenes/tema4/Contacto_ohmico_p.png}
+        \label{fig:resumen_ohmico_p}
+    \end{center}
+\end{itemize}
+
+\newpage
+%========================================================
+% TEMA 4: UNIONES METAL-SEMICONDUCTOR. CUESTIONES
+%========================================================
+\section{Cuestiones}
+%===================
+% Cuestión 1
+%===================
+\begin{cuestion}
+Definir nivel de vacío, función de trabajo y afinidad electrónica. ¿Por qué se toma el nivel de vacío como referencia común? Escribir $\phi_s$ de un semiconductor tipo N en función de $\chi_s$ y de la posición del nivel de Fermi. ¿Por qué $\phi_s$ depende del dopado y $\chi_s$ no?
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{Definiciones fundamentales:}
+\begin{itemize}
+    \item \textbf{Nivel de vacío ($E_{\text{vac}}$):} Energía potencial de un electrón libre en reposo situado justo fuera de la superficie del cristal, libre de la acción de campos eléctricos externos.
+    \item \textbf{Función de trabajo ($\phi$):} Energía mínima necesaria para extraer un electrón desde el nivel de Fermi ($E_F$) hasta el nivel de vacío:
+    \[
+    \phi_m = E_{\text{vac}} - E_{Fm} \quad (\text{metal}), \qquad \phi_s = E_{\text{vac}} - E_{Fs} \quad (\text{semiconductor})
+    \]
+    \item \textbf{Afinidad electrónica ($\chi_s$):} Energía mínima necesaria para extraer un electrón desde el fondo de la banda de conducción ($E_C$) de un semiconductor hasta el nivel de vacío:
+    \[
+    \chi_s = E_{\text{vac}} - E_C
+    \]
+    (En un metal el nivel de Fermi reside dentro de la banda de conducción parcialmente llena, por lo que basta con $\phi_m$).
+\end{itemize}
+
+\textbf{Nivel de vacío como referencia común:}
+Todos los sólidos aislados (sin contacto eléctrico ni campos entre sí) comparten exactamente el mismo estado energético para un electrón libre en reposo en el exterior ($E_{\text{vac}}$). Tomarlo como origen común permite alinear en una misma escala energética las bandas de materiales distintos antes de ponerlos en contacto y predecir el sentido de la transferencia de carga.
+
+\textbf{Función de trabajo del semiconductor tipo N y dependencia con el dopado:}
+Restando y sumando $E_C$ en la definición de $\phi_s$, se obtiene:
+\[
+\phi_s = E_{\text{vac}} - E_{Fs} = (E_{\text{vac}} - E_C) + (E_C - E_{Fs}) = \chi_s + (E_C - E_{Fs})
+\]
+\begin{itemize}
+    \item La \textbf{afinidad electrónica ($\chi_s$)} es una propiedad intrínseca del material, por lo que \textbf{no depende del dopado}.
+    \item La \textbf{función de trabajo ($\phi_s$)} sí \textbf{depende del dopado}, ya que al variar la concentración de impurezas donadoras $N_D$ cambia la concentración de equilibrio $n_0 = N_c \exp\!\left(-\frac{E_C - E_{Fs}}{k_B T}\right)$ y se desplaza la posición de $E_{Fs}$ respecto a $E_C$.
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.5\textwidth]{imagenes/tema4/T4_Cuestion1.png}
+    \label{fig:t4_c1}
+\end{center}
+\end{respuesta}
+
+%===================
+% Cuestión 2
+%===================
+\begin{cuestion}
+Para el Si, $\chi_s=\SI{4.01}{\eV}$ y $E_g=\SI{1.12}{\eV}$. Se considera Si tipo N con $E_C-E_{Fs}=\SI{0.2}{\eV}$ y Si tipo P con $E_{Fs}-E_V=\SI{0.15}{\eV}$. Con los metales Al ($\SI{4.28}{\eV}$), Ag ($\SI{4.26}{\eV}$), Au ($\SI{5.10}{\eV}$), Ni ($\SI{5.15}{\eV}$) y Pt ($\SI{5.65}{\eV}$), ¿con cuáles se obtiene una unión rectificadora y con cuáles una óhmica, en cada tipo de semiconductor? ¿Con qué metal es mayor la barrera sobre N? Justificar la respuesta.
+\end{cuestion}
+
+\begin{respuesta}
+En el modelo ideal de Schottky-Mott (sin estados de interfaz), el carácter de la unión depende de la diferencia entre la función de trabajo del metal ($\phi_m$) y la del semiconductor ($\phi_s$):
+
+\textbf{1. Silicio tipo N ($E_C - E_{Fs} = \SI{0.20}{\eV}$):}
+La función de trabajo del semiconductor es:
+\[
+\phi_{s,N} = \chi_s + (E_C - E_{Fs}) = \SI{4.01}{\eV} + \SI{0.20}{\eV} = \SI{4.21}{\eV}
+\]
+\begin{itemize}
+    \item \textbf{Tipo de contacto:} Para un semiconductor tipo N, si $\phi_m > \phi_{s,N}$ los electrones pasan del semiconductor al metal dejando una zona de carga espacial positiva de donadores ionizados (vaciamiento), lo que da lugar a una \textbf{unión rectificadora (barrera Schottky)}. Como todos los metales propuestos tienen $\phi_m > \SI{4.21}{\eV}$, la teoría ideal predice una \textbf{unión rectificadora con los cinco metales} ($\text{Ag}, \text{Al}, \text{Au}, \text{Ni}, \text{Pt}$). No obstante, con $\text{Ag}$ ($V_B = \SI{0.05}{\V}$) y $\text{Al}$ ($V_B = \SI{0.07}{\V}$) el potencial de contacto es comparable a la tensión térmica ($k_B T / e \approx \SI{0.026}{\V}$), por lo que en la práctica apenas rectifican a temperatura ambiente.
+    \item \textbf{Mayor barrera sobre N:} Se obtiene con el metal de mayor función de trabajo, el \textbf{Platino ($\text{Pt}$, $\phi_m = \SI{5.65}{\eV}$)}, para el cual el potencial de contacto y la barrera Schottky desde el metal valen:
+    \[
+    V_B = \frac{\phi_m - \phi_{s,N}}{e} = \frac{\SI{5.65}{\eV} - \SI{4.21}{\eV}}{e} = \SI{1.44}{\V}, \qquad \phi_{B0} = \phi_m - \chi_s = \SI{5.65}{\eV} - \SI{4.01}{\eV} = \SI{1.64}{\eV}
+    \]
+\end{itemize}
+
+\textbf{2. Silicio tipo P ($E_{Fs} - E_V = \SI{0.15}{\eV}$):}
+La separación respecto a la banda de conducción es $E_C - E_{Fs} = E_g - (E_{Fs} - E_V) = \SI{1.12}{\eV} - \SI{0.15}{\eV} = \SI{0.97}{\eV}$, por lo que la función de trabajo vale:
+\[
+\phi_{s,P} = \chi_s + (E_C - E_{Fs}) = \SI{4.01}{\eV} + \SI{0.97}{\eV} = \SI{4.98}{\eV}
+\]
+(Equivalentemente, $\phi_{s,P} = \chi_s + E_g - (E_{Fs} - E_V) = \SI{5.13}{\eV} - \SI{0.15}{\eV} = \SI{4.98}{\eV}$).
+\begin{itemize}
+    \item \textbf{Unión rectificadora ($\phi_m < \phi_{s,P}$):} Los electrones pasan del metal al semiconductor y se recombinan con los huecos mayoritarios, formando una zona de vaciamiento negativa de aceptores ionizados con una barrera para huecos $\phi_{Bp} = E_g + \chi_s - \phi_m \approx \SI{0.85}{\eV} - \SI{0.87}{\eV}$. Ocurre con \textbf{Ag ($\SI{4.26}{\eV}$)} y \textbf{Al ($\SI{4.28}{\eV}$)}.
+    \item \textbf{Contacto óhmico ($\phi_m > \phi_{s,P}$):} Los electrones pasan del semiconductor al metal, acumulando huecos en la interfaz sin barrera de potencial. Ocurre con \textbf{Au ($\SI{5.10}{\eV}$)}, \textbf{Ni ($\SI{5.15}{\eV}$)} y \textbf{Pt ($\SI{5.65}{\eV}$)}.
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.84\textwidth]{imagenes/tema4/T4_Cuestion2.png}
+    \captionof{figure}{Comparación de las funciones de trabajo de los metales frente a las bandas del Si tipo N y del Si tipo P.}
+    \label{fig:t4_c2}
+\end{center}
+\end{respuesta}
+
+%===================
+% Cuestión 3
+%===================
+\begin{cuestion}
+En la figura se representan, aislados y referidos a un nivel de vacío común, un metal con $\phi_m=\SI{5.1}{\eV}$ y un semiconductor tipo N con $\chi_s=\SI{4.0}{\eV}$ y $E_C-E_{Fs}=\SI{0.2}{\eV}$. ¿Qué tipo de unión se forma? Dibujar las bandas en equilibrio e indicar la carga que aparece en cada material. Calcular el potencial de contacto $V_B$ y la altura de la barrera que ve un electrón desde el semiconductor y desde el metal.
+
+\begin{center}
+    \includegraphics[width=0.72\textwidth]{imagenes/tema4/T4_Cuestion3_a.png}
+    \captionof{figure}{Diagrama de bandas del metal y del semiconductor tipo N aislados.}
+    \label{fig:t4_c3a}
+\end{center}
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{1. Tipo de unión:}
+La función de trabajo del semiconductor es:
+\[
+\phi_s = \chi_s + (E_C - E_{Fs}) = \SI{4.0}{\eV} + \SI{0.2}{\eV} = \SI{4.2}{\eV}
+\]
+Puesto que $\phi_m = \SI{5.1}{\eV} > \phi_s = \SI{4.2}{\eV}$, se forma una \textbf{unión rectificadora (diodo Schottky)}.
+
+\textbf{2. Distribución de carga y curvatura de bandas en equilibrio:}
+Antes del contacto, el nivel de Fermi del semiconductor ($E_{Fs}$) está $\SI{0.9}{\eV}$ por encima del del metal ($E_{Fm}$). Al unirlos, los electrones fluyen del semiconductor al metal hasta igualar ambos niveles de Fermi ($E_{Fm} = E_{Fs}$):
+\begin{itemize}
+    \item En el \textbf{metal} aparece una densidad superficial de \textbf{carga negativa} ($\sigma_m < 0$) localizada en la interfaz.
+    \item En el \textbf{semiconductor} se crea una \textbf{zona de carga espacial (ZCE) positiva} de anchura $W$ formada por los iones donadores fijos ($N_D^+$) al quedar vaciada de electrones móviles.
+    \item El campo eléctrico dirigido del semiconductor al metal hace que el potencial electrostático disminuya hacia la interfaz, por lo que las bandas del semiconductor ($E_C$, $E_i$, $E_V$) se \textbf{curvan hacia arriba} al aproximarse a la unión.
+\end{itemize}
+
+\textbf{3. Potencial de contacto y barreras de potencial:}
+\begin{itemize}
+    \item \textbf{Potencial de contacto ($V_B$):}
+    \[
+    e V_B = \phi_m - \phi_s = \SI{5.1}{\eV} - \SI{4.2}{\eV} = \SI{0.9}{\eV} \implies V_B = \SI{0.9}{\V}
+    \]
+    \item \textbf{Barrera vista por un electrón desde el semiconductor hacia el metal ($\text{SC} \to \text{M}$):}
+    \[
+    e V_B = \phi_m - \phi_s = \SI{0.9}{\eV}
+    \]
+    \item \textbf{Barrera vista por un electrón desde el metal hacia el semiconductor ($\text{M} \to \text{SC}$):}
+    \[
+    \phi_{B0} = \phi_m - \chi_s = \SI{5.1}{\eV} - \SI{4.0}{\eV} = \SI{1.1}{\eV}
+    \]
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.65\textwidth]{imagenes/tema4/T4_Cuestion3_b.png}
+    \captionof{figure}{Diagrama de bandas en equilibrio térmico y distribución de carga espacial en la interfaz de la unión Schottky.}
+    \label{fig:t4_c3b}
+\end{center}
+\end{respuesta}
+
+%===================
+% Cuestión 4
+%===================
+\begin{cuestion}
+Un metal con $\phi_m=\SI{3.8}{\eV}$ se pone en contacto con un semiconductor tipo N con $\chi_s=\SI{4.0}{\eV}$ y $E_C-E_{Fs}=\SI{0.15}{\eV}$. ¿Qué tipo de unión es? Dibujar las bandas de ambos aislados y en equilibrio. ¿Qué ocurre con los electrones en la interfaz y cómo se curvan las bandas? ¿Qué barreras ven los electrones? ¿Cómo es la característica $I$–$V$ y por qué?
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{1. Tipo de unión:}
+La función de trabajo del semiconductor tipo N vale:
+\[
+\phi_s = \chi_s + (E_C - E_{Fs}) = \SI{4.0}{\eV} + \SI{0.15}{\eV} = \SI{4.15}{\eV}
+\]
+Dado que $\phi_m = \SI{3.8}{\eV} < \phi_s = \SI{4.15}{\eV}$, se forma un \textbf{contacto óhmico} (unión no rectificadora).
+
+\textbf{2. Electrones en la interfaz y curvatura de bandas en equilibrio:}
+Antes del contacto, el nivel de Fermi del metal ($E_{Fm}$) se sitúa $\phi_s - \phi_m = \SI{0.35}{\eV}$ por encima del nivel de Fermi del semiconductor ($E_{Fs}$). Al establecerse el contacto:
+\begin{itemize}
+    \item Los electrones fluyen \textbf{desde el metal hacia el semiconductor} hasta alinear ambos niveles de Fermi ($E_{Fm} = E_{Fs}$).
+    \item El \textbf{metal} queda cargado positivamente en su superficie ($\sigma_m > 0$) y en el \textbf{semiconductor} se forma una \textbf{capa de acumulación de electrones} junto a la interfaz.
+    \item Debido a esta acumulación de carga negativa, las bandas de energía del semiconductor ($E_C$, $E_i$, $E_V$) se \textbf{curvan hacia abajo} al acercarse a la interfaz (de modo que $E_C$ cae localmente por debajo de $E_F$ en la propia superficie).
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.86\textwidth]{imagenes/tema4/T4_Cuestion4_a.png}
+    \captionof{figure}{Diagramas de bandas del metal y del semiconductor tipo N aislados (izquierda) y tras formar el contacto óhmico en equilibrio (derecha).}
+    \label{fig:t4_c4a}
+\end{center}
+
+\textbf{3. Barreras que ven los electrones:}
+\begin{itemize}
+    \item \textbf{Desde el semiconductor hacia el metal ($\text{SC} \to \text{M}$):} \textbf{No existe barrera}; los electrones de conducción descienden libremente hacia el metal.
+    \item \textbf{Desde el metal hacia el semiconductor ($\text{M} \to \text{SC}$):} Existe únicamente una pequeña barrera de altura $\phi_s - \chi_s = E_C - E_{Fs} = \SI{0.15}{\eV}$ para acceder al seno neutro del semiconductor, que es superada con facilidad por agitación térmica a temperatura ambiente.
+\end{itemize}
+
+\textbf{4. Característica $I$–$V$:}
+La característica $I$–$V$ es \textbf{lineal y simétrica} en ambos sentidos de polarización (cumple la ley de Ohm, $I = V / R_c$, con una resistencia de contacto muy baja). Esto se debe a que no existe zona de vaciamiento que bloquee el paso de portadores: la capa de acumulación mantiene una concentración superficial $n(0)$ muy elevada y prácticamente constante en la interfaz, por lo que la tensión aplicada cae casi íntegramente en la región neutra del semiconductor.
+
+\begin{center}
+    \includegraphics[width=0.52\textwidth]{imagenes/tema4/T4_Cuestion4_b.png}
+    \captionof{figure}{Característica corriente-tensión ($I$–$V$) lineal y simétrica de un contacto óhmico.}
+    \label{fig:t4_c4b}
+\end{center}
+\end{respuesta}
+
+%===================
+% Cuestión 5
+%===================
+\begin{cuestion}
+Un metal con $\phi_m=\SI{4.3}{\eV}$ se une a un semiconductor tipo P con $\chi_s=\SI{4.0}{\eV}$, $E_g=\SI{1.1}{\eV}$ y $E_{Fs}-E_V=\SI{0.15}{\eV}$. ¿Qué tipo de unión se forma? ¿Qué portadores atraviesan la interfaz y qué carga queda en el semiconductor? Dibujar las bandas en equilibrio. Calcular $V_B$ y la barrera que ven los huecos desde el metal, e indicar el signo del potencial del metal respecto al semiconductor.
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{1. Tipo de unión:}
+La energía de ionización (distancia del techo de la banda de valencia al nivel de vacío) y la función de trabajo del semiconductor tipo P son:
+\[
+E_s = \chi_s + E_g = \SI{4.0}{\eV} + \SI{1.1}{\eV} = \SI{5.1}{\eV}
+\]
+\[
+\phi_s = E_s - (E_{Fs} - E_V) = \SI{5.1}{\eV} - \SI{0.15}{\eV} = \SI{4.95}{\eV}
+\]
+Puesto que $\phi_m = \SI{4.3}{\eV} < \phi_s = \SI{4.95}{\eV}$, se forma una \textbf{unión rectificadora (diodo Schottky sobre semiconductor tipo P)}.
+
+\textbf{2. Transferencia de portadores, carga y curvatura de bandas en equilibrio:}
+Antes del contacto, el nivel de Fermi del metal ($E_{Fm}$) se encuentra $\SI{0.65}{\eV}$ por encima del del semiconductor ($E_{Fs}$). Al establecerse la unión, se igualan ambos niveles de Fermi ($E_{Fm} = E_{Fs}$):
+\begin{itemize}
+    \item Los electrones pasan del metal al semiconductor y se recombinan con los huecos mayoritarios; equivalentemente, los \textbf{huecos salen del semiconductor hacia el metal}.
+    \item En el \textbf{metal} aparece una densidad superficial de \textbf{carga positiva} ($\sigma_m > 0$) localizada en la interfaz.
+    \item En el \textbf{semiconductor} queda una \textbf{zona de carga espacial (ZCE) negativa} de anchura $W$ formada por los iones aceptores fijos ($N_A^-$) al quedar vaciada de huecos móviles (régimen de vaciamiento).
+    \item Al ser negativo el campo eléctrico dirigido del metal hacia el semiconductor, las bandas del semiconductor ($E_C$, $E_i$, $E_V$) se \textbf{curvan hacia abajo} al aproximarse a la interfaz.
+\end{itemize}
+
+\textbf{3. Potencial de contacto, barrera para huecos y signo del potencial:}
+\begin{itemize}
+    \item \textbf{Potencial de contacto ($V_B$):}
+    \[
+    e V_B = \phi_s - \phi_m = \SI{4.95}{\eV} - \SI{4.3}{\eV} = \SI{0.65}{\eV} \implies V_B = \SI{0.65}{\V}
+    \]
+    \item \textbf{Barrera vista por los huecos desde el metal hacia el semiconductor ($\text{M} \to \text{SC}$):}
+    \[
+    \phi_{Bp} = E_s - \phi_m = (\chi_s + E_g) - \phi_m = \SI{5.1}{\eV} - \SI{4.3}{\eV} = \SI{0.8}{\eV}
+    \]
+    (Mientras que los huecos del semiconductor ven una barrera $eV_B = \SI{0.65}{\eV}$ para pasar al metal).
+    \item \textbf{Signo del potencial del metal:} Al acumular carga positiva frente a la ZCE negativa del semiconductor, el metal queda a un potencial eléctrico \textbf{positivo} respecto al seno neutro del semiconductor ($V_M - V_{SC} = +V_B = \SI{+0.65}{\V}$), siendo electrostáticamente equivalente a una unión abrupta $N^+P$ (con $\text{Metal} \equiv N^+$).
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.65\textwidth]{imagenes/tema4/T4_Cuestion5.png}
+    \captionof{figure}{Diagrama de bandas en equilibrio térmico y perfil de carga espacial de la unión Schottky metal-semiconductor tipo P.}
+    \label{fig:t4_c5}
+\end{center}
+\end{respuesta}
+
+%===================
+% Cuestión 6
+%===================
+\begin{cuestion}
+Explicar el mecanismo de transporte en un diodo Schottky tipo N. ¿Qué barreras ven los electrones en cada sentido? ¿Por qué la corriente neta es nula en equilibrio? ¿Cuál de las dos barreras varía con la tensión aplicada y cuál no? Escribir la ecuación $J(V)$ e indicar qué representa $J_0$.
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{1. Mecanismo de transporte:}
+En un diodo Schottky fabricado sobre un semiconductor tipo N moderadamente dopado, la conducción está gobernada por \textbf{portadores mayoritarios (electrones)} mediante el proceso de \textbf{emisión termoiónica} por encima de la barrera de potencial de la interfaz (a diferencia de las uniones PN, donde predomina la difusión de portadores minoritarios).
+
+\textbf{2. Barreras vistas por los electrones en cada sentido:}
+\begin{itemize}
+    \item \textbf{Del semiconductor hacia el metal ($\text{SC} \to \text{M}$):} En equilibrio térmico ($V = 0$), los electrones de la banda de conducción del semiconductor deben superar una barrera de altura igual al potencial de contacto:
+    \[
+    e V_B = \phi_m - \phi_s
+    \]
+    \item \textbf{Del metal hacia el semiconductor ($\text{M} \to \text{SC}$):} Los electrones situados en el nivel de Fermi del metal deben superar la barrera Schottky:
+    \[
+    \phi_{B0} = \phi_m - \chi_s
+    \]
+\end{itemize}
+
+\textbf{3. Equilibrio térmico ($J = 0$):}
+En equilibrio térmico ($V = 0$), aunque las dos barreras difieren en $\phi_{B0} - eV_B = \phi_s - \chi_s = E_C - E_{Fs}$, la densidad de electrones energéticos capaces de saltar desde el semiconductor hacia el metal coincide exactamente con la de electrones emitidos térmicamente desde el metal hacia el semiconductor ($J_{\text{SC}\to\text{M}} = J_{\text{M}\to\text{SC}}$), por lo que la \textbf{densidad de corriente neta es nula ($J = 0$)}.
+
+\textbf{4. Efecto de la tensión aplicada $V$ sobre las barreras:}
+Al aplicar una tensión externa $V$ (positiva cuando el metal se conecta al polo positivo respecto al semiconductor):
+\begin{itemize}
+    \item \textbf{Barrera $\text{SC} \to \text{M}$ (varía con $V$):} Toda la tensión aplicada cae en la ZCE del semiconductor, modificando la altura de la barrera desde el lado semiconductor a $e(V_B - V)$ (disminuye en directa, $V > 0$, y aumenta en inversa, $V < 0$).
+    \item \textbf{Barrera $\text{M} \to \text{SC}$ (no varía):} En el modelo ideal (despreciando el efecto Schottky de disminución por fuerza imagen), la altura $\phi_{B0} = \phi_m - \chi_s$ permanece \textbf{constante e independiente de $V$}.
+\end{itemize}
+
+\textbf{5. Ecuación de densidad de corriente $J(V)$ y significado de $J_0$:}
+El balance entre el flujo exponencial dependiente de $V$ ($\text{SC} \to \text{M}$) y el flujo constante ($\text{M} \to \text{SC}$) conduce a la ecuación:
+\[
+J(V) = J_0 \left[ \exp\left(\frac{eV}{k_B T}\right) - 1 \right]
+\]
+donde $J_0$ es la \textbf{densidad de corriente inversa de saturación por emisión termoiónica}:
+\[
+J_0 = A^* T^2 \exp\left(-\frac{\phi_{B0}}{k_B T}\right) = A^* T^2 \exp\left(-\frac{\phi_m - \chi_s}{k_B T}\right)
+\]
+siendo $A^*$ la constante efectiva de Richardson del semiconductor. Físicamente, $J_0$ representa la densidad de corriente constante de electrones emitidos térmicamente desde el metal hacia el semiconductor por encima de la barrera $\phi_{B0}$.
+
+\begin{center}
+    \includegraphics[width=0.76\textwidth]{imagenes/tema4/T4_Cuestion6.png}
+    \captionof{figure}{Barreras de potencial y balance de flujos de emisión termoiónica en equilibrio térmico ($V = 0$) en un diodo Schottky tipo N.}
+    \label{fig:t4_c6}
+\end{center}
+\end{respuesta}
+
+%===================
+% Cuestión 7
+%===================
+\begin{cuestion}
+Dibujar las bandas de un diodo Schottky tipo N polarizado en directa y en inversa. En cada caso, indicar la polaridad aplicada al metal, qué ocurre con la anchura de la ZCE y con la barrera, y qué corriente circula. ¿Qué estructura PN equivale electrostáticamente a esta unión?
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{1. Polarización directa ($V > 0$):}
+\begin{itemize}
+    \item \textbf{Polaridad aplicada:} Se aplica tensión \textbf{positiva al metal} respecto al semiconductor ($V_M > V_{SC}$, es decir, $V > 0$). El nivel de Fermi del metal $E_{Fm}$ desciende una energía $eV$ respecto al nivel de Fermi del semiconductor $E_{Fs}$.
+    \item \textbf{Barrera y anchura de la ZCE:} La barrera vista por los electrones del semiconductor disminuye a $e(V_B - V)$, mientras que $\phi_{B0}$ permanece inalterada. Al reducirse la caída de potencial en la unión, la zona de carga espacial se \textbf{estrecha}:
+    \[
+    W(V) = \sqrt{\frac{2\epsilon (V_B - V)}{e N_D}} < W(0)
+    \]
+    \item \textbf{Corriente circulante:} Al bajar la barrera $e(V_B - V)$, el flujo de electrones emitidos desde el semiconductor hacia el metal crece exponencialmente frente al flujo inverso fijo, estableciéndose una intensa corriente directa del metal hacia el semiconductor ($J \approx J_0 e^{eV/k_B T}$ para $V \gg k_B T / e$).
+\end{itemize}
+
+\textbf{2. Polarización inversa ($V < 0$, con $V = -|V|$):}
+\begin{itemize}
+    \item \textbf{Polaridad aplicada:} Se aplica tensión \textbf{negativa al metal} respecto al semiconductor ($V_M < V_{SC}$, es decir, $V < 0$). El nivel de Fermi del metal $E_{Fm}$ asciende una energía $e|V|$ respecto a $E_{Fs}$.
+    \item \textbf{Barrera y anchura de la ZCE:} La barrera vista por los electrones del semiconductor aumenta hasta $e(V_B + |V|)$, manteniéndose constante $\phi_{B0}$. Al incrementarse la tensión soportada por la unión, la zona de carga espacial se \textbf{ensancha}:
+    \[
+    W(V) = \sqrt{\frac{2\epsilon (V_B + |V|)}{e N_D}} > W(0)
+    \]
+    \item \textbf{Corriente circulante:} El paso de electrones desde el semiconductor hacia el metal queda prácticamente suprimido. Únicamente circula la emisión termoiónica de electrones desde el metal hacia el semiconductor sobre la barrera fija $\phi_{B0}$, dando lugar a una pequeña corriente inversa de saturación casi independiente de la tensión aplicada ($J \approx -J_0$ para $|V| \gg k_B T / e$).
+\end{itemize}
+
+\begin{center}
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/tema4/T4_Cuestion7_a.png}
+        \captionof{figure}{Diagrama de bandas en polarización directa ($V > 0$, metal positivo): reducción de barrera y estrechamiento de la ZCE.}
+        \label{fig:t4_c7a}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/tema4/T4_Cuestion7_b.png}
+        \captionof{figure}{Diagrama de bandas en polarización inversa ($V < 0$, metal negativo): aumento de barrera y ensanchamiento de la ZCE.}
+        \label{fig:t4_c7b}
+    \end{minipage}
+\end{center}
+
+\textbf{3. Equivalencia electrostática con una unión PN:}
+Electrostáticamente, un diodo Schottky sobre semiconductor tipo N es equivalente a una \textbf{unión abrupta unilateral $P^+N$}, en la cual el \textbf{metal actúa como la región $P^+$} fuertemente degenerada (la carga negativa se concentra en una lámina superficial $\sigma_m$ en la interfaz sin penetrar en el metal, extendiéndose toda la ZCE hacia el interior del semiconductor tipo N).
+\end{respuesta}
+
+%===================
+% Cuestión 8
+%===================
+\begin{cuestion}
+¿Qué diferencias de transporte hay entre un diodo Schottky y una unión $P^+N$? ¿Por qué el Schottky es más rápido? ¿Qué capacidad presenta y cuál es despreciable?
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{1. Diferencias en el mecanismo de transporte y analogía electrostática:}
+Aunque en equilibrio térmico y régimen de vaciamiento un diodo Schottky tipo N es \textbf{electrostáticamente análogo a una unión abrupta unilateral $P^+N$} (con el metal desempeñando el papel de la región $P^+$ degenerada), sus mecanismos de conducción difieren fundamentalmente:
+\begin{itemize}
+    \item \textbf{Diodo Schottky (dispositivo unipolar):} La corriente está gobernada casi exclusivamente por \textbf{portadores mayoritarios (electrones)} mediante \textbf{emisión termoiónica} por encima de la barrera de potencial $\phi_{B0}$ en la interfaz metal-semiconductor. La inyección de huecos minoritarios hacia el semiconductor es despreciable.
+    \item \textbf{Unión $P^+N$ (dispositivo bipolar):} La conducción está dominada por la \textbf{inyección y difusión de portadores minoritarios} (huecos inyectados desde el emisor $P^+$ hacia la zona neutra $N$, donde se recombinan tras recorrer una distancia del orden de su longitud de difusión $L_p$).
+\end{itemize}
+
+\textbf{2. Capacidades asociadas en cada estructura:}
+\begin{itemize}
+    \item \textbf{Capacidad de transición o de deplesión ($C_T$):} Presente en ambos dispositivos. Se debe a la modulación de la carga espacial fija de impurezas ionizadas ($N_D^+$) en la zona de carga espacial (ZCE) al variar la tensión aplicada ($C_T = \epsilon A / W$).
+    \item \textbf{Capacidad de difusión ($C_d$):} En la unión $P^+N$ polarizada en directa es muy elevada debido a la carga de portadores minoritarios en exceso ($Q_p$) acumulada en la región neutra. En cambio, en el diodo Schottky, al no existir inyección significativa de minoritarios ni acumulación de exceso de carga en la zona neutra, la \textbf{capacidad de difusión es despreciable ($C_d \approx 0$)}, por lo que su comportamiento capacitivo queda limitado únicamente por $C_T$.
+\end{itemize}
+
+\textbf{3. Rapidez de conmutación:}
+Al conmutar de polarización directa a inversa, una unión $P^+N$ requiere un tiempo de almacenamiento ($t_s$) para extraer o recombinar los portadores minoritarios acumulados en la región neutra antes de poder bloquear la corriente. El \textbf{diodo Schottky conmuta mucho más rápido} porque carece de carga minoritaria almacenada ($C_d \approx 0$): los electrones mayoritarios que pasan al metal se termalizan de forma prácticamente instantánea ($\sim \text{fs}-\text{ps}$), por lo que su velocidad de respuesta solo viene limitada por la constante de tiempo $R C_T$ de la capacidad de transición.
+
+\begin{center}
+    \includegraphics[width=0.86\textwidth]{imagenes/tema4/T4_Cuestion8.png}
+    \captionof{figure}{Comparación de mecanismos de transporte y almacenamiento de carga en polarización directa entre un diodo Schottky tipo N y una unión $P^+N$.}
+    \label{fig:t4_c8}
+\end{center}
+\end{respuesta}
+
+%===================
+% Cuestión 9
+%===================
+\begin{cuestion}
+Al representar $1/C^2$ frente a la tensión inversa $V_R$ de un diodo Schottky tipo N se obtiene una recta. Escribir la relación entre $1/C^2$ y la tensión. ¿Qué información se extrae de la intersección con el eje horizontal y de la pendiente? Si dos diodos tienen el mismo $V_B$ y distinto $N_D$, ¿en qué se diferencian sus rectas?
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{1. Relación entre $1/C^2$ y la tensión aplicada:}
+Bajo la aproximación de vaciamiento total en un diodo Schottky sobre un semiconductor tipo N uniformemente dopado con concentración $N_D$, la anchura de la zona de carga espacial $W$ y la capacidad de transición por unidad de área $C$ ($C = C_T / A$) bajo una tensión directa $V$ vienen dadas por:
+\[
+W(V) = \sqrt{\frac{2 \epsilon (V_B - V)}{e N_D}}, \qquad C(V) = \frac{\epsilon}{W(V)} = \sqrt{\frac{\epsilon e N_D}{2(V_B - V)}}
+\]
+Elevando al cuadrado e invirtiendo, se obtiene la relación lineal con la tensión:
+\[
+\frac{1}{C^2} = \frac{2(V_B - V)}{\epsilon e N_D}
+\]
+En polarización inversa, definiendo la magnitud positiva de la tensión inversa aplicada como $V_R = -V > 0$, la expresión adopta la forma de una recta en función de $V_R$:
+\[
+\frac{1}{C^2} = \frac{2}{\epsilon e N_D} (V_B + V_R) = \frac{2}{\epsilon e N_D} V_R + \frac{2 V_B}{\epsilon e N_D}
+\]
+(Nota: si se representa la inversa del cuadrado de la capacidad total $1/C_T^2$, aparece un factor $A^2$ multiplicando en el denominador).
+
+\textbf{2. Información extraída de la recta experimental:}
+\begin{itemize}
+    \item \textbf{Intersección con el eje horizontal ($1/C^2 = 0$):} Al extrapolar la recta hasta cortar el eje de abscisas ($1/C^2 = 0$), se cumple $V_B + V_R = 0 \implies V_R = -V_B$. El valor absoluto de este corte proporciona directamente el \textbf{potencial de contacto $V_B$} (a partir del cual puede deducirse la altura de la barrera Schottky $\phi_{B0} = e V_B + (E_C - E_{Fs})$).
+    \item \textbf{Pendiente de la recta ($m$):} La pendiente constante vale:
+    \[
+    m = \frac{d(1/C^2)}{dV_R} = \frac{2}{\epsilon e N_D} \implies N_D = \frac{2}{\epsilon e \, m}
+    \]
+    De ella se extrae directamente la \textbf{concentración de impurezas donadoras $N_D$} del semiconductor (y su linealidad confirma que el perfil de dopado es uniforme).
+\end{itemize}
+
+\textbf{3. Comparación de dos diodos con igual $V_B$ y distinto dopado $N_D$:}
+Si dos diodos Schottky poseen el mismo potencial de contacto $V_B$ pero distintas concentraciones de dopado ($N_{D1} < N_{D2}$):
+\begin{itemize}
+    \item Ambas rectas \textbf{cortan el eje horizontal en el mismo punto} ($V_R = -V_B$), ya que dicha intersección depende exclusivamente de $V_B$.
+    \item Como la pendiente $m = \frac{2}{\epsilon e N_D}$ es inversamente proporcional al dopado, la recta correspondiente al diodo con \textbf{menor concentración de dopado ($N_{D1}$) tiene mayor pendiente (es más inclinada)} y presenta un corte más elevado con el eje vertical en $V_R = 0$.
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{imagenes/tema4/T4_Cuestion9.png}
+    \label{fig:t4_c9}
+\end{center}
+\end{respuesta}
+
+%===================
+% Cuestión 10
+%===================
+\begin{cuestion}
+¿Qué son los estados superficiales y el anclaje del nivel de Fermi? ¿Por qué en una unión real no basta con comparar $\phi_m$ y $\phi_s$? ¿Qué dos estrategias se usan para fabricar contactos óhmicos? Calcular la anchura de la ZCE de una barrera Au/Si tipo N con $V_B\approx0{,}7$ V ($\epsilon_s\approx1{,}04\times10^{-12}$ F/cm) para $N_D=10^{16}$ y $N_D=\SI{e-19}{\cm^{-3}}$, y explicar qué ocurre con el transporte en cada caso.
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{1. Estados superficiales y anclaje del nivel de Fermi (\textit{Fermi-level pinning}):}
+En una superficie real de un semiconductor, la interrupción brusca de la periodicidad de la red cristalina origina \textbf{enlaces colgados (\textit{dangling bonds})}, defectos estructurales e impurezas adsorbidas que introducen una elevada densidad de niveles energéticos permitidos dentro de la banda prohibida en la interfaz, denominados \textbf{estados superficiales o de interfaz}.
+
+Al ponerse en contacto el metal y el semiconductor, estos estados superficiales atrapan o ceden carga formando un dipolo eléctrico microscópico en la interfaz que absorbe la diferencia entre las funciones de trabajo. Como resultado, el nivel de Fermi queda fijado en una posición energética característica de la superficie del semiconductor (\textbf{anclaje del nivel de Fermi}), de modo que la altura de la barrera $\phi_{B0}$ se vuelve prácticamente independiente de la función de trabajo del metal $\phi_m$. Por esta razón, en una unión real no se cumple el modelo ideal de Schottky-Mott ($\phi_{B0} = \phi_m - \chi_s$) y \textbf{no basta con comparar $\phi_m$ y $\phi_s$} para predecir si el contacto será rectificador u óhmico.
+
+\textbf{2. Estrategias tecnológicas para fabricar contactos óhmicos:}
+Dado que en la mayoría de semiconductores el anclaje del nivel de Fermi impide eliminar la barrera de potencial eligiendo simplemente un metal de baja función de trabajo, se recurre a dos estrategias:
+\begin{itemize}
+    \item \textbf{Impurificación superficial degenerada ($N^+$ o $P^+$):} Se dopa muy fuertemente la capa superficial del semiconductor en contacto con el metal ($N_D \gtrsim 10^{19}\,\text{cm}^{-3}$ en tipo N o $N_A \gtrsim 10^{19}\,\text{cm}^{-3}$ en tipo P). Esto reduce la anchura de la zona de carga espacial a unos pocos nanómetros, permitiendo que los portadores atraviesen la barrera en ambos sentidos mediante \textbf{efecto túnel} (\textit{emisión de campo}) con una resistencia específica de contacto muy baja.
+    \item \textbf{Aleación térmica mediante recocido (\textit{annealing}):} Se realiza un tratamiento térmico controlado tras depositar el metal para formar una transición gradual (como siliciuros metálicos en Si o aleaciones eutécticas con incorporación de dopantes en III-V) que reduce la barrera efectiva y facilita el paso libre de portadores.
+\end{itemize}
+
+\textbf{3. Cálculo de la anchura de la ZCE ($d$) y mecanismo de transporte:}
+La anchura de la zona de carga espacial en equilibrio térmico viene dada por:
+\[
+d = \sqrt{\frac{2 \epsilon_s V_B}{e N_D}}
+\]
+Sustituyendo $V_B \approx \SI{0.7}{\V}$, $\epsilon_s \approx \SI{1.04e-12}{\farad\per\cm}$ y $e = \SI{1.6e-19}{\coulomb}$:
+\begin{itemize}
+    \item \textbf{Para $N_D = \SI{1e16}{\cm^{-3}}$:}
+    \[
+    d = \sqrt{\frac{2 (\num{1.04e-12}) (0{,}7)}{(\num{1.6e-19}) (10^{16})}} \approx \SI{3.02e-5}{\cm} \approx \SI{0.30}{\um}
+    \]
+    \textit{Transporte:} La barrera es muy gruesa ($d \approx \SI{300}{\nm}$), por lo que el efecto túnel es totalmente despreciable. Los electrones únicamente cruzan por \textbf{emisión termoiónica} por encima de la barrera, comportándose la unión como un \textbf{contacto rectificador (diodo Schottky)}.
+
+    \item \textbf{Para $N_D = \SI{1e19}{\cm^{-3}}$:}
+    \[
+    d = \sqrt{\frac{2 (\num{1.04e-12}) (0{,}7)}{(\num{1.6e-19}) (10^{19})}} \approx \SI{9.54e-7}{\cm} \approx \SI{9.5}{\nm}
+    \]
+    \textit{Transporte:} La zona de carga espacial es extremadamente estrecha ($d < \SI{10}{\nm}$), de modo que la barrera de potencial es transparente para los electrones, que la atraviesan fácilmente por \textbf{efecto túnel mecanocuántico} en ambos sentidos de polarización. El dispositivo se comporta como un \textbf{contacto óhmico} lineal y bidireccional.
+\end{itemize}
+
+\begin{center}
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/tema4/T4_Cuestion10_a.png}
+        \captionof{figure}{Dopado moderado ($N_D = \SI{1e16}{\cm^{-3}}$): barrera ancha ($d \approx \SI{0.30}{\um}$) y transporte por emisión termoiónica (contacto rectificador).}
+        \label{fig:t4_c10a}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/tema4/T4_Cuestion10_b.png}
+        \captionof{figure}{Dopado degenerado ($N_D = \SI{1e19}{\cm^{-3}}$): barrera muy estrecha ($d \approx \SI{9.5}{\nm}$) y conducción bidireccional por efecto túnel (contacto óhmico).}
+        \label{fig:t4_c10b}
+    \end{minipage}
+\end{center}
+\end{respuesta}

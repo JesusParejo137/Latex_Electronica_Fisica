@@ -31,6 +31,7 @@
 \usepackage{enumitem}
 \usepackage{capt-of}
 \usepackage{tabularx}
+\usepackage{cancel}
 
 % Cajas de texto personalizadas
 \usepackage[most]{tcolorbox}
@@ -116,4 +117,61 @@
 \sisetup{
   per-mode = symbol,
   separate-uncertainty = true
+}
+
+%------------------- Entorno Problema adicional ------------------------
+
+\newcounter{problemaadcontador}[chapter]
+\definecolor{extracolor}{RGB}{27, 94, 32}  % Verde ligeramente oscuro
+
+% Enunciado: caja verde con esquinas rectas
+\newenvironment{problemaad}[1][]{%
+  \refstepcounter{problemaadcontador}%
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=extracolor!6,
+    colframe=extracolor,
+    fonttitle=\bfseries,
+    coltitle=white,
+    sharp corners,
+    boxrule=1pt,
+    title={Problema adicional~\theproblemaadcontador\ifstrempty{#1}{}{: #1}}
+  ]%
+}{%
+  \end{tcolorbox}%
+}
+
+% Solución: fuera de la caja, mismo número que el enunciado anterior
+\newenvironment{solucionad}{%
+  \par\addvspace{0.8\baselineskip}%
+  \noindent\textit{Solución.}\enspace
+}{%
+  \par\nobreak\addvspace{0.6\baselineskip}%
+  \noindent\textcolor{extracolor!50}{\rule{\linewidth}{0.4pt}}%
+  \par\addvspace{1.2\baselineskip}%
+}
+
+%------------------- Entornos Cuestión y Respuesta ------------------------
+
+% El contador se reinicia automáticamente en cada \section
+\newcounter{cuestioncontador}[section]
+\renewcommand{\thecuestioncontador}{\arabic{cuestioncontador}}
+
+% Enunciado: sin cajas, solo etiqueta en negrita y color + texto
+\newenvironment{cuestion}{%
+  \par\addvspace{1.2\baselineskip}%
+  \refstepcounter{cuestioncontador}%
+  \noindent\textbf{\textcolor{maincolor}{Cuestión~\thecuestioncontador.}}\enspace
+}{%
+  \par\nobreak\addvspace{0.5\baselineskip}%
+}
+
+% Resolución: etiqueta en cursiva y línea horizontal al terminar
+\newenvironment{respuesta}{%
+  \par\noindent\textit{\textcolor{maincolor}{Respuesta.}}\enspace
+}{%
+  \par\nobreak\addvspace{0.6\baselineskip}%
+  \noindent\textcolor{maincolor!50}{\rule{\linewidth}{0.4pt}}%
+  \par\addvspace{1.2\baselineskip}%
 }

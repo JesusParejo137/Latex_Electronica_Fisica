@@ -1,6 +1,7 @@
 \chapter*{Tema 5. Transistores. Parte I: Transistor Bipolar (BJT)}
 \setcounter{chapter}{5}
 \addcontentsline{toc}{chapter}{Tema 5. Transistores. Parte I: Transistor Bipolar (BJT)}
+
 El transistor bipolar de juntura (BJT, por sus siglas en inglés \textit{Bipolar Junction Transistor}) es un dispositivo semiconductor de tres terminales denominado de esta forma porque en su funcionamiento intervienen activamente ambos tipos de portadores de carga (electrones y huecos).
 
 \subsubsection*{Estructura física fundamental y terminales}
@@ -1162,6 +1163,10 @@ Consideremos un pulso rectangular de entrada en la base que conmuta en $t = 0$ d
     \item \textbf{Tiempo de caída ($t_f$, \textit{fall time}):} Intervalo en el que la corriente de colector desciende desde el $90\%$ hasta el $10\%$ de $I_{C,\text{sat}}$ ($t_4 \to t_5$). En esta fase, la unión base-emisor transita desde el \textbf{borde de saturación hasta el borde de polarización inversa (corte)}, completándose la extracción de la carga activa $Q_B$ de la base y la recarga de las capacidades de deplesión de ambas uniones.
 \end{itemize}
 
+
+
+ 
+
 \newpage
 %========================================================
 % PROBLEMAS RESUELTOS
@@ -1279,7 +1284,7 @@ Evaluando a tensiones nulas ($W = \SI{1.29}{\um}$ y $L_{ne} = \SI{62.33}{\um}$):
 
 La ganancia directa de corriente en emisor común $\beta_F$ resulta:
 \[
-\beta_F = \frac{\alpha_F}{1 - \alpha_F} \approx \frac{1}{\num{6.90e-6}} \approx \num{1.45e5} \quad (\text{o } \num{1.43e5} \text{ con aproximaciones manuales})
+\beta_F = \frac{\alpha_F}{1 - \alpha_F} \approx \frac{1}{\num{6.90e-6}} \approx \num{1.45e5}
 \]
 
 \paragraph{Análisis físico del resultado}
@@ -1309,12 +1314,16 @@ n_i = 6{,}6 \times 10^9\,\text{cm}^{-3}, \qquad \mu_n = 1500\,\text{cm}^2/\text{
 \]
 La vida media de los portadores minoritarios es $\tau_{pe} = \tau_{pc} = 1\,\mu\text{s}$ en el emisor y en el colector, y $\tau_{nb} = 5\,\mu\text{s}$ en la base. El dispositivo presenta una sección transversal uniforme $A = 0{,}04\,\text{cm}^2$, una anchura de base neutra $W_B = x_3 - x_2 = 5\,\mu\text{m}$, y regiones neutras de emisor y colector largas respecto a sus longitudes de difusión.
 
-El transistor se polariza aplicando una tensión fuertemente inversa en la unión emisor-base ($V_{BE} < 0$ con $|V_{BE}| \gg k_B T/e$) y manteniendo cortocircuitada la unión base-colector ($V_{BC} = 0$).
-
-\begin{center}
-    \includegraphics[width=0.65\textwidth]{imagenes/Tema5/T5_P2_enunciado.png}
-    \label{fig:t5_p2_enunciado}
-\end{center}
+\noindent
+\begin{minipage}[c]{0.5\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{imagenes/Tema5/T5_P2_enunciado.png}
+  \label{fig:t5_p2_enunciado}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.45\textwidth}
+    El transistor se polariza aplicando una tensión fuertemente inversa en la unión emisor-base ($V_{BE} \ll V_t$) y manteniendo cortocircuitada la unión base-colector ($V_{BC} = 0$).
+\end{minipage}
 
 \begin{enumerate}[label=\alph*)]
     \item Calcular las concentraciones de equilibrio de portadores mayoritarios y minoritarios, así como las longitudes de difusión de los minoritarios en cada región. Representar esquemáticamente los niveles de minoritarios en equilibrio.
@@ -1326,103 +1335,148 @@ El transistor se polariza aplicando una tensión fuertemente inversa en la unió
 \tcblower
 \noindent\textbf{a) Concentraciones en equilibrio y longitudes de difusión}
 
-Utilizamos la relación de Einstein $D_{n,p} = \frac{k_B T}{e}\mu_{n,p}$ con $V_T = \frac{k_B T}{e} \approx 0{,}0259\,\text{V}$ y $e = 1{,}60 \times 10^{-19}\,\text{C}$:
+La expresión general de la conductividad eléctrica es la suma de las contribuciones de ambos portadores:
 \[
-D_{pe} = D_{pc} = V_T \mu_p = 11{,}64\,\text{cm}^2/\text{s}, \qquad D_{nb} = V_T \mu_n = 38{,}81\,\text{cm}^2/\text{s}
+\sigma = e (n \mu_n + p \mu_p)
 \]
-
+Despreciando la contribución de los minoritarios podemos despejar la de los mayoritarios. Una vez conocida esta, aplicamos la ley de acción de masas para determinar la concentración de minoritarios:
+\[
+n_0p_0=n_i^2
+\]
 \begin{itemize}
-    \item \textbf{Emisor y colector (regiones tipo N):} Despreciando la contribución de los huecos a la conductividad ($\sigma \approx e \mu_n n_{e0}$), las concentraciones en equilibrio y la longitud de difusión de los huecos minoritarios resultan:
-    \[
-    n_{e0} = n_{c0} = \frac{\sigma}{e \mu_n} = \frac{100}{(1{,}60 \times 10^{-19})(1500)} = 4{,}17 \times 10^{17}\,\text{cm}^{-3}
-    \]
-    \[
-    p_{e0} = p_{c0} = \frac{n_i^2}{n_{e0}} = \frac{(6{,}6 \times 10^9)^2}{4{,}17 \times 10^{17}} = 104{,}54\,\text{cm}^{-3}
-    \]
-    \[
-    L_{pe} = L_{pc} = \sqrt{D_{pe} \tau_{pe}} = \sqrt{11{,}64 \times 10^{-6}} = 34{,}1\,\mu\text{m}
-    \]
-
-    \item \textbf{Base (región tipo P):} Despreciando la contribución de los electrones ($\sigma \approx e \mu_p p_{b0}$), las concentraciones en equilibrio y la longitud de difusión de los electrones minoritarios son:
-    \[
-    p_{b0} = \frac{\sigma}{e \mu_p} = \frac{100}{(1{,}60 \times 10^{-19})(450)} = 1{,}39 \times 10^{18}\,\text{cm}^{-3}
-    \]
-    \[
-    n_{b0} = \frac{n_i^2}{p_{b0}} = \frac{(6{,}6 \times 10^9)^2}{1{,}39 \times 10^{18}} = 31{,}36\,\text{cm}^{-3}
-    \]
-    \[
-    L_{nb} = \sqrt{D_{nb} \tau_{nb}} = \sqrt{38{,}81 \times 5 \times 10^{-6}} = 139{,}3\,\mu\text{m}
-    \]
+    \item \textbf{Emisor y colector (n):} Despreciando la contribución de los huecos a la conductividad:
+    \begin{align*}
+        \sigma \approx e \mu_n n_{e0} \:\implies\: & n_{e0} = n_{c0} = \frac{\sigma}{e \mu_n} = 4{,}17 \times 10^{17}\,\text{cm}^{-3}\\
+        & p_{e0} = p_{c0} = \frac{n_i^2}{n_{e0}} = 104{,}54\,\text{cm}^{-3}
+    \end{align*}
+    \item \textbf{Base (p):} Despreciando la contribución de los electrones a la conductividad:
+    \begin{align*}
+        \sigma \approx e \mu_p p_{b0} \:\implies\: & p_{b0} = \frac{\sigma}{e \mu_p} = 1{,}39 \times 10^{18}\,\text{cm}^{-3}\\
+        & n_{b0} = \frac{n_i^2}{p_{b0}} = 31{,}36\,\text{cm}^{-3}
+    \end{align*}
 \end{itemize}
+Utilizamos la relación de Einstein $D_{n,p} = V_t\mu_{n,p}$ y calculamos la longitud de difusión $L_{n,p}=\sqrt{D_{n,p}\tau_{n,p}}$:
+\begin{align*}
+    D_{pe} = D_{pc} = V_T \mu_p = 11{,}64\,\text{cm}^2/\text{s},\qquad & D_{nb} = V_T \mu_n = 38{,}81\,\text{cm}^2/\text{s} \\
+    L_{pe} = L_{pc} = \sqrt{D_{pe} \tau_{pe}} = 34{,}1\,\mu\text{m},\qquad & L_{nb} = \sqrt{D_{nb} \tau_{nb}} = 139{,}3\,\mu\text{m}\gg W_B
+\end{align*}
 
 \begin{center}
-    \includegraphics[width=0.65\textwidth]{imagenes/Tema5/T5_P2_a.png}
+    \includegraphics[width=0.75\textwidth]{imagenes/Tema5/T5_P2_a.png}
     \captionof{figure}{Diagrama de concentraciones de portadores minoritarios en equilibrio térmico ($p_{e0}$, $n_{b0}$, $p_{c0}$). En el eje $x$ se indican los límites de las zonas de carga espacial: $[x_1, x_2]$ para la unión emisor-base y $[x_3, x_4]$ para la unión base-colector.}
     \label{fig:t5_p2_a}
 \end{center}
 
 \noindent\textbf{b) Distribuciones espaciales de portadores minoritarios}
 
-Aplicando las relaciones de contorno de Shockley en los bordes de las zonas de carga espacial:
+Aplicamos las relaciones de contorno de Shockley en los bordes de las zonas de carga espacial de ambas uniones:
 \begin{itemize}
-    \item Como la unión emisor-base está fuertemente polarizada en inversa ($V_{BE} < 0$ con $|V_{BE}| \gg V_T$), se cumple $\exp(e V_{BE} / k_B T) \approx 0$, por lo que los portadores minoritarios son extraídos en sus fronteras:
-    \[
-    p_e(x_1) = p_{e0} \exp\left(\frac{e V_{BE}}{k_B T}\right) \approx 0, \qquad n_b(x_2) = n_{b0} \exp\left(\frac{e V_{BE}}{k_B T}\right) \approx 0
-    \]
-    \item Como la unión base-colector está cortocircuitada ($V_{BC} = 0$), se mantiene la concentración de equilibrio en sus bordes:
-    \[
-    n_b(x_3) = n_{b0} \exp\left(\frac{e V_{BC}}{k_B T}\right) = n_{b0}, \qquad p_c(x_4) = p_{c0} \exp\left(\frac{e V_{BC}}{k_B T}\right) = p_{c0}
-    \]
+    \item Unión E-B (fuerte inversa): $V_{BE}\ll V_t \implies \exp(V_{BE} / V_t) \approx 0$
+        \[
+        p_e(x_1) = p_{e0} \exp\left(\frac{e V_{BE}}{k_B T}\right) \approx 0, \qquad n_b(x_2) = n_{b0} \exp\left(\frac{e V_{BE}}{k_B T}\right) \approx 0
+        \]
+        Los portadores minoritarios son extraídos casi en su totalidad en las fronteras de esta unión.
+    \item Unión C-B (Cortocircuito): $V_{BC}=0 \implies \exp(V_{BE} / V_t) =1$
+        \[
+        n_b(x_3) = n_{b0} \exp\left(\frac{e V_{BC}}{k_B T}\right) = n_{b0}, \qquad p_c(x_4) = p_{c0} \exp\left(\frac{e V_{BC}}{k_B T}\right) = p_{c0}
+        \]
+        Se mantiene la concentración de equilibrio en sus bordes
 \end{itemize}
 
 Resolviendo la ecuación de continuidad estacionaria en cada región neutra:
 \begin{enumerate}
     \item \textbf{Emisor neutro ($x \le x_1$, región larga):}
     \[
-    p_e(x) = p_{e0} + \bigl[p_e(x_1) - p_{e0}\bigr] \exp\left(\frac{x - x_1}{L_{pe}}\right) = p_{e0} \left[1 - \exp\left(\frac{x - x_1}{L_{pe}}\right)\right]
+    \frac{d^2 \delta p_e(x)}{dx^2} - \frac{\delta p_e(x)}{L_{pe}^2} = 0, \qquad \text{con } \delta p_e(x) = p_e(x) - p_{e0}
     \]
-    \item \textbf{Base neutra ($x_2 \le x \le x_3$, región corta pues $W_B = 5\,\mu\text{m} \ll L_{nb} = 139{,}3\,\mu\text{m}$):} El perfil es lineal entre ambos bordes:
+    Cuya solución general es:
     \[
-    n_b(x) = n_b(x_2) + \frac{n_b(x_3) - n_b(x_2)}{x_3 - x_2}(x - x_2) = n_{b0} \frac{x - x_2}{x_3 - x_2}
+    \delta p_e(x) = A\exp\left(\frac{x-x_1}{L_{pe}}\right) + B\exp\left(-\frac{x-x_1}{L_{pe}}\right)
     \]
+    Imponemos condiciones de contorno:
+    \begin{itemize}
+        \item En el infinito no puede diverger: $\lim_{x \to -\infty} \delta p_e(x) = 0 \implies B = 0$.
+        \item En $x = x_1$: $\delta p_e(x_1) = p_e(x_1) - p_{e0} = -p_{e0} \implies A = -p_{e0}$.
+    \end{itemize}
+    Solución final:
+    \[
+    p_e(x) = p_{e0}\left[1 - \exp\left(\frac{x-x_1}{L_{pe}}\right)\right]
+    \]
+
+    \item \textbf{Base neutra ($x_2 \le x \le x_3$, región corta pues $W_B \ll L_{nb}$):}
+    \[
+    \frac{d^2 \delta n_b(x)}{dx^2} - \frac{\delta n_b(x)}{L_{nb}^2} \approx \frac{d^2 \delta n_b(x)}{dx^2} = 0, \qquad \text{con } \delta n_b(x) = n_b(x) - n_{b0}
+    \]
+    Cuya solución general (perfil lineal) es:
+    \[
+    \delta n_b(x) = C(x - x_2) + D
+    \]
+    Imponemos condiciones de contorno:
+    \begin{itemize}
+        \item En $x = x_2$: $\delta n_b(x_2) = n_b(x_2) - n_{b0} = -n_{b0} \implies D = -n_{b0}$.
+        \item En $x = x_3$: $\delta n_b(x_3) = n_b(x_3) - n_{b0} = 0 \implies C = \dfrac{n_{b0}}{x_3 - x_2}$.
+    \end{itemize}
+    Solución final:
+    \[
+    n_b(x) = n_{b0} \frac{x - x_2}{x_3 - x_2}
+    \]
+
     \item \textbf{Colector neutro ($x \ge x_4$, región larga):}
     \[
-    p_c(x) = p_{c0} + \bigl[p_c(x_4) - p_{c0}\bigr] \exp\left(-\frac{x - x_4}{L_{pc}}\right) = p_{c0}
+    \frac{d^2 \delta p_c(x)}{dx^2} - \frac{\delta p_c(x)}{L_{pc}^2} = 0, \qquad \text{con } \delta p_c(x) = p_c(x) - p_{c0}
+    \]
+    Cuya solución general es:
+    \[
+    \delta p_c(x) = E\exp\left(\frac{x-x_4}{L_{pc}}\right) + F\exp\left(-\frac{x-x_4}{L_{pc}}\right)
+    \]
+    Imponemos condiciones de contorno:
+    \begin{itemize}
+        \item En el infinito no puede diverger: $\lim_{x \to +\infty} \delta p_c(x) = 0 \implies E = 0$.
+        \item En $x = x_4$: $\delta p_c(x_4) = p_c(x_4) - p_{c0} = 0 \implies F = 0$.
+    \end{itemize}
+    Solución final:
+    \[
+    p_c(x) = p_{c0}
     \]
 \end{enumerate}
 
 \begin{center}
-    \includegraphics[width=0.65\textwidth]{imagenes/Tema5/T5_P2_b.png}
-    \captionof{figure}{Perfiles estacionarios de concentración de portadores minoritarios en las tres regiones neutras bajo polarización $V_{BE} \ll -V_T$ y $V_{BC} = 0$.}
+    \includegraphics[width=0.75\textwidth]{imagenes/Tema5/T5_P2_b.png}
+    \captionof{figure}{Perfiles estacionarios de concentración de portadores minoritarios en las tres regiones neutras bajo polarización $V_{BE} \ll -V_t$ y $V_{BC} = 0$.}
     \label{fig:t5_p2_b}
 \end{center}
 
 \noindent\textbf{c) Corrientes de emisor y colector, y ganancias de corriente}
 
+Densidad de corriente de difusión de cada portador:
+\[
+J_p(x) = -eD_p\frac{dp(x)}{dx},\qquad J_n(x) = +eD_n\frac{dn(x)}{dx}
+\]
+Despreciamos el término de arrastre ya que en las zonas neutras se considera que el campo eléctrico es nulo (bajo nivel de inyección y dopado uniforme).
+
+Conociendo las concentraciones de minoritarios en cada región calculamos sus derivadas
+\[
+\frac{dp_e}{dx} = -\frac{p_{e0}}{L_{pe}}\exp(\frac{x-x_1}{L_{pe}}),\qquad \frac{dn_b}{dx} = \frac{n_{b0}}{x_3-x_2} = \frac{n_{b0}}{W_B},\qquad \frac{dp_c}{dx} = 0
+\]
+
 Tomando el eje $x$ dirigido desde el emisor hacia el colector y adoptando el convenio habitual de corrientes positivas \textbf{entrantes} al dispositivo:
 \begin{itemize}
     \item En el terminal de emisor (izquierda), el sentido entrante coincide con $+x$:
-    \[
-    I_E = A \bigl[J_p(x_1) + J_n(x_2)\bigr] = A \left( -e D_{pe} \left.\frac{dp_e}{dx}\right|_{x_1} + e D_{nb} \left.\frac{dn_b}{dx}\right|_{x_2} \right)
-    \]
-    Evaluando las derivadas $\left.\frac{dp_e}{dx}\right|_{x_1} = -\frac{p_{e0}}{L_{pe}}$ y $\left.\frac{dn_b}{dx}\right|_{x_2} = \frac{n_{b0}}{x_3 - x_2}$:
-    \[
-    I_E = A \left( \frac{e D_{pe} p_{e0}}{L_{pe}} + \frac{e D_{nb} n_{b0}}{x_3 - x_2} \right) = 0{,}04 \times \left( 5{,}71 \times 10^{-14} + 3{,}89 \times 10^{-13} \right) = 1{,}78 \times 10^{-14}\,\text{A}
-    \]
+    \begin{align*}
+        I_E & = A \bigl[J_p(x_1) + J_n(x_2)\bigr] = A \left( -e D_{pe} \left.\frac{dp_e}{dx}\right|_{x_1} + e D_{nb} \left.\frac{dn_b}{dx}\right|_{x_2} \right) \\
+        & = eA \left( \frac{D_{pe} p_{e0}}{L_{pe}} + \frac{D_{nb} n_{b0}}{W_B} \right) = 1{,}78 \times 10^{-14}\,\text{A}
+    \end{align*}
 
     \item En el terminal de colector (derecha), el sentido entrante corresponde a $-x$, por lo que se invierte el signo respecto a las densidades de corriente según el eje $x$:
-    \[
-    I_C = -A \bigl[J_n(x_3) + J_p(x_4)\bigr] = A \left( -e D_{nb} \left.\frac{dn_b}{dx}\right|_{x_3} + e D_{pc} \left.\frac{dp_c}{dx}\right|_{x_4} \right)
-    \]
-    Dado que $p_c(x) = p_{c0}$ es constante, $\left.\frac{dp_c}{dx}\right|_{x_4} = 0$, resultando:
-    \[
-    I_C = -A \frac{e D_{nb} n_{b0}}{x_3 - x_2} = -0{,}04 \times \left(3{,}89 \times 10^{-13}\right) = -1{,}55 \times 10^{-14}\,\text{A}
-    \]
+    \begin{align*}
+        I_C & = -A \bigl[J_n(x_3) + J_p(x_4)\bigr] = A \left( -e D_{nb} \left.\frac{dn_b}{dx}\right|_{x_3} + e D_{pc} \left.\frac{dp_c}{dx}\right|_{x_4} \right)\\
+        & = -eA \frac{D_{nb} n_{b0}}{w}  = -1{,}55 \times 10^{-14}\,\text{A}
+    \end{align*}
 \end{itemize}
 
 Como la unión base-colector no inyecta portadores ($V_{BC} = 0$), la relación entre ambas corrientes proporciona directamente la ganancia en base común $\alpha_F$ y en emisor común $\beta_F$:
 \[
-\alpha_F = -\frac{I_C}{I_E} = \frac{1{,}55 \times 10^{-14}}{1{,}78 \times 10^{-14}} \approx 0{,}87, \qquad \beta_F = \frac{\alpha_F}{1 - \alpha_F} \approx 6{,}69
+\alpha_F = -\frac{I_C}{I_E} \approx 0{,}87, \qquad \beta_F = \frac{\alpha_F}{1 - \alpha_F} \approx 6{,}69
 \]
 
 \textbf{Interpretación física:} El valor reducido de la ganancia ($\beta_F \approx 6{,}7$ frente a $\beta_F > 100$ en transistores comerciales) se debe a que las tres regiones tienen idéntica conductividad. Al ser $\mu_n > \mu_p$, la base resulta más fuertemente impurificada que el emisor ($p_{b0} > n_{e0}$), lo que degrada la eficiencia de inyección del emisor ($\gamma \approx 0{,}87$).
@@ -1433,13 +1487,13 @@ En toda la base neutra la concentración de electrones minoritarios es inferior 
 
 Geométricamente, el defecto de concentración $n_{b0} - n_b(x)$ forma un triángulo rectángulo de base $W_B = x_3 - x_2$ y altura $n_{b0}$:
 \[
-Q_B = \int_{x_2}^{x_3} (-e)\bigl[n_b(x) - n_{b0}\bigr] A \, dx = \frac{1}{2} e n_{b0} (x_3 - x_2) A
+Q_B = \int_{x_2}^{x_3} (-e)\bigl[n_b(x) - n_{b0}\bigr] A \, dx = \frac{1}{2} e n_{b0} (x_3 - x_2) A = 5{,}02 \times 10^{-23}\,\text{C}
 \]
-
-Sustituyendo los valores numéricos:
-\[
-Q_B = \frac{1}{2} (1{,}60 \times 10^{-19}\,\text{C}) (31{,}36\,\text{cm}^{-3}) (5 \times 10^{-4}\,\text{cm}) (0{,}04\,\text{cm}^2) = 5{,}02 \times 10^{-23}\,\text{C}
-\]
+\begin{center}
+    \includegraphics[width=0.85\textwidth]{imagenes/Tema5/T5_P2_d.png}
+    \captionof{figure}{Defecto de electrones minoritarios en la base neutra ($V_{BE}\ll -V_t$, $V_{BC}=0$): el triángulo de base $W_B$ y altura $n_{b0}$ da una carga neta positiva $Q_B$.}
+    \label{fig:t5_p2_d}
+\end{center}
 \end{problema}
 
 \newpage
@@ -1447,15 +1501,18 @@ Q_B = \frac{1}{2} (1{,}60 \times 10^{-19}\,\text{C}) (31{,}36\,\text{cm}^{-3}) (
 % Problema 03: Transistor NPN en corte con colector en circuito abierto
 %===================
 \begin{problema}[Tensión base-colector en circuito abierto y carga almacenada en un transistor NPN]
-Considérese el mismo transistor bipolar NPN de Silicio del problema anterior, a temperatura $T = 300\,\text{K}$ ($k_B T / e \approx 0{,}0259\,\text{V}$), con conductividad $\sigma = 100\,\Omega^{-1}\text{cm}^{-1}$ en las tres regiones, $n_i = 6{,}6 \times 10^9\,\text{cm}^{-3}$, movilidades $\mu_n = 1500\,\text{cm}^2/\text{V}\cdot\text{s}$ y $\mu_p = 450\,\text{cm}^2/\text{V}\cdot\text{s}$, vidas medias de minoritarios $\tau_{pe} = \tau_{pc} = 1\,\mu\text{s}$ y $\tau_{nb} = 5\,\mu\text{s}$, sección transversal $A = 0{,}04\,\text{cm}^2$, anchura de base neutra $W_B = x_3 - x_2 = 5\,\mu\text{m}$ y regiones neutras de emisor y colector largas respecto a sus longitudes de difusión.
+Considérese el mismo transistor bipolar NPN de Silicio del problema anterior.
 
-En esta ocasión se aplica una tensión fuertemente inversa en la unión emisor-base ($V_{BE} < 0$ con $|V_{BE}| \gg k_B T/e$), pero se deja el terminal de colector en \textbf{circuito abierto} ($I_C = 0$).
-
-\begin{center}
-    \includegraphics[width=0.65\textwidth]{imagenes/Tema5/T5_P3_enunciado.png}
+\noindent
+\begin{minipage}[c]{0.5\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{imagenes/Tema5/T5_P3_enunciado.png}
     \label{fig:t5_p3_enunciado}
-\end{center}
-
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.48\textwidth}
+    Igualmente se aplica una tensión fuertemente inversa en la unión emisor-base ($V_{BE} \ll V_t$), pero en esta ocasión se deja el terminal de colector en \textbf{circuito abierto} ($I_C = 0$).
+\end{minipage}
 \begin{enumerate}[label=\alph*)]
     \item Indicar las concentraciones de portadores mayoritarios y minoritarios en equilibrio térmico, así como las longitudes de difusión en cada región.
     \item Obtener las expresiones generales de las distribuciones espaciales de portadores minoritarios en las tres regiones neutras en función de $V_{BC}$, y representarlas gráficamente una vez determinada la polarización de la unión base-colector.
@@ -1468,99 +1525,104 @@ En esta ocasión se aplica una tensión fuertemente inversa en la unión emisor-
 
 Dado que se trata del mismo dispositivo y temperatura que en el Problema 2, los parámetros de equilibrio y transporte en cada región son idénticos:
 \begin{itemize}
-    \item \textbf{Emisor y colector (tipo N):} $n_{e0} = n_{c0} = 4{,}17 \times 10^{17}\,\text{cm}^{-3}$, $p_{e0} = p_{c0} = 104{,}54\,\text{cm}^{-3}$, $D_{pe} = D_{pc} = 11{,}64\,\text{cm}^2/\text{s}$ y $L_{pe} = L_{pc} = 34{,}1\,\mu\text{m}$.
-    \item \textbf{Base (tipo P):} $p_{b0} = 1{,}39 \times 10^{18}\,\text{cm}^{-3}$, $n_{b0} = 31{,}36\,\text{cm}^{-3}$, $D_{nb} = 38{,}81\,\text{cm}^2/\text{s}$ y $L_{nb} = 139{,}3\,\mu\text{m}$.
+    \item \textbf{Emisor y colector (n):}
+    \begin{align*}
+        n_{e0} = n_{c0} = 4{,}17 \times 10^{17}\,\text{cm}^{-3},\qquad & p_{e0} = p_{c0} = 104{,}54\,\text{cm}^{-3},\\
+        D_{pe} = D_{pc} = 11{,}64\,\text{cm}^2/\text{s},\qquad & L_{pe} = L_{pc} = 34{,}1\,\mu\text{m}.
+    \end{align*}
+    \item \textbf{Base (p):}
+    \begin{align*}
+        p_{b0} = 1{,}39 \times 10^{18}\,\text{cm}^{-3},\qquad & n_{b0} = 31{,}36\,\text{cm}^{-3},\\
+        D_{nb} = 38{,}81\,\text{cm}^2/\text{s},\qquad & L_{nb} = 139{,}3\,\mu\text{m}
+    \end{align*}
 \end{itemize}
 
 \noindent\textbf{b) Distribuciones espaciales de portadores minoritarios}
 
-Al mantenerse la unión emisor-base fuertemente polarizada en inversa ($V_{BE} \ll -k_B T/e$), se cumple $\exp(e V_{BE}/k_B T) \approx 0$, por lo que se mantienen las condiciones de contorno en sus bordes:
+Al mantenerse la unión emisor-base fuertemente polarizada en inversa ($V_{BE} \ll -V_t$), se cumple $\exp(e V_{BE}/k_B T) \approx 0$, por lo que se mantienen las condiciones de contorno en sus bordes:
 \[
 p_e(x_1) = 0, \qquad n_b(x_2) = 0
 \]
 En cambio, como el colector está en circuito abierto ($I_C = 0$), la unión base-colector no está cortocircuitada y aparecerá en ella una tensión $V_{BC} \neq 0$, de modo que las concentraciones en sus fronteras vienen dadas por las relaciones de Shockley:
 \[
-n_b(x_3) = n_{b0} \exp\left(\frac{e V_{BC}}{k_B T}\right), \qquad p_c(x_4) = p_{c0} \exp\left(\frac{e V_{BC}}{k_B T}\right)
+n_b(x_3) = n_{b0} \exp\left(\frac{V_{BC}}{V_t}\right), \qquad p_c(x_4) = p_{c0} \exp\left(\frac{V_{BC}}{V_t}\right)
 \]
 
 Resolviendo la ecuación de continuidad estacionaria en cada región neutra (emisor y colector largos; base corta al cumplirse $W_B = 5\,\mu\text{m} \ll L_{nb} = 139{,}3\,\mu\text{m}$):
 \begin{enumerate}
-    \item \textbf{Emisor neutro ($x \le x_1$):}
+    \item \textbf{Emisor neutro ($x \le x_1$):} Igual al problema anterior
     \[
     p_e(x) = p_{e0} \left[1 - \exp\left(\frac{x - x_1}{L_{pe}}\right)\right]
     \]
-    \item \textbf{Base neutra ($x_2 \le x \le x_3$):}
+    \item \textbf{Base neutra ($x_2 \le x \le x_3$):} La expresión general es una relación lineal
     \[
-    n_b(x) = \frac{n_{b0} \exp\left(\dfrac{e V_{BC}}{k_B T}\right)}{x_3 - x_2}(x - x_2)
+    n_b(x) = Ax+B
     \]
-    \item \textbf{Colector neutro ($x \ge x_4$):}
+    Imponemos condiciones de contorno:
+    \begin{itemize}
+        \item En $x = x_2$: $n_b(x_2) = 0 = Ax_2+B \implies B = -Ax_2$.
+        \item En $x = x_3$: $n_b(x_3) = AW_B = n_{b0}\exp(\frac{V_{BC}}{V_t}) \implies A = \frac{n_{b0}{W_B}}\exp(\frac{V_{BC}}{V_t})$.
+    \end{itemize}
+    Solución final:
     \[
-    p_c(x) = p_{c0} + p_{c0} \left[\exp\left(\frac{e V_{BC}}{k_B T}\right) - 1\right] \exp\left(-\frac{x - x_4}{L_{pc}}\right)
+    n_b(x) = \frac{n_{b0}}{W_B}\exp\left(\dfrac{V_{BC}}{V_t}\right)(x - x_2)
+    \]
+    \item \textbf{Colector neutro ($x \ge x_4$):} La expresión general es una suma de exponenciales
+    \[
+    p_c(x) = p_{c0} + E\exp\left(\frac{x-x_4}{L_{pc}}\right) + F\exp\left(-\frac{x-x_4}{L_{pc}}\right)
+    \]
+    Imponemos condiciones de contorno:
+    \begin{itemize}
+        \item En el infinito no puede diverger: $\lim_{x \to +\infty} p_c(x) < 0 \implies E = 0$.
+        \item En $x = x_4$: $p_c(x_4) = F + p_{c0} = p_{c0} \exp\left(\frac{V_{BC}}{V_t}\right) \implies F = p_{c0} \left[\exp\left(\frac{V_{BC}}{V_t}\right)-1\right]$.
+    \end{itemize}
+    Solución final:
+    \[
+    p_c(x) = p_{c0} + p_{c0} \left[\exp\left(\frac{V_{BC}}{V_t}\right)-1\right]\exp\left(-\frac{x-x_4}{L_{pc}}\right)
     \]
 \end{enumerate}
 
 \begin{center}
-    \includegraphics[width=0.65\textwidth]{imagenes/Tema5/T5_P3_b.png}
-    \captionof{figure}{Perfiles estacionarios de concentración de portadores minoritarios en las tres regiones neutras bajo polarización $V_{BE} \ll -V_T$ y colector en circuito abierto ($I_C = 0$, con $V_{BC} < 0$). El área sombreada en la base representa el defecto de electrones respecto al equilibrio $n_{b0}$.}
+    \includegraphics[width=0.7\textwidth]{imagenes/Tema5/T5_P3_b.png}
+    \captionof{figure}{Perfiles estacionarios de concentración de portadores minoritarios en las tres regiones neutras bajo polarización $V_{BE} \ll -V_t$ y colector en circuito abierto ($I_C = 0$, con $V_{BC} < 0$).}
     \label{fig:t5_p3_b}
 \end{center}
 
 \noindent\textbf{c) Tensión $V_{BC}$ en circuito abierto y corriente de emisor $I_E$}
 
-Evaluamos las derivadas espaciales de los perfiles en los bordes de la unión base-colector ($x_3$ y $x_4$):
+Evaluamos las derivadas espaciales de los perfiles en los bordes de la unión base-colector:
 \[
-\left.\frac{dn_b}{dx}\right|_{x_3} = \frac{n_{b0}}{x_3 - x_2} \exp\left(\frac{e V_{BC}}{k_B T}\right), \qquad \left.\frac{dp_c}{dx}\right|_{x_4} = -\frac{p_{c0}}{L_{pc}} \left[\exp\left(\frac{e V_{BC}}{k_B T}\right) - 1\right]
+\left.\frac{dn_b}{dx}\right|_{x_3} = \frac{n_{b0}}{x_3 - x_2} \exp\left(\frac{V_{BC}}{V_t}\right), \qquad \left.\frac{dp_c}{dx}\right|_{x_4} = -\frac{p_{c0}}{L_{pc}} \left[\exp\left(\frac{V_{BC}}{V_t}\right) - 1\right]
 \]
 
 Sustituyendo ambas derivadas en la expresión de la corriente entrante por el colector e imponiendo la condición de circuito abierto ($I_C = 0$):
-\[
-I_C = A \left( -e D_{nb} \left.\frac{dn_b}{dx}\right|_{x_3} + e D_{pc} \left.\frac{dp_c}{dx}\right|_{x_4} \right) = 0
-\]
-\[
--e A \left\{ \frac{D_{nb} n_{b0}}{x_3 - x_2} \exp\left(\frac{e V_{BC}}{k_B T}\right) + \frac{D_{pc} p_{c0}}{L_{pc}} \left[\exp\left(\frac{e V_{BC}}{k_B T}\right) - 1\right] \right\} = 0
-\]
-
-Aplicando la relación de Einstein ($D_{n,p} = \frac{k_B T}{e}\mu_{n,p}$) y simplificando factores comunes:
-\[
-\frac{\mu_n n_{b0}}{x_3 - x_2} \exp\left(\frac{e V_{BC}}{k_B T}\right) + \frac{\mu_p p_{c0}}{L_{pc}} \left[\exp\left(\frac{e V_{BC}}{k_B T}\right) - 1\right] = 0
-\]
-
+\begin{align*}
+    I_C & = -A \bigl[J_n(x_3) + J_p(x_4)\bigr] = A \left( -e D_{nb} \left.\frac{dn_b}{dx}\right|_{x_3} + e D_{pc} \left.\frac{dp_c}{dx}\right|_{x_4} \right)\\
+    & = -e A \left\{ \frac{D_{nb} n_{b0}}{W_B} \exp\left(\frac{V_{BC}}{V_t}\right) + \frac{D_{pc} p_{c0}}{L_{pc}} \left[\exp\left(\frac{V_{BC}}{V_t}\right) - 1\right] \right\} = 0
+\end{align*}
 Despejando el término exponencial:
 \[
-\exp\left(\frac{e V_{BC}}{k_B T}\right) \left[ 1 + \frac{\mu_n n_{b0} L_{pc}}{\mu_p p_{c0} (x_3 - x_2)} \right] = 1 \implies \exp\left(\frac{e V_{BC}}{k_B T}\right) = \frac{1}{1 + \dfrac{\mu_n n_{b0} L_{pc}}{\mu_p p_{c0} (x_3 - x_2)}}
+\exp\left(\frac{V_{BC}}{V_t}\right) \left[ 1 + \frac{D_n n_{b0} L_{pc}}{D_p p_{c0}W_B} \right] = 1 \implies \exp\left(\frac{V_{BC}}{V_t}\right) = \frac{1}{1 + \dfrac{D_n n_{b0} L_{pc}}{D_p p_{c0}W_B}}
 \]
 
 Tomando logaritmos naturales se obtiene la expresión analítica de $V_{BC}$:
 \[
-V_{BC} = -\frac{k_B T}{e} \ln\left( 1 + \frac{\mu_n n_{b0} L_{pc}}{\mu_p p_{c0} (x_3 - x_2)} \right)
-\]
-
-Sustituyendo los valores numéricos del dispositivo:
-\[
-\frac{\mu_n n_{b0} L_{pc}}{\mu_p p_{c0} (x_3 - x_2)} = \frac{1500 \times 31{,}36 \times 34{,}1}{450 \times 104{,}54 \times 5} = 6{,}82
-\]
-\[
-\exp\left(\frac{e V_{BC}}{k_B T}\right) = \frac{1}{1 + 6{,}82} = 0{,}128 \implies V_{BC} = -0{,}0259 \ln(7{,}82) = -0{,}0532\,\text{V}
+V_{BC} = -V_t\ln\left( 1 + \frac{D_n n_{b0} L_{pc}}{D_p p_{c0}W_B} \right) = -0{,}0532\,\text{V}
 \]
 
 \textbf{Interpretación física:} El argumento del logaritmo es estrictamente mayor que la unidad, lo que garantiza que $V_{BC} < 0$ (unión base-colector ligeramente polarizada en inversa). Físicamente, la extracción de electrones de la base hacia el emisor tiende a generar una corriente de colector saliente ($I_C < 0$); al estar el colector abierto, la unión base-colector desarrolla espontáneamente una tensión inversa $V_{BC} = -53{,}2\,\text{mV}$ que reduce las concentraciones en sus bordes ($n_b(x_3) < n_{b0}$ y $p_c(x_4) < p_{c0}$) para compensar el flujo de electrones con una corriente de huecos en sentido opuesto.
 
-Por su parte, la corriente entrante por el terminal de emisor resulta:
+Por su parte, la corriente entrante por el terminal de emisor (coincide con el sentido positivo del eje x, así que no cambiamos el signo) resulta:
 \begin{align*}
-I_E & = A \left( \frac{e D_{pe} p_{e0}}{L_{pe}} + \frac{e D_{nb} n_{b0}}{x_3 - x_2} \exp\left(\frac{e V_{BC}}{k_B T}\right) \right) \\
-& = 0{,}04 \times \bigl(5{,}71 \times 10^{-14} + 4{,}98 \times 10^{-14}\bigr) = 4{,}28 \times 10^{-15}\,\text{A}
+    I_E & = A \bigl[J_p(x_1) + J_n(x_2)\bigr] = A \left( -e D_{pe} \left.\frac{dp_e}{dx}\right|_{x_1} + e D_{nb} \left.\frac{dn_b}{dx}\right|_{x_2} \right) \\
+    & = eA \left( \frac{D_{pe} p_{e0}}{L_{pe}} + \frac{D_{nb} n_{b0}}{W_B} \exp(\frac{V_{CB}}{V_t})\right) = 4{,}28 \times 10^{-15}\,\text{A}
 \end{align*}
 
 \noindent\textbf{d) Carga neta almacenada en la base neutra}
 
-En toda la base neutra la concentración de electrones es inferior al valor de equilibrio ($n_b(x) < n_{b0}$), por lo que existe un defecto de carga negativa que equivale a una carga neta almacenada \textbf{positiva}. Geométricamente, el número de electrones que faltan respecto al equilibrio corresponde al área de un rectángulo de base $(x_3 - x_2)$ y altura $n_{b0}$ menos el triángulo bajo la recta $n_b(x)$ de base $(x_3 - x_2)$ y altura $n_b(x_3) = n_{b0} \exp(e V_{BC}/k_B T)$:
+En toda la base neutra la concentración de electrones es inferior al valor de equilibrio ($n_b(x) < n_{b0}$), por lo que existe un defecto de carga negativa que equivale a una carga neta almacenada \textbf{positiva}. Geométricamente, el número de electrones que faltan respecto al equilibrio corresponde al área de un rectángulo de base $W_B$ y altura $n_{b0}$ menos el triángulo bajo la recta $n_b(x)$ de base $W_B$ y altura $n_b(x_3) = n_{b0} \exp(V_{BC}/V_t)$:
 \[
-Q_B = \int_{x_2}^{x_3} (-e)\bigl[n_b(x) - n_{b0}\bigr] A \, dx = e n_{b0} (x_3 - x_2) A \left[ 1 - \frac{1}{2}\exp\left(\frac{e V_{BC}}{k_B T}\right) \right]
-\]
-
-Sustituyendo los valores numéricos:
-\[
-Q_B = (1{,}60 \times 10^{-19}\,\text{C})(31{,}36\,\text{cm}^{-3})(5 \times 10^{-4}\,\text{cm})(0{,}04\,\text{cm}^2)\left(1 - \frac{0{,}128}{2}\right) = 9{,}39 \times 10^{-23}\,\text{C}
+Q_B = \int_{x_2}^{x_3} (-e)\bigl[n_b(x) - n_{b0}\bigr] A \, dx = e n_{b0} (x_3 - x_2) A \left[ 1 - \frac{1}{2}\exp\left(\frac{e V_{BC}}{k_B T}\right) \right] = 9{,}39 \times 10^{-23}\,\text{C}
 \]
 \end{problema}
 
@@ -1577,11 +1639,12 @@ I_C = \beta_F I_B + (\beta_F + 1) I_{CO} \left( e^{\frac{e V_{CB}}{k_B T}} - 1 \
 calcular $I_C$ y $V_{CE}$ en el circuito de la figura c (despreciando $V_{BE}$ frente a $V_{CC}$).
 
 \begin{center}
-    \includegraphics[width=0.85\textwidth]{imagenes/tema5/T5_P4_enunciado.png}
+    \includegraphics[width=\textwidth]{imagenes/tema5/T5_P4_enunciado.png}
     \captionof{figure}{Esquemas circuitales de caracterización (a, b) y circuito de aplicación en emisor común (c).}
     \label{fig:t5_p4_enunciado}
 \end{center}
-\tcblower
+\newpage
+
 \textbf{1. Determinación de $\beta_F$ a partir del Circuito a)}
 
 En el circuito a), la unión colector-base se encuentra en cortocircuito ($V_{CB} = \SI{0}{\V}$). Aplicando la Ley de Corrientes de Kirchhoff en el nodo central del transistor:
@@ -1599,14 +1662,14 @@ I_C = \beta_F I_B \implies \beta_F = \frac{I_C}{I_B} = \frac{\SI{-1.95}{\mA}}{\S
 \]
 
 \begin{center}
-    \includegraphics[width=0.55\textwidth]{imagenes/tema5/T5_P4_a_analisis.png}
+    \includegraphics[width=0.75\textwidth]{imagenes/tema5/T5_P4_a_analisis.png}
     \captionof{figure}{Sentido de corrientes y tensiones en la configuración con cortocircuito colector-base ($V_{CB} = 0$).}
     \label{fig:t5_p4_a_analisis}
 \end{center}
-
+\newpage
 \textbf{2. Determinación de $I_{CO}$ a partir del Circuito b)}
 
-En el circuito b), el terminal de emisor está abierto ($I_E = \SI{0}{\mA}$), por lo que $I_C + I_B = 0 \implies I_B = -I_C$. De la medida indicada en la figura, $I_C = \SI{-10}{\uA} = \SI{-0.01}{\mA}$, lo que implica $I_B = \SI{0.01}{\mA}$.
+En el circuito b), el terminal de emisor está abierto ($I_E = \SI{0}{\mA}$), por lo que $I_C + I_B = 0 \implies I_B = -I_C$. 
 
 La fuente externa aplica una tensión inversa $V_{CB} = -\SI{10}{\V}$. Dado que $|V_{CB}| \gg \frac{k_B T}{e} \approx \SI{0.026}{\V}$, el término exponencial es totalmente despreciable ($e^{\frac{e V_{CB}}{k_B T}} \to 0$):
 \[
@@ -1614,18 +1677,15 @@ I_C = \beta_F I_B - (\beta_F + 1) I_{CO}
 \]
 Sustituyendo los valores de $I_C$, $I_B$ y $\beta_F = 39$:
 \[
-\SI{-0.01}{\mA} = 39 \times (\SI{0.01}{\mA}) - (39 + 1) I_{CO}
-\]
-\[
-40 I_{CO} = \SI{0.39}{\mA} + \SI{0.01}{\mA} = \SI{0.40}{\mA} \implies I_{CO} = \SI{0.01}{\mA} = \SI{10}{\uA}
+\SI{-0.01}{\mA} = 39 \times (\SI{0.01}{\mA}) - (39 + 1) I_{CO} \implies I_{CO} = \SI{10}{\uA}
 \]
 
 \begin{center}
-    \includegraphics[width=0.55\textwidth]{imagenes/tema5/T5_P4_b_analisis.png}
+    \includegraphics[width=0.75\textwidth]{imagenes/tema5/T5_P4_b_analisis.png}
     \captionof{figure}{Condición de emisor en circuito abierto y deplesión inversa de la unión colectora.}
     \label{fig:t5_p4_b_analisis}
 \end{center}
-
+\newpage
 \textbf{3. Cálculo del punto de operación en el Circuito c)}
 
 En el circuito c), el transistor PNP está montado en configuración de emisor común con el emisor a masa ($V_E = \SI{0}{\V}$). Despreciando la caída $V_{BE}$ frente a la tensión de alimentación $V_{CC} = -\SI{10}{\V}$ ($V_B \approx \SI{0}{\V}$), la corriente de entrada por la base es:
@@ -1653,13 +1713,473 @@ V_{CE} = V_C - V_E = \SI{-8.04}{\V}
 \]
 
 \begin{center}
-    \includegraphics[width=0.55\textwidth]{imagenes/tema5/T5_P4_c_analisis.png}
+    \includegraphics[width=0.75\textwidth]{imagenes/tema5/T5_P4_c_analisis.png}
     \captionof{figure}{Distribución de corrientes y caída de tensión colector-emisor $V_{CE}$ en el punto de operación.}
     \label{fig:t5_p4_c_analisis}
 \end{center}
 
 \textbf{Verificación del estado de polarización:}
 La tensión colector-base resulta $V_{CB} = V_C - V_B = -\SI{8.04}{\V} - \SI{0}{\V} = -\SI{8.04}{\V} < 0$, lo que confirma que la unión colectora está fuertemente polarizada en inversa y el transistor opera efectivamente en la región activa directa.
+\end{problema}
+
+\newpage
+%===================
+% Problema 05: Transistor bipolar PNP epitaxial, modulación de base y polarización en circuito
+%===================
+\begin{problema}[Transistor bipolar PNP epitaxial, modulación de base y polarización en circuito]
+Para fabricar un transistor (ideal) se parte de un sustrato homogéneo de Silicio impurificado con Fósforo ($E_C - E_D = \SI{0.045}{\eV}$) cuyo nivel de Fermi está $\SI{0.3}{\eV}$ por debajo de la banda de conducción. La vida media de los huecos $\tau_p$ es de $\SI{1}{\us}$. La temperatura de trabajo será de $\SI{300}{\kelvin}$.
+
+\textbf{Datos:} $N_c = \SI{2.83e19}{\cm^{-3}}$, $N_v = \SI{1.10e19}{\cm^{-3}}$, $n_i = \SI{6.9e9}{\cm^{-3}}$, $\epsilon = \SI{1.05e-12}{\farad\per\cm}$, $\text{GAP} = \SI{1.12}{\eV}$, $\mu_n = \SI{1500}{\cm^2/\V\second}$, $\mu_p = \SI{450}{\cm^2/\V\second}$.
+
+\begin{enumerate}[label=\alph*)]
+    \item ¿Cuál es la densidad de impurezas de Fósforo que contiene la muestra? Si las impurezas fueran de Platino ($E_C - E_D = \SI{0.3}{\eV}$), ¿se necesitarían más o menos? Razone la respuesta.
+\end{enumerate}
+
+Por crecimiento epitaxial con Silicio impurificado con Boro, se hacen las uniones de emisor ($N_A = \SI{1e17}{\cm^{-3}}$) y de colector ($N_A = \SI{3e14}{\cm^{-3}}$). La separación entre las uniones es de $\SI{6}{\um}$ y la sección de la estructura de $\SI{1}{\mm^2}$. Se polariza el dispositivo en la zona activa, siendo la polarización colector-base de $\SI{-5}{\V}$.
+
+\begin{enumerate}[label=\alph*), resume]
+    \item ¿Cuál es la polarización de emisor necesaria para establecer un exceso de $\SI{1e13}{\cm^{-3}}$ huecos en el borde de la zona de carga espacial de la base en el lado de emisor?.
+    \item ¿Cuánto vale la corriente de huecos que atraviesa la base de emisor a colector en esas condiciones?
+\end{enumerate}
+
+Supondremos que esa corriente es la de colector (despreciamos la corriente de electrones en la unión) y que $\beta_F$ vale $100$.
+
+\begin{enumerate}[label=\alph*), resume]
+    \item Calcúlense $R_B$ y $R_C$ en el circuito de la figura si el transistor opera en las condiciones anteriores.
+\end{enumerate}
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{imagenes/tema5/T5_P5_enunciado.png}
+    \captionof{figure}{Circuito de polarización en emisor común del transistor bipolar PNP.}
+    \label{fig:t5_p5_enunciado}
+\end{center}
+
+\noindent\textbf{a) Densidad de impurezas de Fósforo y comparación con el Platino}
+
+La concentración de mayoritarios ($e^-$) en equilibrio térmico en la banda de conducción viene determinada por la posición del nivel de Fermi ($E_C - E_F = \SI{0.3}{\eV}$):
+\[
+n_0 = N_c \exp\left(-\frac{E_C - E_F}{k_B T}\right) = \SI{2.64e14}{\cm^{-3}}
+\]
+La concentración de minoritarios ($h^+$) en equilibrio viene dada por la ley de acción de masas:
+\[
+n_0p_0=n_i^2 \:\implies\: p_0 = \frac{n_i^2}{n_0} =  \SI{1.80e5}{\cm^{-3}} 
+\]
+Como la concentración de minoritarios es despreciable frente a la de mayoritarios ($p_0\ll n_0$), la condición de neutralidad eléctrica se reduce a:
+\[
+p+N_D^+ = n+\cancelto{0}{N_A^-}\:\implies\:n_0 \approx N_D^+
+\]
+
+Para el Fósforo ($E_C - E_D = \SI{0.045}{\eV}$), el nivel donor se sitúa en
+\[
+E_D - E_F = 0{,}3 - 0{,}045 = \SI{0.255}{\eV}\quad (\text{sobre nivel de Fermi})
+\]
+Dado que $E_D - E_F \gg k_B T$, la fracción de ionización de los donadores (con factor de degeneración de espín $g_D = 2$) es prácticamente la unidad:
+\[
+\frac{N_D^+}{N_D} = \frac{1}{1 + g_D \exp\left(\dfrac{E_F - E_D}{k_B T}\right)} \approx 0{,}9999 \approx 1
+\]
+Al existir \textbf{ionización total}, la densidad de impurezas de Fósforo necesaria es:
+\[
+N_D(\text{P}) \approx N_D^+ \approx n_0 = \SI{2.64e14}{\cm^{-3}}
+\]
+
+\paragraph{Comparación con el Platino ($E_C - E_D = \SI{0.3}{\eV}$)}
+Si se emplearan impurezas de Platino, \textbf{se necesitaría una densidad mayor de impurezas} para fijar el nivel de Fermi en $E_C - E_F = \SI{0.3}{\eV}$ (es decir, para obtener la misma concentración $n_0$).
+
+Físicamente, el Platino introduce un nivel donor profundo situado exactamente a la misma energía que el nivel de Fermi deseado ($E_D = E_F$). A temperatura ambiente la energía térmica es insuficiente para ionizar por completo un nivel tan alejado de la banda de conducción (\textbf{ionización parcial}), de modo que solo una fracción de los átomos de Platino cede su electrón:
+\[
+\frac{N_D^+}{N_D} = \frac{1}{1 + g_D \exp\left(\dfrac{E_F - E_D}{k_B T}\right)} = \frac{1}{1 + g_D e^0} = \frac{1}{1 + g_D}
+\]
+Con degeneración $g_D = 2$, únicamente un tercio ($33{,}3\%$) de los átomos de Platino se encuentran ionizados (o el $50\%$ si se toma $g_D = 1$). Como la neutralidad de carga sigue exigiendo $N_D^+ \approx n_0 = \SI{2.64e14}{\cm^{-3}}$, la concentración total de Platino requerida asciende a:
+\[
+N_D(\text{Pt}) = (1 + g_D) n_0 = \SI{7.92e14}{\cm^{-3}} \quad (\text{o } \SI{5.28e14}{\cm^{-3}} \text{ con } g_D = 1)
+\]
+
+\begin{center}
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5/T5_P5_a.png}
+\end{center}
+
+\noindent\textbf{b) Polarización de emisor $V_{EB}$ requerida}
+
+Tenemos un transistor bipolar \textbf{PNP} cuya concentración de minoritarios (huecos) en la base es $p_{b0}=\SI{1.80e5}{\cm^{-3}}$.
+
+Aplicando la relación de contorno de Shockley en el borde de la zona de carga espacial de la base junto al emisor ($x = x_2$), el exceso de huecos inyectados es:
+\[
+\delta p_b(x_1) = p_b(x_1) - p_{b0} = p_{b0} \left[ \exp\left(\frac{V_{EB}}{V_t}\right) - 1 \right]
+\]
+La tensión de polarización directa emisor-base $V_{EB}$ requerida para alcanzar un exceso $\delta p_b(x_2) = \SI{1e13}{\cm^{-3}}$ es:
+\[
+V_{EB} = V_t \ln(\frac{\delta p(x_2)}{p_{b0}}) = \SI{0.4619}{\V}
+\]
+\begin{center}
+    \includegraphics[width=0.75\textwidth]{imagenes/tema5/T5_P5_b.png}
+\end{center}
+
+\newpage
+\noindent\textbf{c) Corriente de huecos que atraviesa la base}
+
+Recordemos que en la \textbf{unión $\mathbf{PN}$} el potencial de contacto viene dado por la concentración de impurezas al lado $P$ ($N_A$) y al lado $N$ ($N_D$):
+\[
+V_{bi} = V_t\ln(\frac{N_AN_D}{n_i^2})
+\]
+La penetración de la z.c.e. hacia el interior del lado $N$ bajo la aproximación de vaciamiento total viene dada por:
+\[
+x_n=\sqrt{\frac{2\epsilon(V_{bi}-V_a)}{e}\frac{N_A}{N_D}\frac{1}{N_A+N_D}}
+\]
+donde $V_a$ es el potencial aplicado entre ambos lados de la unión (tomando como referencia el lado $P$).
+
+Evaluamos esta magnitud para las dos uniones $PN$ del transistor bipolar:
+\begin{itemize}
+    \item \textbf{Unión E-B ($N_{Ae} = \SI{1e17}{\cm^{-3}},\:N_{Db}=\SI{2.64e14}{\cm^{-3}},\:V_{EB} = \SI{0.462}{\V}$):}
+    \[
+    V_{bi,E} = V_t \ln\left(\frac{N_{Ae} N_{Db}}{n_i^2}\right) = \SI{0.700}{\V}
+    \]
+    Al ser $N_{Ae}\gg N_{Db}$ (unión asimétrica $P^+N$), la zona de agotamiento penetra casi íntegramente en la base:
+    \[
+    x_{nE} = \sqrt{\frac{2 \epsilon}{e}(V_{bi,E} - V_{EB})\frac{N_{Ae}}{N_{Db}}\frac{1}{N_{Ae}+N_{Db}}} = \SI{1.09}{\um}
+    \]
+    \item \textbf{Unión C-B ($N_{Ac} = \SI{3e14}{\cm^{-3}},\:V_{CB} = \SI{-5}{\V}$):}
+    \[
+    V_{bi,C} = V_t\ln\left(\frac{N_{Ac} N_{Db}}{n_i^2}\right) = \SI{0.550}{\V}
+    \]
+    Como los dopados de colector ($N_{Ac} = \SI{3e14}{\cm^{-3}}$) y base ($N_{Db} = \SI{2.64e14}{\cm^{-3}}$) son comparables, debe emplearse la expresión exacta de unión abrupta bilateral:
+    \[
+    x_{nC} = \sqrt{\frac{2 \epsilon}{e}(V_{bi,E} - V_{CB})\frac{N_{Ac}}{N_{Db}}\frac{1}{N_{Ac}+N_{Db}}} = \SI{3.88}{\um}
+    \]
+\end{itemize}
+
+Restando ambas penetraciones a la separación metalúrgica $L = \SI{6}{\um}$, la anchura efectiva de la base neutra resulta:
+\[
+W = L - x_{nE} - x_{nC} = \SI{1.08}{\um}
+\]
+
+Comprobamos la condición de base corta calculando la longitud de difusión de los huecos en la base:
+\[
+L_{pb} = \sqrt{D_p \tau_p} = \sqrt{V_t\mu_p\tau_p}=\SI{34.1}{\um}\gg W \:\checkmark
+\]
+En una región suficientemente corta, podemos aproximar el perfil de minoritarios por una recta; es decir, la concentración de huecos en la base sigue una relación lineal en la zona neutra de la base ($x_2\leq x\leq x_3$, de anchura $x_3-x_2=W$) de la forma:
+\[
+p_b(x) = p_b(x_2) + \frac{p_b(x_3)-p_b(x_2)}{x_3-x_2}(x-x_2)
+\]
+Los valores de la concentración de minoritarios en la frontera de la zona neutra vienen fijados por las condiciones de contorno de Shockley:
+\[
+p_b(x_2) = p_{b0}\exp(\frac{V_{EB}}{V_t}) = \SI{1e13}{\cm^{-3}},\qquad p_b(x_3) = p_{b0}\exp(\frac{V_{CB}}{V_t})\approx0
+\]
+Por lo tanto, la concentración de huecos en la base neutra ($x_2\leq x\leq x_3$) es
+\[
+p_b(x) = 10^{13} - 9.3\times10^{12}(x-x_2)\quad(\text{en }\mathrm{cm}^{-3}\text{, con }x\text{ en }\mathrm{\mu m})
+\]
+de la cual realmente solo necesitamos conocer su gradiente
+\[
+\frac{dp_b}{dx}=-\frac{p_{b0}}{W}\exp(\frac{V_{EB}}{V_t}) = \SI{-9.3e16}{cm^{-4}}
+\]
+Con una sección transversal $A =\SI{1e-2}{\cm^2}$, la corriente de huecos que atraviesa la base de emisor a colector resulta:
+\[
+I_p = -e A D_p \frac{dp_b}{dx} = \SI{1.74}{\mA}
+\]
+\begin{center}
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5/T5_P5_c.png}
+\end{center}
+
+\newpage
+\noindent\textbf{d) Cálculo de las resistencias $R_B$ y $R_C$ del circuito}
+
+\begin{center}
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5/T5_P5_d.png}
+\end{center}
+
+Adoptando el criterio habitual de corrientes entrantes al transistor, los huecos salen por el terminal de colector hacia la fuente negativa $V_{CC} = \SI{-10}{\V}$, por lo que:
+\[
+I_C = -I_p = \SI{-1.73}{\mA}
+\]
+Dado que el transistor es ideal ($I_{CO} = 0$) y opera en activa directa con $\beta_F = 100$, la corriente de base es:
+\[
+I_B = \frac{I_C}{\beta_F} = \frac{\SI{-1.73}{\mA}}{100} = \SI{-0.0173}{\mA} = \SI{-17.3}{\uA}
+\]
+Consideramos dos mallas entre el potencial $V_{CC}=\SI{-10}{\volt}$ y el emisor conectado a tierra, $V_{E}=\SI{0}{\volt}$:
+\begin{itemize}
+    \item Emisor-Base ($V_{BE}=-V_{EB}=-0.462$):
+    \[
+    V_{CC} = I_BR_B + V_{BE} \:\implies\: R_B=\frac{V_{CC}-V_{BE}}{I_B}\approx \SI{551}{\kilo\ohm}
+    \]
+    \item Emisor-Colector ($V_{CE}=C_{CB}-V_{BE}=\SI{-5.462}{\V}$):
+    \[
+    V_{CC} = I_CR_C + V_{CE} \:\implies\: R_C=\frac{V_{CC}-V_{CE}}{I_C}\approx \SI{2.62}{\kilo\ohm}
+    \]
+\end{itemize}
+\end{problema}
+
+\newpage
+%===================
+% Problema 06: Punto de operación gráfico y ganancia estática en un BJT NPN
+%===================
+\begin{problema}[Punto de operación gráfico y ganancia estática en un BJT NPN]
+Conociendo las características estáticas del transistor del circuito de la figura, encontrar el punto de operación estacionario del transistor y determinar su ganancia directa en corriente $\beta_F$. Suponer que en la región activa $V_{BE} = \SI{0.5}{\V}$.
+
+\begin{center}
+    \includegraphics[width=0.75\textwidth]{imagenes/tema5/T5_P6_enunciado.png}
+    \captionof{figure}{Características estáticas de salida del transistor NPN y circuito de polarización en emisor común.}
+    \label{fig:t5_p6_enunciado}
+\end{center}
+\tcblower
+\noindent\textbf{1. Determinación de la corriente de base ($I_B$)}
+
+Suponemos inicialmente que el transistor opera en la \textbf{región activa directa}, por lo que la tensión base-emisor queda fijada en $V_{BE} = \SI{0.5}{\V}$. Planteando la ecuación de la malla de entrada entre la fuente de alimentación $V_{CC} = \SI{10}{\V}$ y el emisor conectado a masa ($V_E = \SI{0}{\V}$):
+\[
+V_{CC} = I_B R_1 + V_{BE} \:\implies\: I_B = \frac{V_{CC} - V_{BE}}{R_1} = \frac{\SI{10}{\V} - \SI{0.5}{\V}}{\SI{475e3}{\ohm}} = \SI{20}{\uA}
+\]
+Este valor de $I_{BQ} = \SI{20}{\uA}$ selecciona la curva característica de salida sobre la que se sitúa el punto de trabajo del dispositivo.
+
+\noindent\textbf{2. Recta de carga estática y punto de operación estacionario ($Q$)}
+
+Aplicando la ley de tensiones de Kirchhoff en la malla de salida (colector-emisor), obtenemos la ecuación de la recta de carga estática:
+\[
+V_{CC} = I_C R_C + V_{CE} \:\implies\: I_C = \frac{V_{CC} - V_{CE}}{R_C}
+\]
+Sustituyendo los valores del circuito ($V_{CC} = \SI{10}{\V}$ y $R_C = \SI{1}{\kilo\ohm}$), la recta de carga se expresa como:
+\[
+I_C = 10 - V_{CE} \quad (\text{con } I_C \text{ en }\mathrm{mA}\text{ y }V_{CE}\text{ en }\mathrm{V})
+\]
+
+Para representarla sobre el plano $I_C - V_{CE}$, evaluamos sus puntos de corte con ambos ejes coordenados:
+\begin{itemize}
+    \item \textbf{Corte con el eje vertical ($V_{CE} = \SI{0}{\V}$):}
+    \[
+    I_{C,\text{máx}} = \frac{V_{CC}}{R_C} = \frac{\SI{10}{\V}}{\SI{1}{\kilo\ohm}} = \SI{10}{\mA}
+    \]
+    \item \textbf{Corte con el eje horizontal ($I_C = \SI{0}{\mA}$):}
+    \[
+    V_{CE,\text{corte}} = V_{CC} = \SI{10}{\V}
+    \]
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{imagenes/tema5/T5_P6_solucion.png}
+    \captionof{figure}{Determinación gráfica del punto de operación estacionario $Q$ mediante la intersección de la recta de carga estática con la curva $I_B = \SI{20}{\uA}$.}
+    \label{fig:t5_p6_solucion}
+\end{center}
+
+La intersección de la recta de carga con la característica correspondiente a $I_B = \SI{20}{\uA}$ determina gráficamente el punto de operación estacionario $Q$:
+\[
+V_{CEQ} \approx \SI{6.6}{\V}, \qquad I_{CQ} \approx \SI{3.4}{\mA}
+\]
+(Se comprueba analíticamente que ambos valores satisfacen la ecuación de la recta de carga: $V_{CEQ} = V_{CC} - I_{CQ} R_C = \SI{10}{\V} - (\SI{3.4}{\mA} \times \SI{1}{\kilo\ohm}) = \SI{6.6}{\V}$).
+
+\paragraph{Verificación de la región de operación}
+La tensión colector-base en el punto de trabajo es:
+\[
+V_{CB} = V_{CEQ} - V_{BE} = \SI{6.6}{\V} - \SI{0.5}{\V} = \SI{6.1}{\V} > 0
+\]
+Al estar la unión base-emisor polarizada en directa ($V_{BE} = \SI{0.5}{\V} > 0$) y la unión colector-base polarizada en inversa ($V_{CB} = \SI{6.1}{\V} > 0$), se confirma la hipótesis inicial y el transistor opera en la \textbf{región activa directa}.
+
+\noindent\textbf{3. Cálculo de la ganancia directa en corriente ($\beta_F$)}
+
+En la región activa directa (despreciando la corriente inversa de fuga $I_{CO}$), la ganancia estática directa en corriente en emisor común en el punto de operación viene dada por el cociente entre la corriente continua de colector y la corriente continua de base:
+\[
+\beta_F = \frac{I_{CQ}}{I_{BQ}} = \frac{\SI{3.4}{\mA}}{\SI{20}{\uA}} = 170
+\]
+\textit{Nota:} Debido a la ligera pendiente positiva de las curvas de salida en activa (efecto Early o modulación del ancho de base), la ganancia estática aumenta levemente con $V_{CE}$ respecto a su valor extrapolado en el origen ($\beta_{F0} \approx \SI{3.3}{\mA} / \SI{20}{\uA} = 165$), situándose en $\beta_F \approx 170$ en el punto de operación $V_{CEQ} = \SI{6.6}{\V}$.
+\end{problema}
+
+\newpage
+%===================
+% Problema 07: Punto de operación en continua de un BJT NPN con resistencia de emisor
+%===================
+\begin{problema}[Punto de operación en continua de un BJT NPN con resistencia de emisor]
+Si el transistor del circuito de la figura tiene una ganancia $\beta_F = 150$ y la tensión base-emisor es $V_{BE} = \SI{0.5}{\V}$ cuando está conduciendo, encontrar en dicho circuito los valores de $V_{CE}$, $I_C$ e $I_B$.
+
+\begin{center}
+    \includegraphics[width=0.45\textwidth]{imagenes/tema5/T5_P7_enunciado.png}
+    \captionof{figure}{Circuito de polarización en emisor común con resistencia de emisor $R_E$.}
+    \label{fig:t5_p7_enunciado}
+\end{center}
+\tcblower
+\noindent\textbf{1. Hipótesis de región de operación y ecuaciones del transistor}
+
+Suponemos inicialmente que el transistor bipolar NPN opera en la \textbf{región activa directa}, en la cual la unión base-emisor está polarizada en directa ($V_{BE} = \SI{0.5}{\V}$) y la unión colector-base está polarizada en inversa ($V_{CB} > 0$, es decir, $V_{CE} > V_{BE}$).
+
+Adoptando el criterio habitual de corrientes positivas entrantes al dispositivo, la ley de corrientes de Kirchhoff en el transistor establece:
+\[
+I_E + I_B + I_C = 0 \:\implies\: I_E = -(I_B + I_C)
+\]
+Despreciando la corriente inversa de fuga ($I_{CO} \approx 0$), en activa directa se cumple $I_C = \beta_F I_B$, por lo que la corriente que sale por el terminal de emisor hacia masa a través de $R_E$ vale:
+\[
+-I_E = I_B + I_C = (\beta_F + 1) I_B
+\]
+
+\noindent\textbf{2. Cálculo de las corrientes $I_B$ e $I_C$}
+
+Planteamos la ecuación de la malla de entrada entre la alimentación $V_{CC} = \SI{10}{\V}$ y masa, pasando por $R_1$, la unión base-emisor y $R_E$:
+\[
+V_{CC} = I_B R_1 + V_{BE} + (-I_E) R_E = I_B \bigl[R_1 + (\beta_F + 1) R_E\bigr] + V_{BE}
+\]
+
+Despejando la corriente de base $I_B$ y sustituyendo los valores del circuito ($R_1 = \SI{475}{\kilo\ohm}$, $R_E = \SI{500}{\ohm}$ y $\beta_F = 150$):
+\[
+I_B = \frac{V_{CC} - V_{BE}}{R_1 + (\beta_F + 1) R_E} = \frac{\SI{10}{\V} - \SI{0.5}{\V}}{\SI{475e3}{\ohm} + 151 \times \SI{500}{\ohm}} = \SI{17.26}{\uA}
+\]
+
+Conocida $I_B$, la corriente entrante por el colector resulta:
+\[
+I_C = \beta_F I_B = 150 \times (\SI{17.26}{\uA}) = \SI{2.59}{\mA}
+\]
+y la corriente saliente por el emisor es $-I_E = I_B + I_C = \SI{2.61}{\mA}$.
+
+\noindent\textbf{3. Cálculo de la tensión $V_{CE}$ y verificación de la región activa}
+
+Planteamos la ecuación de la malla de salida entre $V_{CC} = \SI{10}{\V}$ y masa a través de $R_C$, el transistor y $R_E$:
+\[
+V_{CC} = I_C R_C + V_{CE} + (-I_E) R_E
+\]
+
+Despejando la caída de tensión colector-emisor $V_{CE}$:
+\[
+V_{CE} = V_{CC} - I_C R_C - (-I_E) R_E = \SI{10}{\V} - (\SI{2.59}{\mA} \times \SI{2500}{\ohm}) - (\SI{2.61}{\mA} \times \SI{500}{\ohm}) = \SI{2.23}{\V}
+\]
+
+\paragraph{Comprobación de la hipótesis inicial}
+Evaluamos la tensión colector-base en el punto de operación obtenido:
+\[
+V_{CB} = V_{CE} - V_{BE} = \SI{2.23}{\V} - \SI{0.5}{\V} = \SI{1.73}{\V} > 0
+\]
+Al verificarse que la unión base-emisor conduce en directa ($V_{BE} = \SI{0.5}{\V} > 0$) y la unión colector-base está polarizada en inversa ($V_{CB} = \SI{1.73}{\V} > 0$), la hipótesis es consistente y se confirma que el transistor trabaja en la \textbf{región activa directa}.
+\end{problema}
+
+\newpage
+%===================
+% Problema 08: Polarización por divisor de tensión y resistencia de emisor en BJT NPN
+%===================
+\begin{problema}[Polarización por divisor de tensión y resistencia de emisor en BJT NPN]
+En el circuito de la figura adjunta, determinar $I_C$ y $V_{CE}$ si el transistor tiene una ganancia directa en corriente $\beta_F = 150$ y si en la región activa la tensión de la unión base-emisor del transistor es $V_{BE} = \SI{0.5}{\V}$.
+
+\begin{center}
+    \includegraphics[width=0.45\textwidth]{imagenes/tema5/T5_P8_enunciado.png}
+    \captionof{figure}{Circuito de polarización mediante divisor de tensión en base y resistencia de emisor $R_E$.}
+    \label{fig:t5_p8_enunciado}
+\end{center}
+\tcblower
+\noindent\textbf{1. Equivalente de Thévenin del circuito de base}
+
+Para simplificar el análisis de la malla de entrada, sustituimos el divisor resistivo formado por $R_1$ y $R_2$ por su equivalente de Thévenin visto desde el terminal de base:
+\[
+V_{\text{TH}} = V_{CC}\frac{R_2}{R_1 + R_2} = \SI{12}{\V} \times \frac{\SI{11}{\kilo\ohm}}{\SI{110}{\kilo\ohm} + \SI{11}{\kilo\ohm}} = \frac{12}{11}\,\text{V} \approx \SI{1.091}{\V}
+\]
+\[
+R_{\text{TH}} = R_1 \parallel R_2 = \frac{R_1 R_2}{R_1 + R_2} = \frac{\SI{110}{\kilo\ohm} \times \SI{11}{\kilo\ohm}}{\SI{110}{\kilo\ohm} + \SI{11}{\kilo\ohm}} = \SI{10}{\kilo\ohm}
+\]
+
+\begin{center}
+    \includegraphics[width=0.52\textwidth]{imagenes/tema5/T5_P8_solucion.png}
+    \captionof{figure}{Circuito equivalente con el divisor de base reducido a su equivalente de Thévenin.}
+    \label{fig:t5_p8_solucion}
+\end{center}
+
+\noindent\textbf{2. Hipótesis de región activa y cálculo de $I_C$}
+
+Suponemos inicialmente que el transistor bipolar NPN opera en la \textbf{región activa directa}, donde $V_{BE} = \SI{0.5}{\V}$ y la unión colector-base está polarizada en inversa ($V_{CB} > 0$, es decir, $V_{CE} > V_{BE}$).
+
+Con el criterio habitual de corrientes entrantes al dispositivo ($I_E + I_B + I_C = 0$) y despreciando la corriente inversa de fuga ($I_{CO} \approx 0$), se cumple $I_C = \beta_F I_B$, por lo que la corriente saliente por el emisor hacia masa vale:
+\[
+-I_E = I_B + I_C = (\beta_F + 1) I_B
+\]
+
+Planteamos la ecuación de la malla de entrada ($V_{\text{TH}} \to R_{\text{TH}} \to B \to E \to R_E \to \text{masa}$):
+\[
+V_{\text{TH}} = I_B R_{\text{TH}} + V_{BE} + (-I_E) R_E = I_B \bigl[R_{\text{TH}} + (\beta_F + 1) R_E\bigr] + V_{BE}
+\]
+
+Despejando la corriente de base $I_B$ con $\beta_F = 150$, $R_{\text{TH}} = \SI{10}{\kilo\ohm}$ y $R_E = \SI{1.2}{\kilo\ohm}$:
+\[
+I_B = \frac{V_{\text{TH}} - V_{BE}}{R_{\text{TH}} + (\beta_F + 1) R_E} = \frac{\SI{1.091}{\V} - \SI{0.5}{\V}}{\SI{10}{\kilo\ohm} + 151 \times \SI{1.2}{\kilo\ohm}} = \SI{3.09}{\uA}
+\]
+
+A partir de $I_B$, obtenemos las corrientes de colector y de emisor:
+\[
+I_C = \beta_F I_B = 150 \times (\SI{3.09}{\uA}) = \SI{0.464}{\mA}
+\]
+\[
+-I_E = I_B + I_C = \SI{0.467}{\mA}
+\]
+
+\noindent\textbf{3. Cálculo de $V_{CE}$ y verificación de la región de operación}
+
+Planteamos la ecuación de la malla de salida entre la alimentación $V_{CC} = \SI{12}{\V}$ y masa ($V_{CC} \to R_C \to C \to E \to R_E \to \text{masa}$):
+\[
+V_{CC} = I_C R_C + V_{CE} + (-I_E) R_E
+\]
+
+Despejando la tensión colector-emisor $V_{CE}$:
+\[
+V_{CE} = V_{CC} - I_C R_C - (-I_E) R_E = \SI{12}{\V} - (\SI{0.464}{\mA} \times \SI{1.8}{\kilo\ohm}) - (\SI{0.467}{\mA} \times \SI{1.2}{\kilo\ohm}) = \SI{10.61}{\V}
+\]
+
+\paragraph{Comprobación de la hipótesis inicial}
+Evaluamos la tensión colector-base en el punto de operación obtenido:
+\[
+V_{CB} = V_{CE} - V_{BE} = \SI{10.61}{\V} - \SI{0.5}{\V} = \SI{10.11}{\V} > 0 \:\checkmark
+\]
+Al cumplirse simultáneamente que la unión base-emisor está polarizada en directa ($V_{BE} = \SI{0.5}{\V} > 0$) y la unión colector-base en inversa ($V_{CB} = \SI{10.11}{\V} > 0$), la hipótesis es válida y se confirma que el transistor trabaja en la \textbf{región activa directa}.
+
+\newpage
+\subsubsection{Método directo}
+\noindent\textbf{1. Planteamiento de las ecuaciones de nodos y mallas}
+
+Suponemos inicialmente que el transistor bipolar NPN opera en la \textbf{región activa directa}, donde $V_{BE} = \SI{0.5}{\V}$ y la unión colector-base está polarizada en inversa ($V_{CB} > 0$, es decir, $V_{CE} > V_{BE}$).
+
+Adoptando el criterio habitual de corrientes entrantes al dispositivo ($I_E + I_B + I_C = 0$) y despreciando la corriente inversa de fuga ($I_{CO} \approx 0$), se cumple $I_C = \beta_F I_B$, por lo que la corriente saliente por el emisor hacia masa vale:
+\[
+-I_E = I_B + I_C = (\beta_F + 1) I_B
+\]
+
+Denotamos por $I_1$ la corriente que desciende desde $V_{CC}$ a través de $R_1$ hacia el nodo de base $B$, y por $I_2$ la corriente que circula desde dicho nodo $B$ hacia masa a través de $R_2$. Planteamos las leyes de Kirchhoff directamente sobre el circuito original:
+\begin{itemize}
+    \item \textbf{Ecuación de nodos (LCK en el nodo de base $B$):}
+    \[
+    I_1 = I_2 + I_B
+    \]
+    \item \textbf{Malla izquierda ($V_{CC} \to R_1 \to R_2 \to \text{masa}$):}
+    \[
+    V_{CC} = I_1 R_1 + I_2 R_2 \:\implies\: I_1 = \frac{V_{CC} - V_B}{R_1}, \qquad I_2 = \frac{V_B}{R_2}
+    \]
+    donde $V_B = I_2 R_2$ es la tensión del nodo de base respecto a masa.
+    \item \textbf{Malla de control base-emisor ($B \to E \to R_E \to \text{masa}$):}
+    \[
+    V_B = V_{BE} + (-I_E) R_E = V_{BE} + (\beta_F + 1) I_B R_E \:\implies\: I_B = \frac{V_B - V_{BE}}{(\beta_F + 1) R_E}
+    \]
+\end{itemize}
+
+\noindent\textbf{2. Resolución del sistema y cálculo de $I_C$}
+
+Sustituimos las expresiones de $I_1$, $I_2$ e $I_B$ en función de la tensión nodal $V_B$ dentro de la ecuación de nodos en $B$:
+\[
+\frac{V_{CC} - V_B}{R_1} = \frac{V_B}{R_2} + \frac{V_B - V_{BE}}{(\beta_F + 1) R_E}
+\]
+
+Agrupamos los términos que multiplican a la incógnita $V_B$:
+\[
+V_B \left[ \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{(\beta_F + 1) R_E} \right] = \frac{V_{CC}}{R_1} + \frac{V_{BE}}{(\beta_F + 1) R_E}
+\]
+
+Sustituyendo los valores del circuito ($V_{CC} = \SI{12}{\V}$, $V_{BE} = \SI{0.5}{\V}$, $R_1 = \SI{110}{\kilo\ohm}$, $R_2 = \SI{11}{\kilo\ohm}$, $R_E = \SI{1.2}{\kilo\ohm}$ y $\beta_F = 150$):
+\[
+V_B \left( \frac{1}{\SI{110}{\kilo\ohm}} + \frac{1}{\SI{11}{\kilo\ohm}} + \frac{1}{151 \times \SI{1.2}{\kilo\ohm}} \right) = \frac{\SI{12}{\V}}{\SI{110}{\kilo\ohm}} + \frac{\SI{0.5}{\V}}{151 \times \SI{1.2}{\kilo\ohm}}
+\]
+\[
+V_B (\SI{0.1055}{\milli\siemens}) = \SI{0.1118}{\mA} \:\implies\: V_B = \SI{1.060}{\V}
+\]
+
+Conocida la tensión nodal $V_B$, obtenemos directamente las corrientes del divisor y las del transistor:
+\[
+I_1 = \frac{V_{CC} - V_B}{R_1} = \frac{\SI{12}{\V} - \SI{1.060}{\V}}{\SI{110}{\kilo\ohm}} = \SI{99.45}{\uA}, \qquad I_2 = \frac{V_B}{R_2} = \frac{\SI{1.060}{\V}}{\SI{11}{\kilo\ohm}} = \SI{96.36}{\uA}
+\]
+\[
+I_B = I_1 - I_2 = \SI{99.45}{\uA} - \SI{96.36}{\uA} = \SI{3.09}{\uA}
+\]
+\[
+I_C = \beta_F I_B = 150 \times (\SI{3.09}{\uA}) = \SI{0.464}{\mA}
+\]
+\[
+-I_E = I_B + I_C = \SI{0.467}{\mA}
+\]
 \end{problema}
 
 \newpage
@@ -1672,7 +2192,7 @@ La tensión colector-base resulta $V_{CB} = V_C - V_B = -\SI{8.04}{\V} - \SI{0}{
 %===================
 % Problema 01: Transistor bipolar NPN asimétrico, modulación de base y punch-through
 %===================
-\begin{problema}[Transistor bipolar NPN asimétrico en activa, modulación de base y perforación]
+\begin{problemaad}[Transistor bipolar NPN asimétrico en activa, modulación de base y perforación]
 Sobre una oblea de Silicio se fabrica un transistor bipolar NPN mediante perfiles abruptos de dopado con concentraciones uniformes $N_{De} = 5 \times 10^{19}\,\text{cm}^{-3}$ en el emisor, $N_{Ab} = 2 \times 10^{16}\,\text{cm}^{-3}$ en la base y $N_{Dc} = 5 \times 10^{15}\,\text{cm}^{-3}$ en el colector. La anchura metalúrgica de la base es $L = 0{,}8\,\mu\text{m}$. A la temperatura de operación $T = 300\,\text{K}$ ($k_B T / e \approx 0{,}0259\,\text{V}$), la vida media de los electrones minoritarios en la base es $\tau_{nb} = 0{,}2\,\mu\text{s}$, mientras que la vida media de los huecos minoritarios en emisor y colector es $\tau_{pe} = \tau_{pc} = 1\,\mu\text{s}$. Las movilidades de electrones y huecos son $\mu_n = 1500\,\text{cm}^2/\text{V}\cdot\text{s}$ y $\mu_p = 450\,\text{cm}^2/\text{V}\cdot\text{s}$, respectivamente.
 
 \textbf{Datos:} $n_i = 6{,}6 \times 10^9\,\text{cm}^{-3}$, $\epsilon = 1{,}05 \times 10^{-12}\,\text{F/cm}$, $e = 1{,}60 \times 10^{-19}\,\text{C}$.
@@ -1681,7 +2201,8 @@ Sobre una oblea de Silicio se fabrica un transistor bipolar NPN mediante perfile
     \item Obtener la expresión de la anchura efectiva de la base neutra $W(V_{BE}, V_{CB})$ en función de las tensiones aplicadas, justificando qué aproximación puede emplearse en cada unión. Evaluar $W$ en un punto de operación en región activa directa con $V_{BE} = 0{,}65\,\text{V}$ y $V_{CB} = 5\,\text{V}$, y determinar la tensión inversa $V_{CB}$ que provoca la perforación (\textit{punch-through}) manteniendo $V_{BE} = 0{,}65\,\text{V}$.
     \item Calcular en dicho punto de operación ($V_{BE} = 0{,}65\,\text{V}$, $V_{CB} = 5\,\text{V}$) la eficiencia de inyección del emisor $\gamma_E$, el factor de transporte en la base $\alpha_T$, y las ganancias ideales de corriente $\alpha_F$ y $\beta_F$. Discutir el efecto de la polarización del colector sobre $\beta_F$ (efecto Early) y las limitaciones físicas del modelo ideal en este dispositivo.
 \end{enumerate}
-\tcblower
+\end{problemaad}
+\begin{solucionad}
 \textbf{Parámetros y magnitudes características de las regiones}
 
 Mediante la relación de Einstein a $T = 300\,\text{K}$ ($V_T = k_B T / e \approx \SI{0.0259}{\V}$), las constantes de difusión valen:
@@ -1805,13 +2326,13 @@ La ganancia en base común $\alpha_F$ y en emisor común $\beta_F$ resultan:
 \end{enumerate}
 
 
-\end{problema}
+\end{solucionad}
 
 \newpage
 %===================
 % Problema 02: Transistor PNP de Germanio en activa directa con emisor corto
 %===================
-\begin{problema}[Transistor PNP de Germanio en activa directa con emisor corto]
+\begin{problemaad}[Transistor PNP de Germanio en activa directa con emisor corto]
 Se dispone de un transistor bipolar PNP de Germanio a temperatura ambiente $T = 300\,\text{K}$ ($k_B T / e \approx 0{,}0259\,\text{V}$), con sección transversal uniforme $A = 0{,}01\,\text{cm}^2$. Las resistividades de sus regiones neutras son $\rho_E = 0{,}01\,\Omega\cdot\text{cm}$ en el emisor y $\rho_B = \rho_C = 0{,}20\,\Omega\cdot\text{cm}$ en la base y el colector. Los parámetros del Germanio a $300\,\text{K}$ son:
 \[
 n_i = 2{,}4 \times 10^{13}\,\text{cm}^{-3}, \qquad \mu_n = 3900\,\text{cm}^2/\text{V}\cdot\text{s}, \qquad \mu_p = 1900\,\text{cm}^2/\text{V}\cdot\text{s}
@@ -1826,7 +2347,8 @@ El dispositivo se polariza en región activa directa aplicando $V_{EB} = 0{,}20\
     \item Determinar las corrientes de emisor ($I_E$), colector ($I_C$) y base ($I_B$) con el criterio habitual de corrientes entrantes al transistor, así como las ganancias de corriente $\alpha_F$ y $\beta_F$.
     \item Calcular la carga neta de portadores minoritarios en exceso almacenada en la base neutra ($Q_B$) y el tiempo de tránsito directo en la base ($\tau_F = Q_B / |I_{Cp}|$).
 \end{enumerate}
-\tcblower
+\end{problemaad}
+\begin{solucionad}
 \noindent\textbf{a) Concentraciones en equilibrio y longitudes de difusión}
 
 Aplicando la relación de Einstein con $V_T = \SI{0.0259}{\V}$ y $e = \SI{1.60e-19}{\coulomb}$:
@@ -1950,13 +2472,13 @@ El tiempo medio de tránsito de los huecos a través de la base neutra en activa
 \[
 \tau_F = \frac{Q_B}{I_{Cp}} = \frac{\SI{51.9e-12}{\coulomb}}{\SI{31.94e-3}{\ampere}} = \SI{1.62}{\nano\second} \quad \left(\approx \frac{W_B^2}{2 D_p}\right)
 \]
-\end{problema}
+\end{solucionad}
 
 \newpage
 %===================
 % Problema 03: Transistor PNP de Germanio con colector en inversa y emisor en circuito abierto
 %===================
-\begin{problema}[Tensión emisor-base en circuito abierto y corrientes de fuga en un transistor PNP]
+\begin{problemaad}[Tensión emisor-base en circuito abierto y corrientes de fuga en un transistor PNP]
 Considérese el mismo transistor bipolar PNP de Germanio del problema anterior ($T = 300\,\text{K}$, $V_T \approx 0{,}0259\,\text{V}$, $A = 0{,}01\,\text{cm}^2$, emisor corto de anchura $W_E = 10\,\mu\text{m}$ con contacto óhmico en $x = 0$, base corta de anchura $W_B = 4\,\mu\text{m}$ y colector largo).
 
 En esta configuración se aplica una tensión fuertemente inversa en la unión colector-base ($V_{CB} < 0$ con $|V_{CB}| \gg k_B T / e$) y se deja el terminal de emisor en \textbf{circuito abierto} ($I_E = 0$).
@@ -1967,7 +2489,8 @@ En esta configuración se aplica una tensión fuertemente inversa en la unión c
     \item Determinar la corriente de fuga colector-base con emisor abierto $I_{CBO}$ ($I_C$ entrante en estas condiciones) y compararla con la corriente de fuga colector-emisor con base-emisor cortocircuitados $I_{CES}$ ($V_{EB} = 0$, $V_{CB} \ll -V_T$).
     \item Calcular la carga neta asociada a la variación de portadores minoritarios almacenada en la base neutra.
 \end{enumerate}
-\tcblower
+\end{problemaad}
+\begin{solucionad}
 \noindent\textbf{a) Distribuciones espaciales de portadores minoritarios en función de $V_{EB}$}
 
 Al estar la unión colector-base fuertemente polarizada en inversa ($V_{CB} \ll -V_T$), se cumple $\exp(e V_{CB}/k_B T) \approx 0$, por lo que $p_b(x_3) = 0$ y $n_c(x_4) = 0$. En los bordes de la unión emisor-base (abierta) aparecerá una tensión $V_{EB}$ tal que:
@@ -2046,13 +2569,13 @@ En toda la base neutra existe un \textbf{defecto de huecos} respecto al equilibr
 \[
 Q_B = \int_{x_2}^{x_3} (+e)\bigl[p_b(x) - p_{b0}\bigr] A \, dx = -e A W_B p_{b0} \left( 1 - \frac{1}{2}\exp\left(\frac{e V_{EB}}{k_B T}\right) \right) = \SI{-45.6}{\femto\coulomb}
 \]
-\end{problema}
+\end{solucionad}
 
 \newpage
 %===================
 % Problema 04: Extracción de parámetros de Ebers-Moll y polarización estabilizada en BJT NPN
 %===================
-\begin{problema}[Extracción de parámetros de Ebers-Moll y punto de operación en BJT NPN]
+\begin{problemaad}[Extracción de parámetros de Ebers-Moll y punto de operación en BJT NPN]
 En las figuras a y b se muestran dos ensayos realizados sobre un transistor bipolar NPN a alta temperatura de trabajo, donde las corrientes medidas con el criterio de corrientes entrantes son:
 \begin{itemize}
     \item \textbf{Ensayo a)} Unión base-colector cortocircuitada ($V_{BC} = 0\,\text{V}$), con $I_E = -4{,}08\,\text{mA}$ e $I_B = 0{,}08\,\text{mA}$.
@@ -2070,7 +2593,8 @@ calcular las corrientes $I_B$, $I_C$ y la tensión $V_{CE}$ en el circuito de la
     \label{fig:T5_Ad4_a}
 \end{center}
 
-\textbf{1. Determinación de $\beta_F$ a partir del Circuito a)}
+\end{problemaad}
+\begin{solucionad} \textbf{1. Determinación de $\beta_F$ a partir del Circuito a)}
 
 En el circuito a), la unión base-colector está cortocircuitada ($V_{BC} = \SI{0}{\V}$). Aplicando la Ley de Corrientes de Kirchhoff en el transistor:
 \[
@@ -2168,4 +2692,734 @@ La tensión en el terminal de base es $V_B = V_E + V_{BE} = \SI{1.55}{\V} + \SI{
 V_{BC} = V_B - V_C = \SI{2.20}{\V} - \SI{8.65}{\V} = \SI{-6.45}{\V} < 0
 \]
 Al encontrarse la unión base-emisor polarizada en directa ($V_{BE} = \SI{0.65}{\V}$) y la unión base-colector fuertemente polarizada en inversa ($V_{BC} = \SI{-6.45}{\V}$), se confirma que la hipótesis inicial es correcta y el transistor opera en la \textbf{región activa directa}.
-\end{problema}
+\end{solucionad}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+%========================================================
+% RESUMEN TEÓRICO: REGIONES DE FUNCIONAMIENTO DEL BJT
+%========================================================
+\section{Resumen}
+
+\subsection*{Regiones de funcionamiento}
+%===================
+% 1. Región activa directa
+%===================
+\subsubsection*{1. Región activa directa}
+
+\begin{itemize}
+    \item \textbf{Polarización de las uniones:} Unión E-B en \textbf{directa} y unión B-C en \textbf{inversa}.
+    \item \textbf{Relación de potenciales y tensiones:}
+    \begin{itemize}
+        \item \textbf{Transistor NPN:} $V_C > V_B > V_E$, por lo que $V_{BE} > 0$ ($\approx \SI{0.6}{\V} - \SI{0.7}{\V}$ en Si), $V_{BC} < 0$ ($V_{CB} > 0$) y $V_{CE} = V_{CB} + V_{BE} > 0$.
+        \item \textbf{Transistor PNP:} $V_E > V_B > V_C$, por lo que $V_{EB} > 0$ ($V_{BE} < 0$), $V_{CB} < 0$ ($V_{BC} > 0$) y $V_{EC} > 0$ ($V_{CE} < 0$).
+    \end{itemize}
+    \item \textbf{Mecanismo físico y perfil de minoritarios:} La polarización directa de la unión E-B reduce su barrera de potencial hasta $V_{\text{bi},E} - |V_{BE}|$, provocando una fuerte inyección de portadores mayoritarios desde el emisor fuertemente dopado hacia la base, donde pasan a ser minoritarios ($n_b(0) = n_{b0}e^{e V_{BE}/k_B T} \gg n_{b0}$ en NPN; $p_b(0) \gg p_{b0}$ en PNP). Al ser la base estrecha ($W_B \ll L$), estos portadores difunden con un perfil lineal decreciente casi sin recombinarse hasta el borde de la unión colectora ($n_b(W_B) \approx 0$). Allí, la unión B-C en inversa presenta una barrera elevada ($V_{\text{bi},C} + |V_{CB}|$) con un intenso campo eléctrico que barre los portadores hacia el colector.
+    \item \textbf{Relaciones de corriente y aplicación:} La corriente de colector es proporcional a la corriente de base e independiente en primera aproximación de $V_{CE}$:
+    \[
+    |I_C| = \beta_F |I_B| + (\beta_F + 1)I_{CO} \approx \beta_F |I_B|, \qquad |I_E| = |I_C| + |I_B| = (\beta_F + 1)|I_B|
+    \]
+    donde $\beta_F = \frac{\alpha_F}{1 - \alpha_F} \gg 1$ es la ganancia directa de corriente en emisor común. Es la región de operación lineal utilizada para \textbf{amplificación de señal}.
+\end{itemize}
+
+\begin{center}
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/tema5/Resumen_NPN_activa_directa.png}
+        \label{fig:resumen_npn_activa_directa}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/tema5/Resumen_PNP_activa_directa.png}
+        \label{fig:resumen_pnp_activa_directa}
+    \end{minipage}
+\end{center}
+
+\newpage
+%===================
+% 2. Región activa inversa
+%===================
+\subsubsection*{2. Región activa inversa}
+
+\begin{itemize}
+    \item \textbf{Polarización de las uniones:} Unión E-B en \textbf{inversa} y unión B-C en \textbf{directa}.
+    \item \textbf{Relación de potenciales y tensiones:}
+    \begin{itemize}
+        \item \textbf{Transistor NPN:} $V_E > V_B > V_C$, por lo que $V_{BE} < 0$, $V_{BC} > 0$ ($V_{CB} < 0$) y $V_{CE} = V_{CB} + V_{BE} < 0$.
+        \item \textbf{Transistor PNP:} $V_C > V_B > V_E$, por lo que $V_{EB} < 0$ ($V_{BE} > 0$), $V_{CB} > 0$ ($V_{BC} < 0$) y $V_{CE} = V_{CB} - V_{EB} > 0$.
+    \end{itemize}
+    \item \textbf{Mecanismo físico y perfil de minoritarios:} Se intercambian las funciones de emisor y colector: la unión B-C en directa reduce su barrera e inyecta portadores minoritarios en el borde colector de la base ($n_b(W_B) \gg n_{b0}$ en NPN), mientras que la unión E-B en inversa los extrae en $x = 0$ ($n_b(0) \approx 0$). El perfil en base corta es una recta creciente de $x = 0$ a $x = W_B$, difundiendo los portadores desde el colector hacia el emisor.
+    \item \textbf{Relaciones de corriente y aplicación:} La corriente recolectada por el emisor responde a la ecuación:
+    \[
+    |I_E| = \beta_R |I_B| + (\beta_R + 1)I_{EO} \approx \beta_R |I_B|
+    \]
+    Dado que el transistor tiene una geometría y dopado fuertemente asimétricos (colector mucho menos dopado que el emisor), se produce una elevada retroinyección de portadores desde la base hacia el colector, lo que degrada drásticamente la eficiencia de inyección inversa ($\alpha_R < \alpha_F$). En consecuencia, la ganancia inversa de corriente es muy baja ($\beta_R \ll \beta_F$, típicamente $\beta_R \sim 0{,}1 - 5$). No se emplea para amplificar, pero interviene en etapas lógicas digitales (como la entrada multiemisor TTL).
+\end{itemize}
+
+\begin{center}
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/tema5/Resumen_NPN_activa_inversa.png}
+        \label{fig:resumen_npn_activa_inversa}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/tema5/Resumen_PNP_activa_inversa.png}
+        \label{fig:resumen_pnp_activa_inversa}
+    \end{minipage}
+\end{center}
+\newpage
+%===================
+% 3. Región de saturación
+%===================
+\subsubsection*{3. Región de saturación}
+
+\begin{itemize}
+    \item \textbf{Polarización de las uniones:} Unión E-B en \textbf{directa} y unión B-C en \textbf{directa}.
+    \item \textbf{Relación de potenciales y tensiones:}
+    \begin{itemize}
+        \item \textbf{Transistor NPN:} $V_B > V_E$ y $V_B > V_C$ (con $V_C > V_E$ en sentido directo normal), de modo que $V_{BE} > 0$, $V_{BC} > 0$ ($V_{CB} < 0$) y $V_{CE} = V_{BE} - V_{BC} = V_{CE,\text{sat}} \approx \SI{0.1}{\V} - \SI{0.3}{\V} > 0$.
+        \item \textbf{Transistor PNP:} $V_B < V_E$ y $V_B < V_C$ (con $V_E > V_C$), de modo que $V_{EB} > 0$, $V_{CB} > 0$ y $V_{CE} = V_{CB} - V_{EB} = V_{CE,\text{sat}} \approx \SI{-0.1}{\V} - \SI{-0.3}{\V} < 0$.
+    \end{itemize}
+    \item \textbf{Mecanismo físico y perfil de minoritarios:} Ambas barreras de potencial están reducidas respecto al equilibrio, por lo que tanto el emisor como el colector inyectan portadores minoritarios hacia la base neutra. En ambos extremos de la base existe exceso de minoritarios por encima del nivel de equilibrio térmico ($n_b(0) > n_{b0}$ y $n_b(W_B) > n_{b0}$ en NPN). En operación directa normal se cumple $|V_{BE}| > |V_{BC}|$, por lo que $n_b(0) > n_b(W_B)$ y se mantiene un perfil lineal decreciente que transporta portadores por difusión desde el emisor hacia el colector. Esta doble inyección genera una importante \textbf{carga almacenada en exceso} en la base y el colector que limita la velocidad de apagado (tiempo de almacenamiento $t_s$).
+    \item \textbf{Condición de saturación y aplicación:} El transistor entra en saturación cuando la corriente de base supera el valor mínimo necesario para sostener la máxima corriente permitida por el circuito externo:
+    \[
+    |I_B| > I_{B,\text{sat}} = \frac{|I_{C,\text{sat}}|}{\beta_F}, \qquad \text{con } |I_{C,\text{sat}}| = \frac{|V_{CC}| - |V_{CE,\text{sat}}|}{R_C} \approx \frac{|V_{CC}|}{R_C}
+    \]
+    En esta región deja de cumplirse $|I_C| = \beta_F |I_B|$ y el dispositivo se comporta como un \textbf{interruptor cerrado} (estado lógico ON) con una caída de tensión colector-emisor muy pequeña.
+\end{itemize}
+
+\begin{center}
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/tema5/Resumen_NPN_saturacion.png}
+        \label{fig:resumen_npn_saturacion}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/tema5/Resumen_PNP_saturacion.png}
+        \label{fig:resumen_pnp_saturacion}
+    \end{minipage}
+\end{center}
+\newpage
+%===================
+% 4. Región de corte
+%===================
+\subsubsection*{4. Región de corte}
+
+\begin{itemize}
+    \item \textbf{Polarización de las uniones:} Unión E-B en \textbf{inversa} y unión B-C en \textbf{inversa}.
+    \item \textbf{Relación de potenciales y tensiones:}
+    \begin{itemize}
+        \item \textbf{Transistor NPN:} $V_E > V_B$ y $V_C > V_B$, por lo que $V_{BE} < 0$ y $V_{BC} < 0$ ($V_{CB} > 0$).
+        \item \textbf{Transistor PNP:} $V_E < V_B$ y $V_C < V_B$, por lo que $V_{EB} < 0$ y $V_{CB} < 0$.
+    \end{itemize}
+    \item \textbf{Mecanismo físico y perfil de minoritarios:} Al polarizarse ambas uniones en inversa, sus barreras de potencial aumentan hasta $V_{\text{bi},E} + |V_{BE}|$ y $V_{\text{bi},C} + |V_{BC}|$, ensanchándose ambas zonas de carga espacial. Cuando las tensiones inversas superan unas pocas veces la tensión térmica $k_B T / e$, los portadores minoritarios son extraídos en ambos bordes de la base ($n_b(0) \approx 0$ y $n_b(W_B) \approx 0$ en NPN), quedando toda la base neutra despoblada por debajo del nivel de equilibrio térmico e impidiendo cualquier flujo significativo de portadores entre emisor y colector.
+    \item \textbf{Relaciones de corriente y aplicación:} De acuerdo con el modelo de Ebers-Moll, únicamente circulan corrientes residuales de generación térmica extremadamente pequeñas (del orden de $\si{\pico\ampere}$ o $\si{\nano\ampere}$ en silicio):
+    \[
+    |I_E| = I_{ES}(1 - \alpha_F) \approx 0, \qquad |I_C| = I_{CS}(1 - \alpha_R) \approx 0, \qquad |I_B| \approx 0
+    \]
+    En un circuito serie con alimentación $V_{CC}$ y resistencia de colector $R_C$, la caída $I_C R_C$ es nula y resulta $V_{CE} \approx V_{CC}$. El transistor se comporta como un \textbf{interruptor abierto} (estado lógico OFF).
+\end{itemize}
+
+\begin{center}
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/tema5/Resumen_NPN_corte.png}
+        \label{fig:resumen_npn_corte}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagenes/tema5/Resumen_PNP_corte.png}
+        \label{fig:resumen_pnp_corte}
+    \end{minipage}
+\end{center}
+
+
+
+
+\newpage
+%========================================================
+% TEMA 5. PARTE I: TRANSISTOR BIPOLAR. CUESTIONES
+%========================================================
+\section{Cuestiones}
+
+%===================
+% Cuestión 01: Diseño asimétrico del BJT (dopados y anchuras)
+%===================
+\begin{cuestion}
+Un transistor bipolar NPN tiene el emisor $N^{++}$, la base $P^+$ muy estrecha y el colector $N$, poco dopado y más ancho. ¿Qué papel juega el dopado del emisor? ¿Y la anchura de la base? ¿Por qué el colector es la región menos dopada? ¿Qué le ocurriría a la ganancia de corriente si la base estuviese más dopada que el emisor? Justificar la respuesta.
+\end{cuestion}
+
+\begin{respuesta}
+El funcionamiento eficiente de un transistor bipolar exige una estructura fuertemente asimétrica en dopado y geometría, donde cada región desempeña una función física específica:
+
+\begin{enumerate}
+    \item \textbf{Papel del elevado dopado del emisor ($N^{++}$, eficiencia de inyección $\gamma_E \to 1$):}
+    En región activa directa, la unión emisor-base está polarizada en directa ($V_{BE} > 0$), por lo que se inyectan electrones desde el emisor hacia la base (corriente útil $I_{En}$) y huecos desde la base hacia el emisor (corriente parásita de retroinyección $I_{Ep}$). La eficiencia de inyección del emisor viene dada por:
+    \[
+    \gamma_E = \frac{I_{En}}{I_{En} + I_{Ep}} = \frac{1}{1 + \dfrac{D_p p_{e0} W_B}{D_n n_{b0} L_{pe}}} = \frac{1}{1 + \left(\dfrac{\mu_p}{\mu_n}\right)\left(\dfrac{N_{AB}}{N_{DE}}\right)\left(\dfrac{W_B}{L_{pe}}\right)}
+    \]
+    Al dopar el emisor mucho más fuertemente que la base ($N_{DE} \gg N_{AB}$), la concentración de huecos minoritarios en el emisor ($p_{e0} = n_i^2/N_{DE}$) resulta despreciable frente a la de electrones minoritarios en la base ($n_{b0} = n_i^2/N_{AB}$). De este modo se suprime la retroinyección de huecos hacia el emisor y se consigue que la corriente de la unión emisor-base esté constituida casi exclusivamente por electrones inyectados hacia la base ($\gamma_E \to 1$).
+
+    \item \textbf{Papel de la estrecha anchura de la base ($W_B \ll L_n$, factor de transporte $\alpha_T \to 1$):}
+    Los electrones inyectados en la base tipo P son portadores minoritarios que se desplazan por difusión hacia el colector y pueden perderse por recombinación con los huecos mayoritarios de la base. La fracción de electrones inyectados que logra atravesar la base neutra sin recombinarse es el factor de transporte:
+    \[
+    \alpha_T = \frac{1}{\cosh(W_B / L_n)} \approx 1 - \frac{1}{2}\left(\frac{W_B}{L_n}\right)^2
+    \]
+    Fabricar una base muy estrecha en comparación con la longitud de difusión ($W_B \ll L_n$) minimiza el tiempo de tránsito de los electrones y hace despreciable la recombinación en la base ($\alpha_T \to 1$), logrando que prácticamente todos los electrones inyectados por el emisor alcancen la unión colector-base.
+
+    \item \textbf{Por qué el colector es la región menos dopada ($N$ ligero y ancho):}
+    En activa directa la unión base-colector soporta tensiones inversas elevadas ($V_{CB} > 0$, es decir, $V_{BC} < 0$). En una unión abrupta $P^+-N$, la anchura de la zona de carga espacial (ZCE) se reparte de forma inversamente proporcional al dopado ($N_{AB} x_{pb} = N_{DC} x_{nc}$). Al ser el colector la región menos dopada ($N_{DC} < N_{AB}$):
+    \begin{itemize}
+        \item La ZCE de la unión colector-base es ancha y se extiende mayoritariamente hacia el interior del colector. Esto reduce el campo eléctrico pico en la unión y permite soportar tensiones inversas altas sin que se produzca ruptura por avalancha ($BV_{CBO}$ elevado).
+        \item La ZCE penetra muy poco hacia el interior de la base, lo que minimiza la modulación de la anchura de la base neutra con $V_{CE}$ (\textbf{efecto Early}) y retrasa el fenómeno de \textbf{perforación} (\textit{punch-through}) de la base. Además, su mayor anchura física facilita la disipación térmica de la potencia generada en la unión colectora.
+    \end{itemize}
+
+    \item \textbf{Consecuencia de dopar la base más que el emisor ($N_{AB} > N_{DE}$):}
+    Si se invirtiera la asimetría de dopado de modo que $N_{AB} > N_{DE}$, el cociente $N_{AB}/N_{DE} > 1$ haría que la corriente de huecos retroinyectados desde la base hacia el emisor superase a la de electrones inyectados hacia la base. En consecuencia, la eficiencia de inyección $\gamma_E$ caería drásticamente (pudiendo situarse por debajo de $0{,}5$), reduciendo tanto la ganancia en base común ($\alpha_F = \gamma_E \alpha_T$) como la ganancia en emisor común:
+    \[
+    \beta_F = \frac{\alpha_F}{1 - \alpha_F}
+    \]
+    El dispositivo perdería su capacidad de amplificación de corriente (por ejemplo, incluso con idéntica conductividad en las tres regiones de un NPN de silicio, al ser $\mu_n > \mu_p$ resulta $N_{AB} > N_{DE}$ y la ganancia ideal cae hasta $\beta_F \approx 6{,}7$, llegando a $\beta_F < 1$ si $N_{AB} \gg N_{DE}$).
+\end{enumerate}
+
+
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{imagenes/tema5/BJT_C1.png}
+    \captionof{figure}{Estructura asimétrica de un BJT NPN en activa directa: alta inyección desde el emisor $N^{++}$, tránsito rápido por la base estrecha $P^+$ y extensión preferente de la ZCE colectora hacia el colector ligeramente dopado.}
+    \label{fig:bjt_c1}
+\end{center}
+
+\end{respuesta}
+
+%===================
+% Cuestión 02: Transistor PNP con base muy ancha (W >> Lpb)
+%===================
+\begin{cuestion}
+Se dispone de un transistor PNP con la base muy ancha, $W \gg L_{pb}$, con la unión E-B en directa y la B-C en inversa. Dibujar el perfil de huecos en la base. ¿Existe efecto transistor? ¿Con qué circuito equivalente se puede representar el dispositivo? ¿Qué condición debe cumplir la base para que aparezca el efecto transistor?
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{Perfil de huecos minoritarios en la base:}
+Al estar la unión emisor-base polarizada en directa ($V_{EB} > 0$), el emisor inyecta huecos en el borde izquierdo de la base neutra ($x = 0$), fijando una concentración en exceso $p_b(0) = p_{b0}\exp(e V_{EB}/k_B T) \gg p_{b0}$. Por su parte, la unión base-colector en inversa ($V_{BC} < 0$, con $|V_{BC}| \gg k_B T / e$) extrae los huecos en el borde derecho ($x = W$), imponiendo $p_b(W) \approx 0$.
+
+Sin embargo, dado que la anchura de la base neutra es mucho mayor que la longitud de difusión de los huecos ($W \gg L_{pb}$), la solución de la ecuación de continuidad estacionaria en la base no es lineal, sino una superposición de exponenciales que desacopla ambas uniones:
+\[
+p_b(x) \approx p_{b0} + p_{b0}\left[\exp\left(\frac{e V_{EB}}{k_B T}\right) - 1\right]\exp\left(-\frac{x}{L_{pb}}\right) - p_{b0}\exp\left(-\frac{W - x}{L_{pb}}\right)
+\]
+En consecuencia, los huecos inyectados en $x = 0$ decaen exponencialmente con una longitud característica $L_{pb}$ y \textbf{se recombinan en su totalidad con los electrones mayoritarios de la base mucho antes de alcanzar el colector} (recuperándose el nivel de equilibrio $p_{b0}$ en la región central de la base, y cayendo exponencialmente a cero solo en las inmediaciones de $x = W$).
+
+\textbf{Ausencia de efecto transistor y circuito equivalente:}
+\begin{itemize}
+    \item \textbf{¿Existe efecto transistor?:} \textbf{No.} El efecto transistor consiste en el control de la corriente de colector mediante la corriente inyectada por el emisor. Aquí, como ningún hueco inyectado por el emisor sobrevive hasta $x = W$, la corriente de colector $I_C$ es completamente independiente de $V_{EB}$ y de $I_E$, reduciéndose exclusivamente a la pequeña corriente inversa de saturación (fuga térmica) del diodo base-colector ($\alpha_F = 0$, $\beta_F = 0$).
+    \item \textbf{Circuito equivalente:} Al estar ambas uniones completamente desacopladas por una base neutra larga donde se restablece el equilibrio térmico, el dispositivo se comporta exactamente como \textbf{dos diodos PN discretos conectados espalda con espalda}, compartiendo la región tipo N de la base (es decir, con sus cátodos unidos en el terminal de base B).
+    \item \textbf{Condición para que aparezca el efecto transistor:} La anchura efectiva de la base neutra debe ser mucho menor que la longitud de difusión de los portadores minoritarios en la base:
+    \[
+    W \ll L_{pb}
+    \]
+    Bajo esta condición de \textit{base corta}, ambas uniones quedan acopladas físicamente, la recombinación en la base es despreciable y el perfil $p_b(x)$ se convierte en una línea recta decreciente desde $p_b(0)$ hasta $p_b(W) \approx 0$, transfiriendo los huecos inyectados directamente al colector.
+\end{itemize}
+
+
+\begin{center}
+    \includegraphics[width=0.8\textwidth]{imagenes/tema5/BJT_C2.png}
+    \captionof{figure}{Perfil exponencial de minoritarios en una base ancha ($W \gg L_{pb}$) donde desaparece el acoplamiento entre uniones (izquierda) y circuito equivalente de dos diodos espalda con espalda (derecha).}
+    \label{fig:bjt_c2}
+\end{center}
+
+
+\end{respuesta}
+
+%===================
+% Cuestión 03: Transistor PNP en saturación y carga almacenada
+%===================
+\begin{cuestion}
+La figura muestra un transistor PNP (emisor $P^{++}$, base $N$, colector $P$). En la base, $p_b(x)$ es una recta decreciente que va de un valor muy superior a $p_{b0}$ en el borde del emisor a otro también superior a $p_{b0}$, pero menor, en el borde del colector. En emisor y colector hay exceso de minoritarios cerca de las uniones. ¿A qué región corresponde? ¿De qué signo son $V_{EB}$, $V_{CB}$ y $V_{CE}$? ¿Qué relación hay entre $V_{EB}$ y $V_{CB}$? ¿Qué es la carga almacenada y qué consecuencia tiene al conmutar?
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{Región de funcionamiento:}
+De acuerdo con las condiciones de contorno de Shockley en los bordes de las zonas de carga espacial de la base neutra:
+\[
+p_b(0) = p_{b0} \exp\left(\frac{e V_{EB}}{k_B T}\right), \qquad p_b(W) = p_{b0} \exp\left(\frac{e V_{CB}}{k_B T}\right)
+\]
+Dado que tanto $p_b(0) > p_{b0}$ como $p_b(W) > p_{b0}$ (y existe además exceso de electrones minoritarios $n_e > n_{e0}$ y $n_c > n_{c0}$ en emisor y colector junto a sus respectivas ZCE), ambas uniones tienen inyección neta de minoritarios por encima del equilibrio térmico. Por tanto, \textbf{ambas uniones están polarizadas en directa} y el transistor trabaja en la \textbf{región de saturación}.
+
+\textbf{Signos de las tensiones y relación entre $V_{EB}$ y $V_{CB}$:}
+\begin{itemize}
+    \item \textbf{Signos de $V_{EB}$ y $V_{CB}$:} Al estar ambas uniones en directa en un dispositivo PNP, las dos tensiones son estrictamente positivas: $V_{EB} > 0$ y $V_{CB} > 0$.
+    \item \textbf{Relación entre $V_{EB}$ y $V_{CB}$:} Puesto que el perfil lineal en la base es decreciente desde el emisor hacia el colector, se cumple $p_b(0) > p_b(W)$, lo que exige:
+    \[
+    \exp\left(\frac{e V_{EB}}{k_B T}\right) > \exp\left(\frac{e V_{CB}}{k_B T}\right) \implies V_{EB} > V_{CB} > 0
+    \]
+    \item \textbf{Signo de $V_{CE}$:} Expresando la tensión colector-emisor en función de las tensiones respecto a la base:
+    \[
+    V_{CE} = V_C - V_E = (V_C - V_B) - (V_E - V_B) = V_{CB} - V_{EB}
+    \]
+    Al ser $V_{EB} > V_{CB}$, resulta $V_{CE} < 0$, con un valor negativo pequeño en módulo ($V_{CE,\text{sat}} \approx \SI{-0.2}{\V}$ en silicio), coherente con el transporte neto de huecos por difusión desde el emisor hacia el colector ($I_C < 0$ saliente por el colector).
+\end{itemize}
+
+\textbf{Carga almacenada y consecuencia en conmutación:}
+\begin{itemize}
+    \item \textbf{Definición de carga almacenada:} Es la carga eléctrica positiva asociada al exceso de portadores minoritarios inyectados por encima de la concentración de equilibrio térmico en las regiones neutras del dispositivo. En saturación tiene dos contribuciones principales:
+    \begin{enumerate}
+        \item La carga de exceso de huecos en la base neutra ($Q_B = Q_{B0} + Q_{Bx}$), correspondiente al área trapezoidal comprendida entre la recta $p_b(x)$ y el nivel de equilibrio $p_{b0}$ (donde $Q_{Bx}$ representa el exceso adicional de saturación respecto al borde de la región activa).
+        \item La carga de exceso de electrones inyectados hacia el colector neutro ($Q_C$), originada al polarizarse en directa la unión colector-base (particularmente relevante porque el colector está poco dopado y $n_{c0}$ es relativamente alto).
+    \end{enumerate}
+    \item \textbf{Consecuencia al conmutar:} Cuando se desea llevar el transistor desde saturación hasta corte aplicando un pulso de bloqueo en la base, el transistor \textbf{no puede cortar instantáneamente}. Mientras exista exceso de carga almacenada ($Q_{Bx} + Q_C$) que mantenga las concentraciones en los bordes por encima del equilibrio, la unión colector-base sigue polarizada en directa y la corriente de colector permanece clavada en $I_{C,\text{sat}}$. Es necesario evacuar previamente toda esa carga en exceso mediante recombinación interna y extracción por corriente inversa de base, lo que introduce un retardo denominado \textbf{tiempo de almacenamiento ($t_s$)} que limita la velocidad de conmutación.
+\end{itemize}
+
+
+\begin{center}
+    \includegraphics[width=0.84\textwidth]{imagenes/tema5/BJT_C3.png}
+    \captionof{figure}{Perfiles de portadores minoritarios en un BJT PNP en saturación y áreas correspondientes a la carga almacenada en exceso en la base ($Q_B$) y en el colector ($Q_C$).}
+    \label{fig:bjt_c3}
+\end{center}
+
+\end{respuesta}
+
+%===================
+% Cuestión 04: Transistor NPN en corte
+%===================
+\begin{cuestion}
+Un transistor NPN tiene sus dos uniones polarizadas en inversa. ¿En qué región trabaja? Dibujar los perfiles de minoritarios en emisor, base y colector. ¿Qué corrientes circulan? Si el transistor está en serie con $R_C$ y $V_{CC}$, ¿cuánto vale aproximadamente $V_{CE}$ y como qué elemento se comporta? Justificar la respuesta.
+\end{cuestion}
+
+\begin{respuesta}
+\textbf{Región de funcionamiento:}
+Con ambas uniones polarizadas en inversa ($V_{BE} < 0$ y $V_{BC} < 0$), el transistor trabaja en la \textbf{región de corte}.
+
+\textbf{Perfiles de portadores minoritarios:}
+Si las tensiones inversas superan unas pocas veces la tensión térmica ($|V_{BE}| \gg k_B T / e$ y $|V_{BC}| \gg k_B T / e$), los factores exponenciales de Shockley se anulan ($\exp(e V_{BE}/k_B T) \approx 0$ y $\exp(e V_{BC}/k_B T) \approx 0$), produciéndose extracción de portadores minoritarios en todas las fronteras de las ZCE:
+\begin{itemize}
+    \item \textbf{Base neutra (tipo P):} En ambos bordes se cumple $n_b(0) \approx 0$ y $n_b(W_B) \approx 0$. Al ser una base corta ($W_B \ll L_{nb}$), el perfil lineal entre ambos extremos es nulo en toda su extensión: $n_b(x) \approx 0$ (la base queda completamente despoblada de electrones minoritarios, muy por debajo del equilibrio $n_{b0}$).
+    \item \textbf{Emisor neutro (tipo N$^{++}$, $x \le x_1$):} Junto a la ZCE se cumple $p_e(x_1) \approx 0$ y la concentración de huecos minoritarios cae exponencialmente por debajo del equilibrio al acercarse a la unión:
+    \[
+    p_e(x) = p_{e0}\left[1 - \exp\left(\frac{x - x_1}{L_{pe}}\right)\right]
+    \]
+    \item \textbf{Colector neutro (tipo N, $x \ge x_4$):} De forma análoga, $p_c(x_4) \approx 0$ y el perfil de huecos recupera exponencialmente el valor de equilibrio $p_{c0}$ hacia el interior del colector:
+    \[
+    p_c(x) = p_{c0}\left[1 - \exp\left(-\frac{x - x_4}{L_{pc}}\right)\right]
+    \]
+\end{itemize}
+
+
+\begin{center}
+    \includegraphics[width=0.82\textwidth]{imagenes/tema5/BJT_C4.png}
+    \captionof{figure}{Distribución espacial de portadores minoritarios en un transistor NPN en corte: extracción por debajo del equilibrio térmico en todas las fronteras de las ZCE.}
+    \label{fig:bjt_c4}
+\end{center}
+
+
+\textbf{Corrientes que circulan:}
+Aplicando las ecuaciones de Ebers-Moll para un transistor NPN con $\exp(e V_{BE}/k_B T) \approx 0$ y $\exp(e V_{BC}/k_B T) \approx 0$, y haciendo uso de la relación de reciprocidad ($\alpha_F I_{ES} = \alpha_R I_{CS}$), las corrientes entrantes por los terminales se reducen a corrientes térmicas residuales de fuga extremadamente pequeñas:
+\[
+I_E = I_{ES} - \alpha_R I_{CS} = I_{ES}(1 - \alpha_F) > 0
+\]
+\[
+I_C = -\alpha_F I_{ES} + I_{CS} = I_{CS}(1 - \alpha_R) > 0
+\]
+\[
+I_B = -(I_E + I_C) = -\bigl[I_{ES}(1 - \alpha_F) + I_{CS}(1 - \alpha_R)\bigr] < 0
+\]
+En dispositivos de silicio a temperatura ambiente, estas corrientes de saturación inversa son del orden de picoamperios o nanoamperios ($I_C \approx 0$, $I_E \approx 0$, $I_B \approx 0$).
+
+\textbf{Comportamiento circuital y valor de $V_{CE}$:}
+Si el colector se conecta a una fuente $V_{CC}$ a través de una resistencia $R_C$ (con el emisor a masa), la ecuación de la malla de salida es:
+\[
+V_{CE} = V_{CC} - I_C R_C
+\]
+Al ser $I_C \approx 0$, la caída de tensión en la resistencia de colector resulta despreciable ($I_C R_C \approx 0$), por lo que prácticamente toda la tensión de alimentación cae entre colector y emisor:
+\[
+V_{CE} \approx V_{CC}
+\]
+En consecuencia, en región de corte el transistor se comporta como un \textbf{interruptor abierto} entre colector y emisor.
+\end{respuesta}
+
+%===================
+% Cuestión 05: Modelo de Ebers-Moll de un PNP
+%===================
+\begin{cuestion}
+Para un transistor bipolar PNP descrito mediante el modelo de Ebers-Moll:
+\begin{enumerate}[label=\alph*)]
+    \item Escribir las ecuaciones de $I_E$ e $I_C$ y definir $I_{ES}$, $I_{CS}$, $\alpha_F$ y $\alpha_R$.
+    \item ¿Qué relación de reciprocidad liga estos parámetros?
+    \item ¿Qué es $I_{CO}$? ¿Por qué, con la base al aire ($I_B = 0$), la corriente de fuga del colector vale $(1 + \beta_F)I_{CO}$?
+\end{enumerate}
+\end{cuestion}
+
+\begin{respuesta}
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Ecuaciones de Ebers-Moll para un PNP y definición de parámetros:}
+    Adoptando el criterio habitual de corrientes positivas \textbf{entrantes} por los terminales ($I_E + I_B + I_C = 0$) y tensiones positivas en directa para un PNP ($V_{EB} = V_E - V_B$ y $V_{CB} = V_C - V_B$), las ecuaciones del modelo de Ebers-Moll son:
+    \[
+    I_E = I_{ES}\left[\exp\left(\frac{e V_{EB}}{k_B T}\right) - 1\right] - \alpha_R I_{CS}\left[\exp\left(\frac{e V_{CB}}{k_B T}\right) - 1\right]
+    \]
+    \[
+    I_C = -\alpha_F I_{ES}\left[\exp\left(\frac{e V_{EB}}{k_B T}\right) - 1\right] + I_{CS}\left[\exp\left(\frac{e V_{CB}}{k_B T}\right) - 1\right]
+    \]
+    Los cuatro parámetros intrínsecos del modelo se definen operativamente como:
+    \begin{itemize}
+        \item $I_{ES} > 0$: corriente inversa de saturación de la unión emisor-base cuando la unión colector-base está cortocircuitada ($V_{CB} = 0$) y la E-B fuertemente polarizada en inversa ($V_{EB} \ll -k_B T/e$), de modo que $I_E = -I_{ES}$.
+        \item $I_{CS} > 0$: corriente inversa de saturación de la unión colector-base cuando la unión emisor-base está cortocircuitada ($V_{EB} = 0$) y la C-B fuertemente polarizada en inversa ($V_{CB} \ll -k_B T/e$), de modo que $I_C = -I_{CS}$.
+        \item $\alpha_F = -\left.\dfrac{I_C}{I_E}\right|_{V_{CB}=0}$: ganancia directa de corriente en base común (fracción de la corriente inyectada por el emisor que es recolectada por el colector con $V_{CB} = 0$).
+        \item $\alpha_R = -\left.\dfrac{I_E}{I_C}\right|_{V_{EB}=0}$: ganancia inversa de corriente en base común (fracción de la corriente inyectada por el colector que alcanza el emisor operando en modo inverso con $V_{EB} = 0$).
+    \end{itemize}
+
+    \item \textbf{Relación de reciprocidad:}
+    Por simetría de la difusión de portadores minoritarios a través de una base corta de área transversal $A$ y anchura neutra $W$, se cumple la relación de reciprocidad de Ebers-Moll:
+    \[
+    \alpha_F I_{ES} = \alpha_R I_{CS} = \frac{e A D_{pb} p_{b0}}{W}
+    \]
+    Esta identidad reduce de cuatro a tres el número de parámetros independientes del modelo.
+
+    \item \textbf{Corriente $I_{CO}$ y amplificación de la fuga con la base abierta ($I_B = 0$):}
+    La corriente $I_{CO}$ (también denotada como $I_{CBO}$) es la \textbf{corriente inversa de saturación colector-base cuando el terminal de emisor se deja en circuito abierto ($I_E = 0$)} y la unión C-B está fuertemente polarizada en inversa ($V_{CB} \ll -k_B T/e$).
+
+    Imponiendo $I_E = 0$ en la primera ecuación de Ebers-Moll se despeja:
+    \[
+    \exp\left(\frac{e V_{EB}}{k_B T}\right) - 1 = \frac{\alpha_R I_{CS}}{I_{ES}}\left[\exp\left(\frac{e V_{CB}}{k_B T}\right) - 1\right]
+    \]
+    Sustituyendo este resultado en la ecuación de $I_C$:
+    \[
+    I_C = I_{CS}(1 - \alpha_F \alpha_R)\left[\exp\left(\frac{e V_{CB}}{k_B T}\right) - 1\right]
+    \]
+    Para $V_{CB} \ll -k_B T/e$, la exponencial tiende a cero y resulta $I_C = -I_{CO}$, donde:
+    \[
+    I_{CO} = I_{CS}(1 - \alpha_F \alpha_R) > 0
+    \]
+    Por otro lado, en región activa directa ($V_{CB} \ll -k_B T/e$), eliminando la exponencial en $V_{EB}$ entre las dos ecuaciones originales de Ebers-Moll y sustituyendo $I_E = -(I_B + I_C)$, se obtiene:
+    \[
+    I_C = \alpha_F(I_B + I_C) - I_{CO} \implies (1 - \alpha_F)I_C = \alpha_F I_B - I_{CO}
+    \]
+    Dividiendo por $(1 - \alpha_F)$ y recordando que $\beta_F = \frac{\alpha_F}{1 - \alpha_F}$ y $\frac{1}{1 - \alpha_F} = \beta_F + 1$:
+    \[
+    I_C = \beta_F I_B - (\beta_F + 1) I_{CO}
+    \]
+    Cuando se deja la \textbf{base al aire ($I_B = 0$)}, la corriente de fuga del colector ($I_{CEO}$) vale en módulo:
+    \[
+    |I_C| = I_{CEO} = (\beta_F + 1) I_{CO}
+    \]
+    \textbf{Explicación física:} La unión colector-base polarizada en inversa genera térmicamente pares electrón-hueco: los huecos son barridos hacia el colector (constituyendo $I_{CO}$) y los electrones quedan retenidos en la base tipo N. Al estar el terminal de base abierto, esos electrones no pueden escapar hacia el circuito exterior y se acumulan en la base, reduciendo su potencial y polarizando automáticamente en directa la unión emisor-base. Esta polarización induce una inyección de huecos desde el emisor hacia el colector $\beta_F$ veces superior a $I_{CO}$, por lo que la corriente total de fuga resulta $(1 + \beta_F)I_{CO}$.
+\end{enumerate}
+
+
+\begin{center}
+    \includegraphics[width=0.88\textwidth]{imagenes/tema5/BJT_C5.png}
+    \captionof{figure}{Modelo circuital de Ebers-Moll para un transistor PNP (izquierda) y mecanismo físico de amplificación de la corriente de fuga con la base al aire (derecha).}
+    \label{fig:bjt_c5}
+\end{center}
+
+\end{respuesta}
+
+%===================
+% Cuestión 06: Curvas de salida y recta de carga en emisor común
+%===================
+\begin{cuestion}
+Un transistor NPN en configuración de emisor común se alimenta con $V_{CC}$ a través de una resistencia de colector $R_C$.
+\begin{enumerate}[label=\alph*)]
+    \item Dibujar las curvas de salida $I_C - V_{CE}$ para varios valores de $I_B$ y trazar la recta de carga.
+    \item Situar las regiones de corte, activa directa y saturación, indicando el estado de polarización de las uniones y los valores aproximados de $V_{CE}$ e $I_C$.
+    \item ¿Qué condición debe cumplir $I_B$ para saturar el transistor? ¿Qué desviaciones respecto a las curvas ideales aparecen en un transistor real?
+\end{enumerate}
+\end{cuestion}
+
+\begin{respuesta}
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Curvas características de salida y recta de carga:}
+    La familia de características de salida representa $I_C$ frente a $V_{CE}$ tomando como parámetro la corriente continua de base $I_B$ ($I_{B1} < I_{B2} < I_{B3} < \dots$). Por su parte, aplicando la Ley de Tensiones de Kirchhoff a la malla de salida del circuito ($V_{CC} = I_C R_C + V_{CE}$), se obtiene la ecuación de la \textbf{recta de carga estática}:
+    \[
+    I_C = \frac{V_{CC}}{R_C} - \frac{1}{R_C} V_{CE}
+    \]
+    Esta recta corta al eje horizontal en $(V_{CE} = V_{CC},\; I_C = 0)$ y al eje vertical en $(V_{CE} = 0,\; I_C = V_{CC}/R_C)$, con pendiente $-1/R_C$. La intersección entre la recta de carga y la curva correspondiente a la corriente $I_B$ inyectada determina el punto de operación $Q(V_{CEQ}, I_{CQ})$.
+
+
+\begin{center}
+    \includegraphics[width=0.80\textwidth]{imagenes/tema5/BJT_C6.png}
+    \captionof{figure}{Características de salida $I_C - V_{CE}$ en emisor común, regiones de funcionamiento y recta de carga estática.}
+    \label{fig:bjt_c6}
+\end{center}
+
+
+    \item \textbf{Ubicación y propiedades de las regiones de funcionamiento:}
+    \begin{itemize}
+        \item \textbf{Región de corte:} Situada en la parte inferior de la gráfica ($I_B \le 0$), donde la recta de carga corta cerca del eje horizontal. Ambas uniones están polarizadas en \textbf{inversa} ($V_{BE} < 0$ y $V_{BC} < 0$). Valores aproximados:
+        \[
+        I_C \approx 0 \quad (\text{estrictamente } I_{CEO}), \qquad V_{CE} \approx V_{CC}
+        \]
+        \item \textbf{Región activa directa:} Ocupa toda la zona central de curvas casi horizontales ($V_{CE} > V_{CE,\text{sat}}$ e $I_B > 0$). La unión emisor-base está en \textbf{directa} ($V_{BE} \approx \SI{0.6}{\V} - \SI{0.7}{\V}$ en Si) y la unión base-colector en \textbf{inversa} ($V_{BC} < 0$). Valores aproximados:
+        \[
+        I_C \approx \beta_F I_B, \qquad V_{CE,\text{sat}} < V_{CE} < V_{CC}
+        \]
+        \item \textbf{Región de saturación:} Situada en la franja vertical estrecha próxima al eje de ordenadas ($0 \le V_{CE} \le V_{CE,\text{sat}}$), en el extremo superior izquierdo de la recta de carga. Ambas uniones están polarizadas en \textbf{directa} ($V_{BE} > 0$ y $V_{BC} > 0$). Valores aproximados:
+        \[
+        V_{CE} \approx V_{CE,\text{sat}} \approx \SI{0.2}{\V}, \qquad I_C \approx I_{C,\text{sat}} = \frac{V_{CC} - V_{CE,\text{sat}}}{R_C} \approx \frac{V_{CC}}{R_C}
+        \]
+    \end{itemize}
+
+    \item \textbf{Condición de saturación y desviaciones reales respecto al modelo ideal:}
+    \begin{itemize}
+        \item \textbf{Condición para saturar:} La corriente de base debe superar el valor mínimo necesario para alcanzar la corriente máxima que impone el circuito externo al borde de la región activa:
+        \[
+        I_B > I_{B,\text{sat}} = \frac{I_{C,\text{sat}}}{\beta_F} \approx \frac{V_{CC}}{\beta_F R_C}
+        \]
+        Cuando $I_B > I_{B,\text{sat}}$, la corriente de colector queda limitada por $R_C$ en $I_{C,\text{sat}}$ y el exceso de corriente de base polariza en directa la unión base-colector.
+        \item \textbf{Desviaciones en un transistor real:}
+        \begin{enumerate}
+            \item \textbf{Efecto Early (modulación del ancho de base):} En la región activa las curvas no son estrictamente horizontales, sino que presentan una pendiente positiva ($\partial I_C / \partial V_{CE} = I_{CQ}/V_A > 0$) porque el aumento de $V_{CE}$ ensancha la ZCE colectora y reduce la anchura efectiva de la base neutra $W$.
+            \item \textbf{Inyección de alto nivel (efecto Webster):} A corrientes de colector elevadas, la densidad de minoritarios inyectados en la base se vuelve comparable al dopado de la propia base, lo que provoca una caída de la ganancia $\beta_F$ y hace que las curvas para incrementos iguales $\Delta I_B$ aparezcan más juntas (compresión).
+            \item \textbf{Ruptura por avalancha ($BV_{CEO}$):} A tensiones $V_{CE}$ elevadas, la multiplicación por avalancha en la ZCE base-colector dispara bruscamente la corriente $I_C$.
+            \item \textbf{Resistencia serie de saturación ($R_{CE,\text{sat}}$):} En saturación las curvas no coinciden exactamente con el eje vertical $V_{CE} = 0$, sino que tienen una pendiente finita debida a la resistencia óhmica del colector poco dopado.
+        \end{enumerate}
+    \end{itemize}
+\end{enumerate}
+\end{respuesta}
+
+%===================
+% Cuestión 07: Amplificación de pequeña señal en activa directa
+%===================
+\begin{cuestion}
+Un BJT polarizado en activa directa recibe una señal $v_i(t)$ superpuesta a la tensión continua de polarización.
+\begin{enumerate}[label=\alph*)]
+    \item Explicar cualitativamente cómo se obtiene la señal amplificada.
+    \item ¿De dónde procede la potencia de la señal de salida?
+    \item ¿Por qué se elige el punto de reposo en activa directa y qué le pasaría a la señal si estuviese cerca de saturación o de corte?
+\end{enumerate}
+Dibujar las formas de onda de $v_i$, $i_B$, $i_C$ y de la tensión en $R_C$.
+\end{cuestion}
+
+\begin{respuesta}
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Mecanismo cualitativo de amplificación:}
+    La señal alterna de entrada $v_i(t)$ se superpone a la tensión continua de polarización base-emisor $V_{BEQ}$, generando una tensión total $v_{BE}(t) = V_{BEQ} + v_i(t)$. Esta pequeña variación modula la altura de la barrera de potencial de la unión emisor-base, produciendo una variación proporcional de la corriente de base alrededor de su valor de reposo $I_{BQ}$:
+    \[
+    i_B(t) = I_{BQ} + i_b(t), \qquad \text{con } i_b(t) \approx \frac{v_i(t)}{r_\pi}
+    \]
+    Gracias a la acción transistor en región activa directa, el dispositivo multiplica la variación de la corriente de base por la ganancia de corriente $\beta_F \gg 1$, generando una gran variación de corriente en el colector:
+    \[
+    i_C(t) = I_{CQ} + i_c(t) = I_{CQ} + \beta_F i_b(t)
+    \]
+    Al circular esta corriente por la resistencia de colector $R_C$, se convierte en una tensión amplificada en bornes de dicha resistencia:
+    \[
+    v_{R_C}(t) = R_C i_C(t) = I_{CQ} R_C + \beta_F R_C i_b(t) = V_{R_CQ} + g_m R_C v_i(t)
+    \]
+    (donde $g_m = \beta_F / r_\pi$ es la transconductancia en el punto $Q$). Si se toma la salida en el colector respecto a masa, $v_{CE}(t) = V_{CC} - v_{R_C}(t) = V_{CEQ} - g_m R_C v_i(t)$, obteniéndose una ganancia en tensión de módulo elevado $|A_v| = g_m R_C \gg 1$ (invertida $180^\circ$ en $v_{CE}$ y en fase en $v_{R_C}$).
+
+    \item \textbf{Origen de la potencia de la señal de salida:}
+    Por el principio de conservación de la energía, el transistor \textbf{no crea energía}; actúa como una \textbf{válvula controlada} (resistencia variable controlada por la entrada). La potencia alterna entregada a la carga y a $R_C$ procede íntegramente de las \textbf{fuentes de alimentación de corriente continua} ($V_{CC}$), que suministran una potencia continua $P_{CC} = V_{CC} I_{CQ}$ y la convierten parcialmente en potencia de señal alterna bajo el gobierno de la pequeña señal de entrada $v_i(t)$.
+
+    \item \textbf{Elección del punto de reposo $Q$ y distorsión por recorte:}
+    \begin{itemize}
+        \item \textbf{Por qué se elige en activa directa:} En el centro de la región activa directa la relación entre $i_C$ e $i_B$ es prácticamente lineal ($i_C \approx \beta_F i_B$) con ganancia constante, lo que garantiza una amplificación fiel sin distorsión y proporciona el máximo margen dinámico simétrico para ambos semiciclos de la señal.
+        \item \textbf{Punto $Q$ cerca del corte:} Durante el semiciclo negativo de $v_i(t)$, la tensión $v_{BE}(t)$ cae por debajo de la tensión de conducción, anulándose $i_B(t)$ e $i_C(t)$ ($i_C \to 0$, $v_{R_C} \to 0$). El semiciclo inferior de $i_C(t)$ y $v_{R_C}(t)$ queda \textbf{recortado} (\textit{clipping}), introduciendo una fuerte distorsión no lineal.
+        \item \textbf{Punto $Q$ cerca de saturación:} Durante el semiciclo positivo de $v_i(t)$, el incremento de $i_B(t)$ lleva al transistor a saturación ($v_{CE} \to V_{CE,\text{sat}}$), donde $i_C(t)$ no puede superar el límite impuesto por el circuito externo $I_{C,\text{sat}} \approx V_{CC}/R_C$. En consecuencia, queda \textbf{recortado} el semiciclo superior de $i_C(t)$ y de $v_{R_C}(t)$.
+    \end{itemize}
+\end{enumerate}
+
+
+\begin{center}
+    \includegraphics[width=0.80\textwidth]{imagenes/tema5/BJT_C7.png}
+    \captionof{figure}{Formas de onda temporales en un amplificador BJT polarizado en activa directa ($v_i$, $i_B$, $i_C$ y $v_{R_C}$) y límites de recorte por corte y saturación.}
+    \label{fig:bjt_c7}
+\end{center}
+
+\end{respuesta}
+
+%===================
+% Cuestión 08: Modelo de parámetros híbridos en emisor común
+%===================
+\begin{cuestion}
+Para el análisis en pequeña señal de un transistor bipolar:
+\begin{enumerate}[label=\alph*)]
+    \item ¿Qué hipótesis permite representar el BJT como un cuadripolo lineal?
+    \item Escribir las ecuaciones de parámetros híbridos en emisor común y definir cada parámetro, con su condición de medida y su significado físico.
+    \item ¿Qué simplificaciones se hacen a baja frecuencia? ¿Cómo se relacionan $h_{ie}$ y $h_{fe}$ con $r_\pi$ y $g_m$? Dibujar el circuito equivalente simplificado.
+\end{enumerate}
+\end{cuestion}
+
+\begin{respuesta}
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Hipótesis de linealización:}
+    Es la \textbf{hipótesis de pequeña señal}. Si las variaciones alternas superpuestas al punto de operación son suficientemente pequeñas respecto a la tensión térmica ($|v_{be}| \ll V_T = k_B T / e \approx \SI{26}{\mV}$ a $T = \SI{300}{\kelvin}$), los términos de orden superior del desarrollo en serie de Taylor de las ecuaciones exponenciales del transistor son despreciables. Esto permite sustituir las curvas características no lineales del dispositivo por sus rectas tangentes en el punto de reposo $Q(I_{BQ}, I_{CQ}, V_{CEQ})$, comportándose el BJT como un cuadripolo lineal e invariante en el tiempo para las señales incrementales ($v_{be}, i_b, v_{ce}, i_c$). Este modelo solo es válido en región activa directa y sus parámetros dependen del punto $Q$.
+
+    \item \textbf{Ecuaciones de parámetros híbridos en emisor común y definiciones:}
+    Tomando la corriente de entrada $i_b$ y la tensión de salida $v_{ce}$ como variables independientes, las ecuaciones del cuadripolo híbrido son:
+    \[
+    v_{be} = h_{ie} i_b + h_{re} v_{ce}
+    \]
+    \[
+    i_c = h_{fe} i_b + h_{oe} v_{ce}
+    \]
+    Cada parámetro se define mediante ensayos en alterna en torno al punto $Q$:
+    \begin{itemize}
+        \item \textbf{Impedancia de entrada con salida en cortocircuito ($h_{ie}$):}
+        \[
+        h_{ie} = \left.\frac{v_{be}}{i_b}\right|_{v_{ce}=0} \quad (\si{\ohm})
+        \]
+        Significado físico: resistencia dinámica incremental de la unión emisor-base polarizada en directa vista desde el terminal de base.
+        \item \textbf{Ganancia inversa de tensión con entrada en circuito abierto ($h_{re}$):}
+        \[
+        h_{re} = \left.\frac{v_{be}}{v_{ce}}\right|_{i_b=0} \quad (\text{adimensional})
+        \]
+        Significado físico: factor de realimentación interna que mide cómo las variaciones de $v_{ce}$ repercuten en la caída $v_{be}$ debido a la modulación del ancho de base (efecto Early).
+        \item \textbf{Ganancia directa de corriente con salida en cortocircuito ($h_{fe}$):}
+        \[
+        h_{fe} = \left.\frac{i_c}{i_b}\right|_{v_{ce}=0} \quad (\text{adimensional})
+        \]
+        Significado físico: ganancia incremental de corriente en emisor común ($\beta_{\text{ac}}$) evaluada en el punto de reposo $Q$.
+        \item \textbf{Admitancia de salida con entrada en circuito abierto ($h_{oe}$):}
+        \[
+        h_{oe} = \left.\frac{i_c}{v_{ce}}\right|_{i_b=0} \quad (\si{\ohm^{-1}} \text{ o } \si{\siemens})
+        \]
+        Significado físico: pendiente incremental de las curvas de salida ($\partial I_C / \partial V_{CE} = I_{CQ}/V_A$) originada por el efecto Early.
+    \end{itemize}
+
+    \item \textbf{Simplificaciones a baja frecuencia y relación con el modelo híbrido-$\pi$ ($r_\pi$, $g_m$):}
+    A bajas frecuencias las capacidades internas del transistor son circuitos abiertos. Además, en la práctica $h_{re} \sim 10^{-4}$ es extremadamente pequeño ($h_{re} \approx 0$, despreciando la realimentación interna) y la resistencia de salida $r_o = 1/h_{oe} = V_A / I_{CQ}$ suele ser mucho mayor que la resistencia de carga externa ($h_{oe} \approx 0$ en primera aproximación). Con ello, las ecuaciones se simplifican a:
+    \[
+    v_{be} \approx h_{ie} i_b, \qquad i_c \approx h_{fe} i_b
+    \]
+    Comparando con los parámetros físicos del modelo híbrido-$\pi$ en activa directa ($I_C \approx I_S e^{V_{BE}/V_T}$ e $I_C = \beta_F I_B$):
+    \begin{itemize}
+        \item \textbf{Resistencia de entrada base-emisor ($r_\pi$):}
+        \[
+        r_\pi = h_{ie} = \left.\frac{dV_{BE}}{dI_B}\right|_Q = \frac{V_T}{I_{BQ}} = \frac{\beta_F V_T}{I_{CQ}}
+        \]
+        \item \textbf{Transconductancia ($g_m$):}
+        \[
+        g_m = \left.\frac{dI_C}{dV_{BE}}\right|_Q = \frac{I_{CQ}}{V_T} = \frac{h_{fe}}{h_{ie}} \implies h_{fe} = g_m r_\pi
+        \]
+    \end{itemize}
+\end{enumerate}
+
+
+\begin{center}
+    \includegraphics[width=0.72\textwidth]{imagenes/tema5/BJT_C8.png}
+    \captionof{figure}{Circuito equivalente simplificado de pequeña señal en emisor común a baja frecuencia.}
+    \label{fig:bjt_c8}
+\end{center}
+
+\end{respuesta}
+
+%===================
+% Cuestión 09: Modelo híbrido en pi a alta frecuencia y respuesta en frecuencia
+%===================
+\begin{cuestion}
+Respecto al comportamiento del BJT en alta frecuencia:
+\begin{enumerate}[label=\alph*)]
+    \item ¿Qué capacidades se añaden al modelo híbrido en $\pi$ a alta frecuencia y qué las origina?
+    \item Dibujar el módulo de la ganancia de corriente en cortocircuito $|\beta(f)|$ en escala logarítmica, señalando $\beta_0$, $f_\beta$ y $f_T$.
+    \item Relacionar $f_T$, $f_\beta$ y $h_{fe}$, y explicar por qué la ganancia cae a $-20\,\text{dB/década}$ por encima de $f_\beta$.
+\end{enumerate}
+\end{cuestion}
+
+\begin{respuesta}
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Capacidades añadidas en alta frecuencia y su origen físico:}
+    Para modelar la respuesta dinámica en alta frecuencia se incorporan dos capacidades internas al modelo híbrido-$\pi$:
+    \begin{itemize}
+        \item \textbf{Capacidad base-emisor ($C_\pi$, entre terminales B y E):} Es la suma de dos contribuciones:
+        \[
+        C_\pi = C_d + C_{je}
+        \]
+        donde la componente dominante en activa directa es la \textbf{capacidad de difusión ($C_d = \tau_F g_m = \tau_F I_{CQ}/V_T$)}, originada por la variación de la carga de portadores minoritarios almacenada en la base neutra cuando oscila la tensión $v_{be}$; y $C_{je}$ es la \textbf{capacidad de transición} (de vaciamiento) asociada a la carga fija de la zona de carga espacial de la unión emisor-base polarizada en directa.
+        \item \textbf{Capacidad base-colector ($C_\mu$, entre terminales B y C):} Corresponde a la \textbf{capacidad de transición} ($C_{jc}$) de la unión base-colector polarizada en inversa. Se origina por la variación de la carga espacial de impurezas ionizadas en la ZCE colectora al variar la tensión $v_{bc}$. Aunque suele ser mucho menor que $C_\pi$, resulta crítica en circuitos reales debido al efecto Miller.
+    \end{itemize}
+
+    \item \textbf{Ganancia de corriente en cortocircuito $|\beta(f)|$:}
+    Cortocircuitando la salida en alterna ($v_{ce} = 0$), la capacidad $C_\mu$ queda conectada en paralelo con $C_\pi$ entre base y emisor. La corriente de entrada se divide entre $r_\pi$ y la capacidad equivalente $C_\pi + C_\mu$, de modo que:
+    \[
+    v_{be} = \frac{i_b}{\dfrac{1}{r_\pi} + j 2\pi f (C_\pi + C_\mu)} = \frac{r_\pi i_b}{1 + j 2\pi f r_\pi (C_\pi + C_\mu)}
+    \]
+    Sustituyendo en $i_c = g_m v_{be}$ (despreciando la corriente directa a través de $C_\mu$ a frecuencias por debajo de $f_T$), la ganancia de corriente en cortocircuito resulta:
+    \[
+    \beta(f) = \left.\frac{i_c}{i_b}\right|_{v_{ce}=0} = \frac{g_m r_\pi}{1 + j (f / f_\beta)} = \frac{\beta_0}{1 + j (f / f_\beta)}
+    \]
+    donde $\beta_0 = h_{fe} = g_m r_\pi$ es la ganancia a baja frecuencia. En escala logarítmica (diagrama de Bode de magnitud), $|\beta(f)|$ se mantiene constante igual a $\beta_0$ hasta la frecuencia de corte $f_\beta$ (donde cae $\SI{3}{\decibel}$, $|\beta(f_\beta)| = \beta_0/\sqrt{2}$), y a partir de $f_\beta$ desciende linealmente con una pendiente de $\SI{-20}{\decibel/\text{década}}$ hasta cruzar el valor unidad ($|\beta(f_T)| = 1$, es decir, $\SI{0}{\decibel}$) en la frecuencia de transición $f_T$.
+
+
+\begin{center}
+    \includegraphics[width=0.90\textwidth]{imagenes/tema5/BJT_C9.png}
+    \captionof{figure}{Modelo híbrido-$\pi$ de alta frecuencia con capacidades internas (izquierda) y respuesta en frecuencia del módulo de la ganancia de corriente en cortocircuito $|\beta(f)|$ (derecha).}
+    \label{fig:bjt_c9}
+\end{center}
+
+
+    \item \textbf{Relación entre $f_T$, $f_\beta$ y $h_{fe}$ y explicación física de la caída:}
+    \begin{itemize}
+        \item \textbf{Relaciones analíticas:} La frecuencia de corte en emisor común ($f_\beta$) y la frecuencia de transición o producto ganancia-ancho de banda ($f_T$, frecuencia a la que $|\beta(f_T)| = 1$) vienen dadas por:
+        \[
+        f_\beta = \frac{1}{2\pi r_\pi (C_\pi + C_\mu)} \approx \frac{1}{2\pi r_\pi C_\pi}
+        \]
+        \[
+        f_T = \beta_0 f_\beta = h_{fe} f_\beta = \frac{g_m}{2\pi (C_\pi + C_\mu)} \approx \frac{g_m}{2\pi C_\pi}
+        \]
+        \item \textbf{Por qué cae la ganancia a $\SI{-20}{\decibel/\text{década}}$ por encima de $f_\beta$:}
+        A medida que aumenta la frecuencia por encima de $f_\beta$, la reactancia capacitiva $X_C = \frac{1}{2\pi f (C_\pi + C_\mu)}$ se hace menor que la resistencia $r_\pi$. Como resultado, las capacidades $C_\pi$ y $C_\mu$ actúan como un cortocircuito progresivo que \textbf{desvía la mayor parte de la corriente alterna de entrada $i_b$ lejos de $r_\pi$}. De este modo, la tensión de control $v_{be}$ pasa a estar limitada por la capacidad ($v_{be} \approx \frac{i_b}{j 2\pi f (C_\pi + C_\mu)} \propto 1/f$) y, dado que $i_c = g_m v_{be}$, la ganancia $|\beta(f)| = |i_c/i_b|$ decae inversamente proporcional a la frecuencia ($|\beta(f)| \approx f_T / f \propto f^{-1}$), lo que equivale en escala logarítmica a una pendiente constante de $\SI{-20}{\decibel/\text{década}}$.
+    \end{itemize}
+\end{enumerate}
+\end{respuesta}
+
+%===================
+% Cuestión 10: Conmutación del BJT desde saturación profunda
+%===================
+\begin{cuestion}
+Al aplicar un pulso inverso en la base de un BJT que estaba en saturación profunda, la corriente de colector sigue valiendo $I_{C,\text{sat}}$ durante un tiempo antes de empezar a caer.
+\begin{enumerate}[label=\alph*)]
+    \item Explicar por qué.
+    \item Definir los cuatro tiempos de conmutación y decir cuál suele limitar la velocidad.
+    \item ¿Cómo se reduciría ese tiempo?
+\end{enumerate}
+\end{cuestion}
+
+\begin{respuesta}
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Por qué $I_C$ permanece constante en $I_{C,\text{sat}}$ tras aplicar el pulso inverso:}
+    Cuando un BJT opera en saturación profunda ($I_{B1} \gg I_{C,\text{sat}}/\beta_F$), ambas uniones están polarizadas en directa y se acumula una elevada \textbf{carga de portadores minoritarios en exceso} tanto en la base neutra ($Q_{Bx}$, exceso sobre el nivel necesario en el borde de activa) como en la región neutra del colector ($Q_C$).
+
+    Al conmutar bruscamente la tensión de entrada para llevar el transistor al corte, circula una corriente inversa de base ($-I_{B2}$) que comienza a extraer portadores. Sin embargo, mientras la concentración de minoritarios en el borde colector de la base se mantenga por encima del equilibrio térmico ($n_b(W_B) > n_{b0}$ en un NPN), la unión colector-base sigue polarizada en directa, la caída colector-emisor permanece próxima a $V_{CE,\text{sat}}$ y la corriente de colector continúa fijada por el circuito externo en $I_{C,\text{sat}} \approx V_{CC}/R_C$. Solo cuando la recombinación interna y la corriente inversa de base logran evacuar completamente el exceso de carga $Q_{Bx} + Q_C$, el transistor abandona la saturación, entra en activa directa y $I_C$ comienza a descender.
+
+    \item \textbf{Definición de los cuatro tiempos de conmutación y factor limitante:}
+    En la respuesta transitoria de un interruptor BJT ante un pulso rectangular de encendido (en $t = 0$) y apagado (en $t = t_{\text{off}}$), se definen cuatro intervalos temporales característicos:
+    \begin{enumerate}
+        \item \textbf{Tiempo de retardo ($t_d$, \textit{delay time}):} Intervalo transcurrido desde la aplicación del flanco de encendido en la entrada ($t = 0$) hasta que la corriente de colector alcanza el $10\%$ de su valor final ($0{,}1\,I_{C,\text{sat}}$). Corresponde al tiempo necesario para cargar las capacidades de transición de ambas uniones desde polarización inversa hasta el umbral de conducción de la unión emisor-base.
+        \item \textbf{Tiempo de subida ($t_r$, \textit{rise time}):} Tiempo que tarda $I_C$ en crecer desde el $10\%$ hasta el $90\%$ de $I_{C,\text{sat}}$, mientras el punto de operación atraviesa la región activa directa.
+        \item \textbf{Tiempo de almacenamiento ($t_s$, \textit{storage time}):} Tiempo transcurrido desde el instante en que se aplica el pulso inverso de apagado en la base hasta que $I_C$ comienza a disminuir y cae al $90\%$ de $I_{C,\text{sat}}$. Representa el tiempo requerido para evacuar la carga almacenada en exceso ($Q_{Bx} + Q_C$) propia de la saturación.
+        \item \textbf{Tiempo de bajada ($t_f$, \textit{fall time}):} Tiempo que emplea $I_C$ en descender desde el $90\%$ hasta el $10\%$ de $I_{C,\text{sat}}$, recorriendo de nuevo la región activa hasta alcanzar el corte.
+    \end{enumerate}
+    El tiempo que habitualmente es mayor y \textbf{limita la velocidad máxima de conmutación} en circuitos con saturación es el \textbf{tiempo de almacenamiento ($t_s$)}.
+
+    \item \textbf{Cómo reducir el tiempo de almacenamiento ($t_s$):}
+    El tiempo de almacenamiento viene determinado por el equilibrio entre la carga en exceso acumulada y la velocidad a la que se extrae ($t_s \approx \tau_s \ln\frac{I_{B1} + I_{B2}}{I_{C,\text{sat}}/\beta_F + I_{B2}}$). Puede reducirse mediante tres estrategias principales:
+    \begin{itemize}
+        \item \textbf{Enclavamiento mediante diodo Schottky (\textit{transistor Schottky}):} Se conecta un diodo metal-semiconductor (Schottky) en paralelo entre los terminales de base y colector. Dado que la barrera Schottky tiene una tensión de conducción menor ($\approx \SI{0.3}{\V}$) que la unión PN base-colector de silicio ($\approx \SI{0.6}{\V}$), cuando el transistor tiende a saturarse el diodo Schottky entra antes en conducción y desvía el exceso de corriente de base directamente hacia el colector. Esto mantiene el BJT justo en el borde de la saturación, evitando que la unión B-C se polarice fuertemente en directa y eliminando casi por completo la carga almacenada $Q_{Bx}$ (con lo que $t_s \approx 0$).
+        \item \textbf{Optimización del circuito de excitación de base:} Evitar una sobreexcitación excesiva en encendido (ajustando $I_{B1}$ apenas por encima de $I_{C,\text{sat}}/\beta_F$) y aumentar la corriente inversa de extracción $|I_{B2}|$ durante el apagado (por ejemplo, colocando un condensador acelerador o \textit{speed-up} en paralelo con la resistencia de base).
+        \item \textbf{Reducción de la vida media de minoritarios (dopado con oro):} En fabricación de transistores rápidos de conmutación se introducen átomos de oro (u otros centros profundos de recombinación) para disminuir la vida media $\tau$ en la base y el colector, acelerando la recombinación de la carga almacenada (a costa de reducir la ganancia $\beta_F$).
+    \end{itemize}
+\end{enumerate}
+
+
+\begin{center}
+    \includegraphics[width=0.90\textwidth]{imagenes/tema5/BJT_C10.png}
+    \captionof{figure}{Formas de onda de conmutación de un BJT saturado con definición de los tiempos $t_d$, $t_r$, $t_s$ y $t_f$ (izquierda), y transistor enclavado con diodo Schottky para minimizar $t_s$ (derecha).}
+    \label{fig:bjt_c10}
+\end{center}
+
+\end{respuesta}
