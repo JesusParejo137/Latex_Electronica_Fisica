@@ -363,3 +363,367 @@ donde en condición de banda plana ($V_G = V_{FB}$) la carga neta en el semicond
     Por consiguiente, la estructura se encuentra en \textbf{acumulación débil}: existe una ligera acumulación de electrones mayoritarios en la superficie del silicio y la carga del semiconductor es ligeramente negativa ($Q_s < 0$). Este resultado es coherente con una diferencia de funciones de trabajo $\phi_{ms} < 0$, ya que el aluminio posee menor función de trabajo que el silicio tipo N y cede electrones al semiconductor hasta alinear los niveles de Fermi en equilibrio.
 \end{enumerate}
 \end{respuesta}
+
+
+
+
+
+
+\newpage
+\section{Segundo Parcial 2026}
+%===================
+% Problema 01: Contacto metal-semiconductor tipo N (Unión óhmica)
+%===================
+\setcounter{problemacontador}{1}
+\begin{problema}[Contacto metal-semiconductor: identificación de la unión y análisis bajo polarización]
+¿Qué tipo de unión tendremos al poner en contacto íntimo el metal y el semiconductor cuyas bandas de energía (cuando ambos materiales están aislados) se representan en la figura? Dibujar el diagrama de bandas de la unión resultante en equilibrio térmico y justificar la respuesta basándose en dicho diagrama. A continuación, analizar cualitativamente el comportamiento de la unión bajo polarización externa de ambos signos.
+
+\begin{center}
+    \includegraphics[width=0.70\textwidth]{imagenes/examen2/E2_P1_enunciado.png}
+    \captionof{figure}{Diagramas de bandas de energía de un metal (izquierda, con función de trabajo $\phi_m$ y afinidad electrónica o profundidad de banda $\chi_m$ referidas al nivel de vacío) y un semiconductor tipo N (derecha, con afinidad electrónica $\chi_s$, función de trabajo $\phi_s > \phi_m$, banda de conducción $E_C$, nivel de Fermi $E_{FS}$ próximo a $E_C$ y banda de valencia $E_V$) cuando están aislados.}
+    \label{fig:e2_p1_enunciado}
+\end{center}
+\tcblower
+\textbf{1. Identificación del tipo de semiconductor y del tipo de unión}
+
+Observando los diagramas energéticos de los materiales aislados referidos al nivel de vacío ($E_{\text{vac}}$):
+\begin{itemize}
+    \item En el semiconductor, el nivel de Fermi $E_{FS}$ se encuentra situado en la mitad superior de la banda prohibida, muy próximo al fondo de la banda de conducción $E_C$. Por tanto, se trata de un \textbf{semiconductor extrínseco tipo N} (portadores mayoritarios: electrones).
+    \item Comparando las funciones de trabajo de ambos materiales, se cumple que $\phi_m < \phi_s$, lo que significa que, antes del contacto, el nivel de Fermi del metal $E_{FM}$ se encuentra energéticamente por encima del nivel de Fermi del semiconductor $E_{FS}$ ($E_{FM} > E_{FS}$).
+\end{itemize}
+
+Al poner en contacto ambos materiales con $\phi_m < \phi_s$ sobre un sustrato tipo N, se forma un \textbf{contacto óhmico} (unión óhmica no rectificadora).
+
+\textbf{2. Diagrama de bandas en equilibrio térmico y justificación física}
+
+Cuando ambos materiales entran en contacto íntimo sin tensión externa aplicada ($V = \SI{0}{\V}$), los electrones del metal (que ocupan estados de mayor energía alrededor de $E_{FM}$) fluyen espontáneamente hacia estados desocupados de menor energía en la banda de conducción del semiconductor hasta que se igualan ambos niveles de Fermi ($E_{FM} = E_{FS} = E_F$).
+
+Como consecuencia de esta transferencia de carga:
+\begin{itemize}
+    \item El \textbf{metal} adquiere una densidad superficial de carga \textbf{positiva} concentrada en la interfaz ($x = 0$).
+    \item El \textbf{semiconductor tipo N} recibe un exceso de electrones libres que se concentran en una delgada \textbf{región de acumulación} de anchura $d$ junto a la superficie ($0 < x < d$).
+    \item Al aumentar la concentración de electrones en la interfaz respecto al interior neutro ($n(0) > n_0$), la diferencia energética $E_C(x) - E_F$ debe disminuir al acercarse al contacto. Por ello, las bandas del semiconductor ($E_C$ y $E_V$) y el nivel de vacío se \textbf{curvan hacia abajo} en las proximidades de la interfaz, reflejando un salto de potencial de contacto $\phi_m - \phi_s = -eV_B < 0$.
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.72\textwidth]{imagenes/examen2/E2_P1_equilibrio.png}
+    \captionof{figure}{Diagrama de bandas de energía de la unión metal-semiconductor tipo N ($\phi_m < \phi_s$) en equilibrio térmico. El nivel de Fermi $E_F$ es horizontal y común a ambos materiales; en el metal aparecen cargas positivas superficiales en la interfaz y en el semiconductor se forma una zona de acumulación de electrones libres de anchura $d$ con las bandas $E_C$, $E_V$ y el nivel de vacío curvados hacia abajo hacia la interfaz.}
+    \label{fig:e2_p1_equilibrio}
+\end{center}
+
+Analizando las barreras energéticas que ven los electrones mayoritarios en equilibrio:
+\begin{itemize}
+    \item \textbf{Sentido Semiconductor $\to$ Metal:} Los electrones de la banda de conducción del semiconductor no encuentran ninguna barrera de potencial para entrar en el metal (pasan libremente descendiendo en energía).
+    \item \textbf{Sentido Metal $\to$ Semiconductor:} Para pasar desde el nivel de Fermi del metal hasta la banda de conducción en el volumen neutro del semiconductor, los electrones deben superar únicamente la pequeña diferencia energética $\phi_s - \chi_s$ (que es muy reducida en un semiconductor tipo N dopado, típicamente de unas pocas décimas de electronvoltio, fácilmente franqueable por agitación térmica).
+\end{itemize}
+
+Al no existir ninguna zona de vaciamiento ni barrera rectificadora significativa en ningún sentido, la unión se comporta como un \textbf{contacto óhmico}.
+
+\textbf{3. Análisis cualitativo bajo polarización externa}
+
+Al aplicar una diferencia de potencial externa $V$ entre el metal y el semiconductor, dado que la zona de acumulación interfacial posee una conductividad muy elevada (alta concentración de electrones libres), la resistencia de la interfaz es despreciable frente a la resistencia del volumen neutro del semiconductor. En consecuencia, \textbf{casi toda la caída de potencial externa se produce a lo largo de la región neutra del semiconductor}, inclinándose linealmente sus bandas de energía (caída óhmica $I R_{\text{sc}}$), mientras que la interfaz permanece prácticamente en equilibrio local con una concentración electrónica superficial fija $n(0) \approx n_0$ (el metal actúa como fuente o sumidero perfecto de electrones):
+
+\begin{itemize}
+    \item \textbf{Polarización positiva en el metal ($V_M > V_{SC}$, es decir, $V > 0$):} El nivel de Fermi del metal $E_{FM}$ desciende una cantidad $eV$ respecto al del semiconductor $E_{FSC}$. Los electrones de la banda de conducción del semiconductor fluyen sin ningún obstáculo hacia los estados vacíos del metal, estableciéndose una corriente elevada proporcional a la tensión aplicada.
+    \item \textbf{Polarización positiva en el semiconductor ($V_{SC} > V_M$, es decir, $V < 0$):} El nivel de Fermi del semiconductor $E_{FSC}$ desciende una cantidad $e|V|$ respecto a $E_{FM}$. Los electrones del metal se inyectan continuamente en el semiconductor superando con facilidad la reducida barrera térmica $\phi_s - \chi_s$ y siendo repuestos de inmediato por la reserva de acumulación, produciendo igualmente una conducción lineal sin bloqueo.
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.80\textwidth]{imagenes/examen2/E2_P1_polarizado.png}
+    \captionof{figure}{Diagrama de bandas del contacto óhmico metal-semiconductor tipo N bajo polarización externa: (a) voltaje positivo aplicado al metal ($V > 0$, flujo de electrones del semiconductor al metal sin barrera) y (b) voltaje positivo aplicado al semiconductor ($V < 0$, inyección de electrones del metal al semiconductor). En ambos casos el potencial cae linealmente en el volumen resistivo del semiconductor neutro.}
+    \label{fig:e2_p1_polarizado}
+\end{center}
+
+En definitiva, para ambas polaridades la relación corriente-voltaje es lineal y simétrica ($I = V / R$), verificando la ley de Ohm.
+\end{problema}
+
+\newpage
+%===================
+% Problema 02: Criterios de diseño de un transistor bipolar (BJT)
+%===================
+\begin{problema}[Criterios fundamentales de diseño de un transistor bipolar]
+¿Qué características estructurales y de dopado ha de tener un transistor bipolar (BJT) para que esté bien diseñado? Explicar detalladamente qué efecto físico y qué mejora en los parámetros eléctricos se consigue con cada una de ellas.
+\tcblower
+Para que un transistor bipolar (ya sea NPN o PNP) opere con alta eficiencia de transferencia de corriente, elevada ganancia y buen comportamiento como fuente de corriente controlada, su diseño debe satisfacer tres criterios fundamentales:
+
+\textbf{1. Anchura de base muy estrecha frente a la longitud de difusión ($W \ll L_{\text{dif,min,base}}$)}
+
+La anchura efectiva de la región neutra de la base ($W$) debe ser mucho menor que la longitud de difusión de los portadores minoritarios inyectados desde el emisor ($L_{nb}$ en un transistor NPN, o $L_{pb}$ en un PNP):
+\[
+W \ll L_{\text{dif,min,base}} = \sqrt{D_{\text{min,base}} \, \tau_{\text{min,base}}}
+\]
+
+\begin{itemize}
+    \item \textbf{Efecto físico:} Garantiza que el tiempo de tránsito de los portadores minoritarios atravesando la base por difusión sea mucho más corto que su tiempo de vida media de recombinación ($\tau_{\text{tr}} \ll \tau$). De este modo, prácticamente la totalidad de los portadores inyectados por el emisor alcanzan el borde de la zona de carga espacial (ZCE) de la unión colectora antes de recombinarse con los mayoritarios de la base, siendo barridos inmediatamente hacia el colector por el intenso campo eléctrico de dicha unión polarizada en inversa.
+    \item \textbf{Consecuencia eléctrica:} Se minimiza la componente de recombinación de la corriente de base ($I_{Bb} \to 0$), haciendo que el factor de transporte en la base tienda a la unidad ($\alpha_T \approx 1 - \frac{W^2}{2L_{\text{dif}}^2} \to 1$) y que la ganancia directa en base común se aproxime a su valor ideal ($\alpha_F \to 1$).
+\end{itemize}
+
+\textbf{2. Emisor mucho más impurificado que la base ($N_E \gg N_B$)}
+
+La concentración de impurezas dopantes en el emisor ($N_E$) debe ser varios órdenes de magnitud superior a la de la base ($N_B$): por ejemplo, $N_{DE} \gg N_{AB}$ en un transistor NPN, o $N_{AE} \gg N_{DB}$ en un PNP.
+
+\begin{itemize}
+    \item \textbf{Efecto físico:} Al polarizar en directa la unión emisor-base, se producen simultáneamente dos flujos de difusión opuestos: la inyección útil de portadores mayoritarios desde el emisor hacia la base, y la retroinyección indeseada de portadores mayoritarios desde la base hacia el emisor (que constituye la componente $I_{Ba}$ de la corriente de base). Al hacer $N_E \gg N_B$, la densidad de minoritarios en equilibrio en el emisor es despreciable frente a la de la base ($n_{e0}/p_{b0} = N_B / N_E \ll 1$), suprimiendo casi por completo la inyección de portadores desde la base hacia el emisor.
+    \item \textbf{Consecuencia eléctrica:} La corriente que cruza la unión emisor-base está formada casi exclusivamente por portadores procedentes del emisor, maximizando la eficiencia de inyección ($\gamma \to 1$). Junto con la primera condición, esto asegura que $\alpha_F \to 1$ y que la ganancia directa de corriente en emisor común sea muy elevada ($\beta_F = \frac{\alpha_F}{1 - \alpha_F} \gg 1$).
+\end{itemize}
+
+\textbf{3. Base significativamente más impurificada que el colector ($N_B \gg N_C$)}
+
+La concentración de dopado de la base ($N_B$) debe ser apreciablemente mayor que la del colector ($N_C$): por ejemplo, $N_{AB} \gg N_{DC}$ en un transistor NPN, formando una unión colector-base asimétrica ($P^+-N$ en NPN, o $N^+-P$ en PNP).
+
+\begin{itemize}
+    \item \textbf{Efecto físico:} Por neutralidad de carga en la zona de transición de la unión colectora ($N_B |x_b| = N_C |x_c|$), la ZCE penetra de forma inversamente proporcional al dopado de cada lado. Al ser $N_B \gg N_C$, cuando varía la tensión inversa aplicada al colector ($|V_{CB}|$), el ensanchamiento de la zona de vaciamiento tiene lugar casi íntegramente dentro del colector ligeramente dopado y apenas penetra en la base.
+    \item \textbf{Consecuencias eléctricas:}
+    \begin{enumerate}
+        \item \textbf{Mitigación del efecto Early (modulación de la anchura de base):} La anchura efectiva de la base neutra $W$ permanece prácticamente constante frente a variaciones de $V_{CE}$, evitando que cambie la pendiente del perfil de minoritarios en la base. Esto mantiene las curvas de salida $I_C(V_{CE})$ casi horizontales (elevada resistencia de salida $r_o$) y previene el fenómeno de perforación (\textit{punch-through}) de la base.
+        \item \textbf{Mayor tensión de ruptura colector-base:} Al extenderse la deplesión en una región poco dopada, el campo eléctrico máximo en la unión es menor para una misma tensión inversa, permitiendo que el transistor soporte tensiones $V_{CB}$ elevadas sin entrar en ruptura por avalancha.
+    \end{enumerate}
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.72\textwidth]{imagenes/examen2/E2_P2_diseno.png}
+    \captionof{figure}{Esquema de perfil de dopado asimétrico ($N_E \gg N_B \gg N_C$) y anchura de base estrecha ($W \ll L_{\text{dif}}$) en un transistor bipolar bien diseñado, mostrando la penetración preferente de la ZCE colectora hacia el colector poco dopado.}
+    \label{fig:e2_p2_diseno}
+\end{center}
+\end{problema}
+
+\newpage
+%===================
+% Problema 03: Identificación del régimen de operación de un BJT PNP a partir de perfiles de minoritarios
+%===================
+\begin{problema}[Análisis de las distribuciones de portadores minoritarios en un transistor bipolar PNP]
+En la figura se muestran las distribuciones espaciales de portadores minoritarios en las tres regiones neutras (emisor, base y colector) de un transistor bipolar PNP en un determinado punto de operación, donde se observa que las concentraciones en ambos bordes de la base superan el valor de equilibrio ($p_b(0) > p_{b0}$ y $p_b(W) > p_{b0}$), siendo mayor la concentración en el extremo del colector que en el del emisor ($p_b(W) > p_b(0)$).
+\begin{enumerate}[label=\alph*)]
+    \item ¿A qué región de funcionamiento del transistor corresponden estas distribuciones?
+    \item ¿De qué signo serán los voltajes $V_{BE}$ y $V_{CB}$?
+    \item ¿De qué orden de magnitud será la tensión $V_{CE}$, y será positiva o negativa?
+    \item ¿La corriente de colector $I_C$ será positiva o negativa (con el criterio estándar de corrientes entrantes al dispositivo)? Justificar detalladamente todas las respuestas.
+\end{enumerate}
+
+\begin{center}
+    \includegraphics[width=0.72\textwidth]{imagenes/examen2/E2_P3_enunciado.png}
+    \captionof{figure}{Perfiles espaciales de portadores minoritarios en las zonas neutras de un transistor PNP en saturación inversa: electrones $n_e(x')$ en el emisor P ($n_e(0) > n_{e0}$), huecos $p_b(x)$ creciendo linealmente en la base N desde $p_b(0) > p_{b0}$ hasta $p_b(W) > p_b(0)$, y electrones $n_c(x'')$ en el colector P ($n_c(0) > n_{c0}$).}
+    \label{fig:e2_p3_enunciado}
+\end{center}
+\tcblower
+\textbf{a) Región de funcionamiento del transistor}
+
+En un transistor PNP, los portadores minoritarios son los \textbf{huecos} en la base tipo N ($p_b(x)$) y los \textbf{electrones} en el emisor y el colector tipo P ($n_e(x')$ y $n_c(x'')$).
+
+De acuerdo con las relaciones de Boltzmann en las fronteras de la base ($x = 0$ junto al emisor y $x = W$ junto al colector):
+\[
+p_b(0) = p_{b0} \exp\left(\frac{e V_{EB}}{k_B T}\right), \qquad p_b(W) = p_{b0} \exp\left(\frac{e V_{CB}}{k_B T}\right)
+\]
+
+Dado que en ambos extremos de la base la concentración de huecos supera ampliamente la concentración de equilibrio térmico ($p_b(0) > p_{b0}$ y $p_b(W) > p_{b0}$, y análogamente $n_e(0) > n_{e0}$ y $n_c(0) > n_{c0}$), se deduce que \textbf{ambas uniones (emisor-base y colector-base) están polarizadas en directa}.
+
+Además, como el exceso de huecos en la base es mayor en el lado del colector que en el lado del emisor ($p_b(W) > p_b(0)$), la unión colector-base está más fuertemente polarizada en directa que la unión emisor-base, estableciéndose un flujo neto de portadores desde el colector hacia el emisor. Por tanto, el transistor se encuentra operando en la región de \textbf{saturación}, y más concretamente en \textbf{saturación inversa}.
+
+\textbf{b) Signo de los voltajes $V_{BE}$ y $V_{CB}$}
+
+En un transistor PNP, la región P de cada unión debe estar a mayor potencial que la región N (base) para quedar polarizada en directa:
+\begin{itemize}
+    \item \textbf{Unión Emisor-Base en directa ($V_{EB} > 0$):} El emisor (tipo P) está a mayor potencial que la base (tipo N), por lo que $V_E > V_B$. En consecuencia:
+    \[
+    V_{BE} = V_B - V_E < 0 \quad (\text{negativo})
+    \]
+    \item \textbf{Unión Colector-Base en directa ($V_{CB} > 0$):} El colector (tipo P) está a mayor potencial que la base (tipo N), por lo que $V_C > V_B$. En consecuencia:
+    \[
+    V_{CB} = V_C - V_B > 0 \quad (\text{positivo})
+    \]
+\end{itemize}
+
+Al cumplirse $p_b(W) > p_b(0)$, la relación entre las magnitudes de ambas tensiones directas es:
+\[
+V_{CB} > V_{EB} = |V_{BE}| > 0
+\]
+
+\textbf{c) Signo y orden de magnitud de la tensión $V_{CE}$}
+
+Aplicando la relación entre tensiones nodales de los tres terminales del transistor:
+\[
+V_{CE} = V_C - V_E = (V_C - V_B) + (V_B - V_E) = V_{CB} + V_{BE} = V_{CB} - |V_{BE}|
+\]
+
+\begin{itemize}
+    \item \textbf{Signo:} Puesto que la unión colectora está más polarizada en directa que la emisora ($V_{CB} > |V_{BE}|$), la diferencia resulta \textbf{positiva} ($V_{CE} > 0$).
+    \item \textbf{Orden de magnitud:} Tanto $V_{CB}$ como $|V_{BE}|$ corresponden a caídas de tensión de uniones PN de silicio polarizadas en directa, por lo que ambas son muy próximas entre sí (típicamente entre $\SI{0.5}{\V}$ y $\SI{0.7}{\V}$). Al restarse dos magnitudes positivas casi iguales, $V_{CE}$ es una tensión \textbf{muy pequeña}, del orden de las decenas o pocas centenas de milivoltios ($V_{CE} \sim \SI{0.05}{\V}\text{ a }\SI{0.2}{\V}$, es decir, $V_{CE} \gtrsim \SI{0}{\V}$).
+\end{itemize}
+
+\textbf{d) Signo de la corriente de colector $I_C$}
+
+Adoptando el criterio estándar en el que las corrientes terminales se consideran positivas cuando entran al dispositivo desde el circuito exterior, la corriente de colector $I_C$ resulta de sumar las dos contribuciones de difusión en la unión colector-base ($x = W$ en la base y $x'' = 0$ en el colector):
+\[
+I_C = e S \left( \left. D_{pb} \frac{dp_b(x)}{dx} \right|_{x=W} - \left. D_{nc} \frac{dn_c(x'')}{dx''} \right|_{x''=0} \right)
+\]
+
+Analizamos el sentido físico y el signo de cada contribución por separado:
+\begin{enumerate}
+    \item \textbf{Difusión de huecos desde el colector hacia la base:} Dado que $p_b(W) > p_b(0)$, el perfil lineal de huecos en la base presenta pendiente positiva ($\frac{dp_b}{dx} > 0$). Los huecos (carga $+e$) difunden desde el borde del colector hacia el borde del emisor, lo que equivale a una entrada de carga positiva por el terminal de colector hacia el interior de la base. Por tanto, su contribución es \textbf{positiva} ($I_{C,p} > 0$).
+    \item \textbf{Difusión de electrones desde la base hacia el colector:} Al estar la unión colector-base en directa ($V_{CB} > 0$), se inyectan electrones minoritarios desde la base (tipo N) hacia el colector (tipo P), por lo que $n_c(0) > n_{c0}$ y su perfil decrece exponencialmente hacia el interior del colector ($\frac{dn_c}{dx''} < 0$). Este flujo de electrones (carga $-e$) que se aleja de la unión hacia el terminal exterior de colector equivale a una corriente convencional entrante por el colector. Por tanto, esta contribución también es \textbf{positiva} ($I_{C,n} > 0$).
+\end{enumerate}
+
+Dado que ambas contribuciones tienen el mismo signo positivo, la corriente total de colector es inequívocamente \textbf{positiva} ($I_C > 0$).
+\end{problema}
+
+\newpage
+%===================
+% Problema 04: Régimen de carga, signos de carga y potenciales en una estructura MOS
+%===================
+\begin{problema}[Análisis del diagrama de bandas de una estructura MOS]
+En la figura se representa el diagrama de bandas de energía de una estructura metal-óxido-semiconductor (MOS) construida sobre un sustrato tipo P, en la que las bandas del semiconductor ($E_C$ y $E_V$) se curvan hacia arriba al aproximarse a la interfaz con el óxido y el borde de la banda de conducción del óxido desciende linealmente desde el metal hacia el semiconductor. Responder razonadamente a las siguientes cuestiones:
+\begin{enumerate}[label=\alph*)]
+    \item ¿En qué situación o régimen de carga se encuentra la superficie del semiconductor?
+    \item ¿De qué signo son las cargas en el metal, en el óxido y en el semiconductor?
+    \item ¿De qué signo son las caídas de potencial en el óxido ($V_{OX}$) y en el semiconductor ($\varphi_s$)?
+    \item ¿La carga existente en el semiconductor procede de impurezas ionizadas o de portadores libres?
+\end{enumerate}
+
+\begin{center}
+    \includegraphics[width=0.70\textwidth]{imagenes/examen2/E2_P4_enunciado.png}
+    \captionof{figure}{Diagrama de bandas de energía de una estructura MOS con sustrato tipo P ($E_{FSC}$ próximo a $E_V$ en el volumen neutro). Las bandas del óxido descienden de izquierda (metal) a derecha (semiconductor) con pendiente constante, y las bandas del semiconductor ($E_C$, $E_{Fi}$, $E_V$) se curvan hacia arriba al aproximarse a la interfaz óxido-semiconductor.}
+    \label{fig:e2_p4_enunciado}
+\end{center}
+\tcblower
+\textbf{a) Situación o régimen de carga del semiconductor}
+
+En el volumen neutro del semiconductor (zona derecha, donde las bandas son horizontales), el nivel de Fermi $E_{FSC}$ se sitúa próximo al borde de la banda de valencia $E_V$, lo que confirma que se trata de un \textbf{semiconductor tipo P} cuyos portadores mayoritarios son los huecos.
+
+Al aproximarse a la interfaz con el óxido (hacia la izquierda del semiconductor), las bandas de energía $E_C(x)$ y $E_V(x)$ se \textbf{curvan hacia arriba}, provocando que el borde de la banda de valencia $E_V(x)$ se acerque al nivel de Fermi $E_{FSC}$ (reduciéndose la diferencia $E_{FSC} - E_V(x)$). Dado que la concentración local de huecos depende exponencialmente de esta separación:
+\[
+p(x) = N_V \exp\left( \frac{E_V(x) - E_{FSC}}{k_B T} \right)
+\]
+la concentración superficial de huecos aumenta exponencialmente por encima del valor de equilibrio en el volumen neutro ($p(0) > p_{eq} \approx N_A$). Por tanto, la superficie del semiconductor se encuentra en régimen de \textbf{acumulación} (acumulación de portadores mayoritarios).
+
+\textbf{b) Signo de las cargas en el metal, en el óxido y en el semiconductor}
+
+\begin{itemize}
+    \item \textbf{Carga en el semiconductor ($Q_S > 0$):} Es \textbf{positiva}, formada por una delgada lámina superficial de huecos acumulados inmediatamente junto a la interfaz óxido-semiconductor.
+    \item \textbf{Carga en el metal de puerta ($Q_M < 0$):} Es \textbf{negativa}. Por neutralidad eléctrica global del condensador MOS ($Q_M + Q_S = 0$ en ausencia de cargas atrapadas en el óxido), en el electrodo metálico se deposita una carga superficial negativa (exceso de electrones) igual en magnitud y de signo opuesto a la del semiconductor.
+    \item \textbf{Carga en el óxido ($Q_{ox} = 0$):} En una estructura MOS ideal sin cargas fijas ni trampas en el aislante (lo que se refleja gráficamente en la pendiente constante y rectilínea de las bandas del óxido, indicativa de un campo eléctrico uniforme sin divergencia), la carga neta en el interior del óxido es \textbf{nula}.
+\end{itemize}
+
+\textbf{c) Signo de las caídas de potencial $V_{OX}$ y $\varphi_s$}
+
+En un diagrama de bandas de energía se representa la \textbf{energía potencial de los electrones} ($E = -eV$), de modo que una mayor altura energética implica un menor potencial electrostático:
+
+\begin{itemize}
+    \item \textbf{Caída de potencial en el óxido ($V_{OX} = V_{\text{metal}} - V_{\text{interfaz}} < 0$):} En el óxido, el extremo izquierdo (junto al metal) se encuentra a mayor energía electrónica que el extremo derecho (junto al semiconductor). Por tanto, el potencial electrostático del metal es inferior al de la interfaz y la caída de potencial en el óxido es \textbf{negativa} ($V_{OX} < 0$).
+    \item \textbf{Caída de potencial superficial en el semiconductor ($\varphi_s = V_{\text{interfaz}} - V_{\text{interior SC}} < 0$):} Las bandas del semiconductor se curvan hacia arriba al acercarse a la interfaz, de modo que la energía potencial electrónica en la interfaz (extremo izquierdo del semiconductor) es mayor que en el interior neutro (extremo derecho). En consecuencia, el potencial superficial respecto al volumen neutro es también \textbf{negativo} ($\varphi_s < 0$).
+\end{itemize}
+
+\textbf{d) Naturaleza de la carga en el semiconductor: portadores libres frente a impurezas ionizadas}
+
+La carga positiva presente en la interfaz del semiconductor procede de \textbf{portadores libres}, concretamente de \textbf{huecos mayoritarios} atraídos desde el volumen del sustrato tipo P hacia la interfaz por el campo eléctrico transversal.
+
+A diferencia de los regímenes de vaciamiento e inversión (donde los huecos son repelidos de la superficie y quedan al descubierto los iones aceptores fijos negativos $N_A^-$ de la red cristalina), en acumulación los átomos aceptores continúan neutralizados localmente por la elevada densidad de huecos móviles que se acumulan junto al óxido.
+
+\begin{center}
+    \includegraphics[width=0.72\textwidth]{imagenes/examen2/E2_P4_cargas.png}
+    \captionof{figure}{Distribución espacial de densidad de carga $\rho(x)$ y perfil de potencial electrostático $\varphi(x)$ en la estructura MOS en acumulación, ilustrando $Q_M < 0$ en el metal, $\rho_{ox} = 0$ en el óxido, $Q_S > 0$ por huecos libres en el semiconductor, y las caídas de potencial $V_{OX} < 0$ y $\varphi_s < 0$.}
+    \label{fig:e2_p4_cargas}
+\end{center}
+\end{problema}
+
+\newpage
+%===================
+% Problema 05: Cálculos cuantitativos en una estructura MOS sobre sustrato tipo P
+%===================
+\begin{problema}[Potencial superficial, voltaje de banda plana y voltaje umbral en una estructura MOS]
+Sobre un sustrato de Silicio tipo P, dopado con $N_A = 10^{15}\,\text{cm}^{-3}$ átomos de Boro, se ha construido una estructura MOS ideal. Todas las impurezas están ionizadas a temperatura ambiente ($T = \SI{300}{\kelvin}$) y no existen cargas atrapadas en el óxido ni estados de interfaz ($Q_{SS} = 0$). El espesor del óxido de silicio ($\text{SiO}_2$) de la estructura es $d = \SI{0.15}{\um}$.
+
+En la situación de polarización $V_G = -\SI{0.7}{\V}$, se sabe que en el óxido cae un potencial $V_{OX} = +\SI{0.4}{\V}$. Se pide determinar:
+\begin{enumerate}[label=\alph*)]
+    \item Para $V_G = -\SI{0.7}{\V}$, el potencial $\varphi_s$ que cae en el semiconductor y el régimen de carga en el que se encuentra la estructura.
+    \item El voltaje de banda plana ($V_{FB}$).
+    \item El voltaje umbral ($V_T$).
+    \item El régimen de operación en el que se encuentra la estructura en equilibrio ($V_G = \SI{0}{\V}$).
+\end{enumerate}
+
+\textbf{Datos del Silicio y $\text{SiO}_2$ a $\SI{300}{\kelvin}$:} $n_i = \SI{1.08e10}{\cm^{-3}}$, $\varepsilon_s = 11.7\,\varepsilon_0 \approx \SI{1.036e-12}{\F/\cm}$, $\varepsilon_{ox} = 3.8\,\varepsilon_0 \approx \SI{3.36e-13}{\F/\cm}$.
+\tcblower
+\textbf{Cálculo previo de los parámetros característicos de la estructura}
+
+En primer lugar, evaluamos el potencial de Fermi $\varphi_F$ del sustrato de Silicio tipo P ($N_A = 10^{15}\,\text{cm}^{-3}$) a $T = \SI{300}{\kelvin}$ ($\frac{k_B T}{e} \approx \SI{0.0259}{\V}$):
+\[
+\varphi_F = \frac{E_{Fi} - E_F}{e} = \frac{k_B T}{e} \ln\left(\frac{N_A}{n_i}\right) = (\SI{0.0259}{\V}) \cdot \ln\left(\frac{10^{15}}{\num{1.08e10}}\right) \approx +\SI{0.296}{\V}
+\]
+
+A continuación, calculamos la capacidad por unidad de área del aislante de espesor $d = \SI{0.15}{\um} = \SI{1.5e-5}{\cm}$:
+\[
+C_{ox} = \frac{\varepsilon_{ox}}{d} = \frac{\SI{3.36e-13}{\F/\cm}}{\SI{1.5e-5}{\cm}} = \SI{2.24e-8}{\F/\cm^2}
+\]
+
+\textbf{a) Potencial superficial $\varphi_s$ para $V_G = -\SI{0.7}{\V}$ y régimen de carga}
+
+Conocida la caída de tensión a través del óxido ($V_{OX} = +\SI{0.4}{\V}$), la densidad superficial de carga almacenada en el electrodo metálico de puerta es $Q_G = C_{ox} V_{OX} > 0$. Por neutralidad eléctrica global de la estructura ($Q_G + Q_S = 0$), la densidad superficial de carga inducida en el semiconductor es:
+\[
+Q_S = -C_{ox} V_{OX} = -(\SI{2.24e-8}{\F/\cm^2}) \times (\SI{0.4}{\V}) = -\SI{8.96e-9}{\coulomb/\cm^2} \approx -\SI{8.97e-9}{\coulomb/\cm^2}
+\]
+
+El signo negativo de la carga en el sustrato tipo P ($Q_S < 0$) indica que los huecos mayoritarios han sido repelidos de la superficie, dejando al descubierto una zona de vaciamiento con iones aceptores negativos fijos ($N_A^-$). Bajo la aproximación de vaciamiento total, la relación entre la carga superficial del semiconductor y el potencial superficial $\varphi_s > 0$ es:
+\[
+Q_S(\varphi_s) = -\sqrt{2 e N_A \varepsilon_s \varphi_s}
+\]
+
+Despejando el potencial superficial $\varphi_s$:
+\[
+\varphi_s = \frac{Q_S^2}{2 e N_A \varepsilon_s} = \frac{(-\SI{8.97e-9}{\coulomb/\cm^2})^2}{2 \times (\SI{1.6e-19}{\coulomb}) \times (10^{15}\,\text{cm}^{-3}) \times (\SI{1.036e-12}{\F/\cm})} \approx +\SI{0.243}{\V}
+\]
+
+\paragraph{Identificación del régimen de carga}
+Comparamos el potencial superficial obtenido ($\varphi_s = \SI{0.243}{\V}$) con el umbral de inversión fuerte ($2\varphi_F = 2 \times \SI{0.296}{\V} = \SI{0.592}{\V}$):
+\[
+0 < \varphi_s = \SI{0.243}{\V} < 2\varphi_F = \SI{0.592}{\V}
+\]
+Puesto que $\varphi_s$ es positivo pero estrictamente inferior a $2\varphi_F$, la superficie del semiconductor se encuentra en régimen de \textbf{vaciamiento} (deplesión).
+
+\textbf{b) Cálculo del voltaje de banda plana ($V_{FB}$)}
+
+El balance general de potenciales a través de una estructura MOS viene dado por la ecuación:
+\[
+V_G = V_{OX} + \varphi_s + V_{FB}
+\]
+donde $V_{FB} = \frac{\phi_{MS}}{e}$ al no existir cargas atrapadas en el óxido ($Q_{SS} = 0$). Sustituyendo los valores conocidos en el punto de polarización dado ($V_G = -\SI{0.7}{\V}$, $V_{OX} = +\SI{0.4}{\V}$ y $\varphi_s = +\SI{0.243}{\V}$):
+\[
+V_{FB} = V_G - V_{OX} - \varphi_s = -\SI{0.7}{\V} - \SI{0.4}{\V} - \SI{0.243}{\V} = -\SI{1.343}{\V}
+\]
+
+\textbf{c) Cálculo del voltaje umbral ($V_T$)}
+
+El voltaje umbral $V_T$ corresponde a la tensión de puerta necesaria para alcanzar el inicio de la inversión fuerte en la superficie del semiconductor ($\varphi_s = 2\varphi_F = \SI{0.592}{\V}$).
+
+En ese instante, la densidad superficial máxima de carga fija en la capa de vaciamiento es:
+\[
+Q_{S,\max} = Q_S(2\varphi_F) = -\sqrt{2 e N_A \varepsilon_s (2\varphi_F)} \approx -\SI{1.40e-8}{\coulomb/\cm^2}
+\]
+
+La caída de potencial correspondiente en el óxido en el umbral de inversión resulta:
+\[
+V_{OX,\text{umb}} = -\frac{Q_{S,\max}}{C_{ox}} = -\frac{-\SI{1.40e-8}{\coulomb/\cm^2}}{\SI{2.24e-8}{\F/\cm^2}} = +\SI{0.625}{\V} \quad (\text{o } +\SI{0.624}{\V} \text{ sin redondeos intermedios})
+\]
+
+Sumando las tres contribuciones en la expresión del voltaje umbral:
+\[
+V_T = -\frac{Q_{S,\max}}{C_{ox}} + 2\varphi_F + V_{FB} = \SI{0.624}{\V} + \SI{0.592}{\V} - \SI{1.343}{\V} = -\SI{0.127}{\V}
+\]
+
+\textbf{d) Régimen de operación en equilibrio térmico ($V_G = \SI{0}{\V}$)}
+
+Para un sustrato tipo P, las fronteras de tensión de puerta $V_G$ que delimitan los distintos regímenes de carga quedan ordenadas en el eje de potenciales de la siguiente manera:
+\[
+\underbrace{V_G < V_{FB} = -\SI{1.343}{\V}}_{\text{Acumulación}} \; < \; \underbrace{V_{FB} < V_G < V_T = -\SI{0.127}{\V}}_{\text{Vaciamiento (deplesión)}} \; < \; \underbrace{V_G \geq V_T = -\SI{0.127}{\V}}_{\text{Inversión fuerte}}
+\]
+
+\begin{center}
+    \includegraphics[width=0.78\textwidth]{imagenes/examen2/E2_P5_regimenes.png}
+    \captionof{figure}{Eje de tensiones de puerta $V_G$ de la estructura MOS sobre sustrato tipo P mostrando los intervalos de acumulación ($V_G < -\SI{1.343}{\V}$), vaciamiento ($-\SI{1.343}{\V} < V_G < -\SI{0.127}{\V}$) e inversión fuerte ($V_G \geq -\SI{0.127}{\V}$), destacando la ubicación del estado de equilibrio ($V_G = \SI{0}{\V}$) dentro de la región de inversión fuerte.}
+    \label{fig:e2_p5_regimenes}
+\end{center}
+
+Al evaluar el estado de equilibrio sin polarización externa ($V_G = \SI{0}{\V}$), comprobamos que:
+\[
+V_G = \SI{0}{\V} > V_T = -\SI{0.127}{\V}
+\]
+En consecuencia, en equilibrio térmico la superficie del semiconductor ya se encuentra en régimen de \textbf{inversión fuerte} (existe un canal superficial de electrones inducido de forma espontánea debido al valor fuertemente negativo de la diferencia de funciones de trabajo $\phi_{MS}/e = V_{FB} = -\SI{1.343}{\V}$).
+\end{problema}

@@ -1,0 +1,233 @@
+%=============================================================
+% TEMA 7: NANODISPOSITIVOS
+%=============================================================
+\chapter*{Tema 7. Nanodispositivos}
+\setcounter{chapter}{7}
+\setcounter{section}{0}
+\addcontentsline{toc}{chapter}{Tema 7. Nanodispositivos}
+%=============================================================
+% SECCIÓN 1: LA NANOESCALA. PROPIEDADES DEPENDIENTES DEL TAMAÑO
+%=============================================================
+\section{La nanoescala. Propiedades dependientes del tamaño}
+
+El continuo avance de las tecnologías de fabricación de semiconductores —como el crecimiento epitaxial por haces moleculares (MBE), la deposición química en fase vapor metalorgánica (MOCVD) y la nanolitografía de alta resolución— ha permitido fabricar estructuras y dispositivos electrónicos con dimensiones características del orden del \textbf{nanómetro} ($1\text{ nm} = 10^{-9}\text{ m}$), equivalentes a unas pocas decenas de capas atómicas.
+
+Cuando el tamaño de una región semiconductora se reduce hasta la nanoescala, sus dimensiones espaciales pasan a ser comparables a la \textbf{longitud de onda de De Broglie} ($\lambda = h/p$) de los portadores de carga (típicamente del orden de $10\text{ a }50\text{ nm}$ en semiconductores cristalinos). En este régimen, las leyes de la física clásica dejan de ser válidas y emergen \textbf{fenómenos de naturaleza estrictamente cuántica} que modifican radicalmente las propiedades electrónicas y ópticas del material:
+
+\begin{itemize}
+    \item \textbf{Cuantización de magnitudes físicas:} El confinamiento espacial de los electrones y huecos en regiones nanométricas restringe sus estados accesibles, dando lugar a valores discretos (cuantizados) de la energía, modificaciones abruptas en la densidad de estados y cuantización de la conductancia eléctrica en unidades del cuanto de conductancia ($G_0 = \frac{2e^2}{h}$).
+    \item \textbf{Transporte balístico:} Cuando la longitud activa del nanodispositivo es inferior al recorrido libre medio de los portadores ($\ell$), los electrones atraviesan la estructura sin sufrir apenas eventos de dispersión (\textit{scattering}) con impurezas ionizadas ni con fonones de la red. Este régimen de \textbf{transporte balístico} minimiza la disipación de potencia y permite alcanzar velocidades de conmutación extremadamente elevadas.
+    \item \textbf{Nuevos principios de funcionamiento y propiedades mejoradas:} Los nanodispositivos explotan efectos como el efecto túnel resonante o el blocaje de Coulomb, exhibiendo propiedades superiores a las de los materiales masivos (\textit{bulk}), tales como movilidades electrónicas ultrarrápidas o emisión óptica sintonizable mediante el tamaño geométrico.
+\end{itemize}
+
+Desde el punto de vista práctico, buena parte de los nuevos nanodispositivos semiconductores se basan en \textbf{heterouniones de semiconductores con diferente anchura de banda prohibida (\textit{gap})}, cuyas discontinuidades de banda generan barreras y pozos de potencial capaces de confinar los portadores de carga. En función del número de dimensiones espaciales en las que los portadores mantienen libertad de movimiento traslacional (o, equivalentemente, del número de dimensiones cuantizadas), se distinguen tres familias fundamentales de \textbf{estructuras cuánticas de baja dimensionalidad}:
+
+\begin{enumerate}
+    \item \textbf{Pozo cuántico (sistema 2D):} Los portadores están confinados en \textbf{una dimensión espacial} (por ejemplo, a lo largo del eje de crecimiento $z$) y pueden moverse libremente en las otras \textbf{dos dimensiones} ($x, y$), formando un gas bidimensional de electrones o huecos.
+    \item \textbf{Hilo cuántico (sistema 1D):} Los portadores están confinados en \textbf{dos dimensiones espaciales} y únicamente conservan movimiento libre a lo largo de \textbf{una dimensión} axial.
+    \item \textbf{Punto cuántico (sistema 0D):} Los portadores sufren confinamiento cuántico en las \textbf{tres dimensiones espaciales}, careciendo de grados de libertad traslacionales y presentando un espectro de energías completamente discreto.
+\end{enumerate}
+
+\newpage
+%=============================================================
+% SECCIÓN 2: NANOESTRUCTURAS SEMICONDUCTORAS DE BAJA DIMENSIONALIDAD
+%=============================================================
+\section{Nanoestructuras semiconductoras de baja dimensionalidad}
+
+\subsection*{Ejemplo 1. Pozo cuántico de AlGaAs-GaAs-AlGaAs (2D, pozo rectangular)}
+
+Un \textbf{pozo cuántico rectangular} bidimensional se obtiene intercalando una lámina ultradelgada de un semiconductor de banda prohibida estrecha (como el arseniuro de galio, $\text{GaAs}$, con $E_g = 1{,}4\text{ eV}$) entre dos capas envolventes de un semiconductor de banda prohibida más ancha (como la aleación ternaria $\text{Al}_x\text{Ga}_{1-x}\text{As}$, con $E_g = 2{,}0\text{ eV}$).
+
+\paragraph{Fabricación mediante crecimiento epitaxial}
+Estas nanoestructuras se fabrican mediante técnicas de \textbf{crecimiento epitaxial por haces moleculares (MBE)}:
+\begin{enumerate}
+    \item Se parte de un sustrato semiconductor monocristalino perfectamente pulido y limpio (habitualmente $\text{GaAs}$).
+    \item En condiciones de ultraalto vacío, se dirigen haces moleculares de los elementos constituyentes ($\text{Ga}$, $\text{Al}$, $\text{As}$) sobre el sustrato caliente, creciendo sucesivamente cada capa epitaxial con un control atómico del espesor deseado ($a \sim 5\text{--}20\text{ nm}$ para la capa central de $\text{GaAs}$).
+\end{enumerate}
+
+Debido a la diferencia entre las bandas prohibidas de ambos materiales ($\Delta E_g = 0{,}6\text{ eV}$), en las interfaces se producen discontinuidades abruptas en la banda de conducción ($\Delta E_c \approx 0{,}4\text{ eV}$) y en la banda de valencia ($\Delta E_v \approx 0{,}2\text{ eV}$), conformando un \textbf{pozo de potencial rectangular} en la dirección de crecimiento $z$ que atrapa tanto a los electrones en $E_C$ como a los huecos en $E_V$ (Figura~\ref{fig:t7_2_a}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/tema7/T7-2_a.png}
+    \caption{Diagrama de bandas de energía de un pozo cuántico rectangular $\text{AlGaAs}-\text{GaAs}-\text{AlGaAs}$, mostrando los niveles discretos confinados en las bandas de conducción y de valencia.}
+    \label{fig:t7_2_a}
+\end{figure}
+
+\paragraph{Cuantización de la energía y subbandas}
+Modelando en primera aproximación el confinamiento de los electrones en la banda de conducción como un \textbf{pozo de potencial rectangular de altura infinita y anchura $a$} a lo largo de la dirección $z$, la resolución de la ecuación de Schrödinger unidimensional impone que la energía asociada al movimiento transversal esté \textbf{cuantizada} en niveles discretos:
+\[
+E_n = \frac{\hbar^2 \pi^2}{2 m^* a^2} n^2, \qquad n = 1, 2, 3, \dots
+\]
+donde $m^*$ es la masa efectiva de los electrones en el $\text{GaAs}$ y $n$ es el número cuántico principal de confinamiento. De esta ecuación se deduce que los efectos cuánticos (separación entre niveles $\Delta E$) son tanto más pronunciados cuanto \textbf{menor es la masa efectiva $m^*$} del portador y \textbf{menor es la anchura $a$ del pozo}.
+
+Por el contrario, en el plano $(x, y)$ paralelo a las interfaces no existe ninguna barrera de potencial, por lo que el movimiento de los electrones es completamente libre. En consecuencia, la energía total de un electrón en el pozo cuántico viene dada por la suma de la energía discreta de confinamiento en $z$ y la energía cinética continua en el plano $(x, y)$:
+\[
+E(k_x, k_y, n) = \frac{\hbar^2}{2 m^*} (k_x^2 + k_y^2) + E_n
+\]
+
+Tal como ilustra la Figura~\ref{fig:t7_2_b}, cada nivel cuantizado $E_n$ del pozo unidimensional (izquierda) da origen a una \textbf{subbanda de energía} parabólica continua en el espacio de vectores de onda bidimensional $(k_x, k_y)$ (derecha), existiendo por tanto una subbanda de energía por cada valor del número cuántico $n$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.68\textwidth]{imagenes/tema7/T7-2_b.png}
+    \caption{Energía de los electrones en un pozo cuántico 2D: niveles discretos cuantizados en la dirección de confinamiento $z$ (izquierda) y subbandas parabólicas de energía correspondientes al movimiento libre en el plano $(x,y)$ para cada valor de $n$ (derecha).}
+    \label{fig:t7_2_b}
+\end{figure}
+
+\subsubsection{Densidad de estados de energía en sistemas 2D}
+
+En un sistema bidimensional (pozo cuántico de espesor $a$), el número de estados accesibles por unidad de área en el espacio recíproco bidimensional $(k_x, k_y)$ dentro de un anillo de radio $k = \sqrt{k_x^2 + k_y^2}$ y espesor $dk$ (incluyendo la degeneración de espín $g_s = 2$) es:
+\[
+g_{\text{2D}}(k)\,dk = 2 \cdot \frac{2\pi k\,dk}{(2\pi)^2} = \frac{k}{\pi}\,dk
+\]
+Dado que en cada subbanda se cumple $E - E_n = \frac{\hbar^2 k^2}{2m^*}$, diferenciando obtenemos $k\,dk = \frac{m^*}{\hbar^2}\,dE$. Dividiendo por el espesor $a$ del pozo para expresarlo por unidad de volumen, resulta que \textbf{la densidad de estados es constante e independiente de la energía dentro de cada subbanda}:
+\[
+Z_{\text{sub}}(E) = \frac{m^*}{\pi \hbar^2 a} \qquad (\text{para } E \geq E_n)
+\]
+
+Cada vez que la energía $E$ alcanza el umbral $E_n$ de una nueva subbanda, se incorporan nuevos estados posibles con una contribución adicional constante de valor $\frac{m^*}{\pi \hbar^2 a}$. De este modo, la densidad total de estados en un sistema 2D adopta la forma de una \textbf{función escalonada} con saltos abruptos exactamente en los valores cuantizados $E_1, E_2, E_3, \dots$ de la energía (Figura~\ref{fig:t7_2_c}):
+\[
+Z_{\text{2D}}(E) = \frac{m^*}{\pi \hbar^2 a} \sum_{n=1}^{\infty} \Theta(E - E_n)
+\]
+donde $\Theta$ representa la función escalón de Heaviside. Así, a una energía dada $E$, la densidad de estados es un múltiplo entero de $\frac{m^*}{\pi \hbar^2 a}$ igual al número de subbandas cuyo mínimo queda por debajo de $E$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{imagenes/tema7/T7-2_c.png}
+    \caption{Función densidad de estados escalonada $Z(E)$ para un gas bidimensional de electrones en un pozo cuántico, comparada con la curva continua parabólica $Z_{\text{3D}}(E) \propto \sqrt{E}$ del semiconductor tridimensional masivo.}
+    \label{fig:t7_2_c}
+\end{figure}
+
+Cuando la anchura $a$ del pozo aumenta hasta dimensiones macroscópicas ($a \to \infty$), los escalones se hacen infinitesimalmente estrechos y próximos entre sí, recuperándose en el límite tridimensional (3D) la curva continua estándar en la que la densidad de estados crece con la raíz cuadrada de la energía:
+\[
+Z_{\text{3D}}(E) = \frac{1}{2\pi^2} \left( \frac{2m^*}{\hbar^2} \right)^{3/2} \sqrt{E} \propto \sqrt{E}
+\]
+
+\newpage
+\subsection*{Ejemplo 2: Heterounión modulada en dopaje (2D, pozo triangular)}
+
+Otra forma fundamental de obtener un gas bidimensional de electrones (2DEG) sin necesidad de fabricar un doble pozo rectangular consiste en emplear una \textbf{heterounión modulada en dopaje} (\textit{modulation-doped heterojunction}), constituida por el contacto entre dos semiconductores diferentes:
+\begin{itemize}
+    \item Un \textbf{semiconductor de \textit{gap} ancho muy dopado} tipo $n$ (por ejemplo, $n^+\text{-Al}_x\text{Ga}_{1-x}\text{As}$).
+    \item Un \textbf{semiconductor de \textit{gap} estrecho sin dopar} o intrínseco (por ejemplo, $\text{GaAs}$ puro).
+\end{itemize}
+(Otras parejas de materiales habituales en esta tecnología son $\text{Si}-\text{SiGe}$, $\text{InAlAs}-\text{InGaAs}$ y $\text{AlGaN}-\text{GaN}$).
+
+\paragraph{Formación del pozo cuántico triangular}
+Antes de establecer el contacto entre ambos materiales (Figura~\ref{fig:t7_2_d}a), el nivel de Fermi $E_F$ en el $\text{AlGaAs}$ fuertemente dopado se encuentra muy próximo a su banda de conducción $E_C$, a una energía considerablemente superior al nivel de Fermi del $\text{GaAs}$ intrínseco, existiendo además una discontinuidad de banda de conducción $\Delta E_c$ en la interfaz.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/tema7/T7-2_d.png}
+    \caption{Diagrama de bandas de energía de una heterounión modulada en dopaje $n^+\text{-AlGaAs}/\text{GaAs}$: (a) materiales aislados antes del trasvase de carga; (b) en equilibrio térmico tras el contacto, mostrando la acumulación de electrones en un pozo triangular en el lado del $\text{GaAs}$.}
+    \label{fig:t7_2_d}
+\end{figure}
+
+Al ponerse en contacto ambos semiconductores y alcanzarse el equilibrio térmico (Figura~\ref{fig:t7_2_d}b), los electrones de los átomos donadores del $\text{AlGaAs}$ difunden hacia el $\text{GaAs}$, donde ocupan estados de menor energía en la banda de conducción. Esta transferencia de carga deja iones donadores positivos fijos ($+$) en la zona de vaciamiento del $\text{AlGaAs}$ y acumula una delgada lámina de carga electrónica móvil ($-$) en el $\text{GaAs}$ pegada a la interfaz.
+
+El intenso campo eléctrico dipolar generado curva fuertemente las bandas de energía en la interfaz, haciendo que el fondo de la banda de conducción ($E_C$) del $\text{GaAs}$ descienda por debajo del nivel de Fermi $E_F$. De este modo, los electrones que pasan al $\text{GaAs}$ quedan confinados electrostáticamente en una región nanométrica muy estrecha en la que el fondo de la banda de conducción adopta una forma aproximadamente triangular, modelándose como un \textbf{pozo de potencial triangular}.
+
+Al igual que en el pozo rectangular, el confinamiento cuántico tiene lugar únicamente en la dirección perpendicular a la heterounión (generando niveles discretos $E_1, E_2, \dots$), mientras que el movimiento sigue siendo completamente libre en las dos direcciones paralelas a la interfaz, dando lugar a \textbf{subbandas de energía} bidimensionales.
+
+\paragraph{Heterouniones simétricas y pozos cuánticos múltiples (PCM)}
+Si se crecen dos heterouniones simétricas $\text{AlGaAs}-\text{GaAs}-\text{AlGaAs}$ dopadas en las barreras, la forma del perfil de bandas depende directamente del espesor $a$ de la capa central de $\text{GaAs}$ (Figura~\ref{fig:t7_2_e}):
+\begin{itemize}
+    \item Si el espesor $a$ es grande (Figura~\ref{fig:t7_2_e}a), se forman \textbf{dos pozos triangulares independientes}, existiendo dos canales conductores paralelos de electrones pegados a cada una de las dos heterouniones.
+    \item Si el espesor $a$ se reduce hasta la escala nanométrica (Figura~\ref{fig:t7_2_e}b), ambos pozos se fusionan en un \textbf{único pozo cuántico rectangular} con un solo canal de electrones ocupando todo el espesor del pozo.
+\end{itemize}
+En ambos casos, los electrones pueden desplazarse a altísima velocidad en la dirección paralela a las heterouniones al encontrarse espacialmente alejados de las impurezas ionizadas. Asimismo, para aplicaciones optoelectrónicas de alta potencia se fabrican estructuras con numerosos pozos cuánticos suficientemente separados como para no interaccionar entre sí, denominadas \textbf{pozos cuánticos múltiples (PCM)}, que conservan los mismos niveles de energía que los pozos individuales pero multiplican el volumen activo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/tema7/T7-2_e.png}
+    \caption{Diagrama de bandas de energía de una doble heterounión simétrica $\text{AlGaAs}-\text{GaAs}-\text{AlGaAs}$: (a) para un espesor $a$ grande (formación de dos pozos triangulares); (b) para un espesor $a$ de escala nanométrica (formación de un único pozo cuántico rectangular).}
+    \label{fig:t7_2_e}
+\end{figure}
+
+\paragraph{Aplicación: el transistor MODFET (o HEMT)}
+La heterounión modulada en dopaje constituye la base física de los transistores \textbf{MODFET} (\textit{Modulation-Doped Field-Effect Transistor}, conocidos también como \textbf{HEMT}, \textit{High Electron Mobility Transistor}), cuya estructura básica se muestra en la Figura~\ref{fig:t7_2_f}. En este dispositivo, los electrodos de fuente ($S$) y drenador ($D$) contactan con el canal bidimensional formado en el $\text{GaAs}$ sin dopar, mientras que la puerta ($G$) modula la densidad de electrones en el pozo triangular a través de la capa dopada de $\text{Al}_x\text{Ga}_{1-x}\text{As}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/tema7/T7-2_f.png}
+    \caption{Estructura esquemática de un transistor MODFET (HEMT) basado en una heterounión modulada en dopaje $\text{Al}_x\text{Ga}_{1-x}\text{As}/\text{GaAs}$.}
+    \label{fig:t7_2_f}
+\end{figure}
+
+\begin{tcolorbox}[colback=red!5!white, colframe=red!80!black, title=\textbf{ATENCIÓN: PREGUNTA DE EXAMEN}]
+\textbf{¿Cuál es la utilidad principal de los pozos cuánticos en electrónica y cómo permiten que un transistor MODFET sea mucho más rápido que los transistores convencionales?}
+
+\tcblower
+\textbf{Respuesta:} Una de las aplicaciones tecnológicas más importantes de los pozos cuánticos (en particular, el pozo triangular formado en una heterounión modulada en dopaje) es la fabricación de \textbf{transistores MODFET (o HEMT)} de ultraalta velocidad.
+
+En un transistor MOSFET o MESFET convencional, los electrones del canal circulan por la misma región donde se encuentran los átomos donadores ionizados que los han suministrado, sufriendo frecuentes colisiones (\textit{scattering} coulombiano) con dichas impurezas, lo que degrada su movilidad. Por el contrario, en el \textbf{MODFET}:
+\begin{enumerate}
+    \item Los átomos dopantes se sitúan exclusivamente en la capa de \textit{gap} ancho ($\text{Al}_x\text{Ga}_{1-x}\text{As}$), mientras que los electrones cedidos caen y quedan confinados en el pozo cuántico del material de \textit{gap} estrecho ($\text{GaAs}$) \textbf{completamente sin dopar}.
+    \item El transporte de corriente entre fuente y drenador tiene lugar en la dirección paralela a la heterounión, \textbf{espacialmente separado y lejos de las impurezas ionizadas} que proporcionan los electrones.
+    \item Al suprimirse drásticamente la dispersión (\textit{scattering}) con impurezas, la \textbf{movilidad electrónica $\mu_n$ y la velocidad de saturación aumentan extraordinariamente} (especialmente a bajas temperaturas, pero también a temperatura ambiente). Esto reduce el tiempo de tránsito de los portadores bajo la puerta y permite fabricar \textbf{transistores mucho más rápidos, con menor ruido y capaces de operar a frecuencias muy elevadas} (microondas y ondas milimétricas).
+\end{enumerate}
+\end{tcolorbox}
+
+\newpage
+\subsubsection{Ejemplo 3: Superredes (minibandas)}
+
+Una \textbf{superred} (\textit{superlattice}) es una nanoestructura semiconductora periódica unidimensional formada por una sucesión alterna de múltiples pozos cuánticos muy estrechos de anchura $a$ separados por barreras de potencial muy delgadas de anchura $b$ (Figura~\ref{fig:t7_2_g}), configurando un cristal artificial de período espacial $d = a + b$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{imagenes/tema7/T7-2_g.png}
+    \caption{Evolución de los estados electrónicos al acoplar pozos cuánticos: (a) barrera de potencial única de anchura $b$ y altura $E_B$; (b) pozo cuántico aislado de anchura $a$ con niveles discretos; (c) superred periódica de período $d = a + b$ con barreras estrechas, donde el acoplamiento por efecto túnel desdobla los niveles en minibandas de energía.}
+    \label{fig:t7_2_g}
+\end{figure}
+
+Para comprender el origen físico de su estructura electrónica, comparamos los tres casos mostrados en la Figura~\ref{fig:t7_2_g}:
+\begin{itemize}
+    \item Cuando las barreras de potencial son anchas (pozos cuánticos independientes, Figura~\ref{fig:t7_2_g}b), las funciones de onda de los electrones decaen rápidamente dentro de cada barrera y los niveles discretos permanecen estrictamente localizados en cada pozo individual.
+    \item Por el contrario, en una \textbf{superred} (Figura~\ref{fig:t7_2_g}c), las barreras de anchura $b$ son suficientemente estrechas (típicamente de unos pocos nanómetros) como para que las funciones de onda de los pozos adyacentes se solapen apreciablemente a través de las barreras mediante \textbf{efecto túnel cuántico}.
+    \item Debido a esta interacción mutua entre pozos vecinos, los estados permitidos dejan de estar confinados en un único pozo y pasan a extenderse coherentemente a lo largo de toda la superred (estados tipo Bloch). Por el principio de exclusión y el acoplamiento entre niveles degenerados, cada nivel discreto $E_n$ del pozo aislado se desdobla en un conjunto cuasicontinuo de estados cercanos que forman una \textbf{minibanda de energía permitida}, separada de las siguientes por \textbf{minibandas prohibidas} (\textit{minigaps}).
+\end{itemize}
+
+\paragraph{Ingeniería de bandas a medida y aplicaciones}
+Este fenómeno es físicamente análogo al que ocurre con el potencial periódico de los átomos en un cristal natural y que da origen a las bandas de energía convencionales. Sin embargo, dado que las dimensiones $a$ y $b$ de la superred son mucho mayores que la distancia interatómica natural ($d = a + b \sim 5\text{--}20\text{ nm}$ frente a $a_0 \approx 0{,}5\text{ nm}$), las minibandas resultantes son \textbf{mucho más estrechas en energía} que las bandas de un cristal masivo. Además, al poder elegir libremente durante el crecimiento epitaxial los espesores $a$ y $b$ y las composiciones químicas, la periodicidad es totalmente controlable, lo que permite diseñar \textbf{bandas de energía ``a medida''} (\textit{bandgap engineering}).
+
+La principal utilidad de las superredes se basa en el \textbf{transporte vertical por efecto túnel resonante} a través de sus minibandas y en las transiciones ópticas entre subbandas. Esto permite fabricar dispositivos de resistencia diferencial negativa (osciladores de alta frecuencia), fotodetectores infrarrojos de pozo cuántico (QWIP) y \textbf{láseres de cascada cuántica (QCL)}, en los que un mismo electrón atraviesa sucesivamente decenas de períodos de la superred emitiendo un fotón en cada etapa.
+
+\subsubsection{Ejemplo 4: Puntos cuánticos (0D) e hilos cuánticos (1D)}
+
+A diferencia de los pozos cuánticos 2D —que se fabrican con enorme precisión mediante crecimiento planar epitaxial—, la obtención de estructuras confinadas en dos o tres dimensiones (\textbf{hilos cuánticos 1D} y \textbf{puntos cuánticos 0D}) requiere \textbf{técnicas de fabricación mucho más complejas y menos controlables} que el crecimiento epitaxial convencional, tales como la litografía de haz de electrones de ultraalta resolución combinada con grabado químico/iónico, el confinamiento electrostático mediante puertas nanométricas sobre un gas bidimensional de electrones, el autoensamblado epitaxial en modo Stranski-Krastanov o la síntesis química coloidal.
+
+\paragraph{Puntos cuánticos (sistemas 0D)}
+Los \textbf{puntos cuánticos} (\textit{quantum dots}, QD) son nanoestructuras semiconductoras en las que los portadores de carga están confinados en las \textbf{tres dimensiones espaciales} mediante barreras físicas o electrostáticas. Típicamente están constituidos por pequeños nanocristales o islas semiconductoras que agrupan del orden de $10^4\text{ a }10^6$ átomos (con diámetros de unos pocos nanómetros), logrados frecuentemente mediante procesos químicos coloidales o autoensamblado epitaxial (Figura~\ref{fig:t7_2_h}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{imagenes/tema7/T7-2_h.png}
+    \caption{Puntos cuánticos (0D): imágenes de microscopía de fuerza atómica (AFM) de nanocristales, esquema de punto cuántico coloidal núcleo-corteza, punto cuántico definido electrostáticamente sobre $\text{GaAs}/\text{AlGaAs}$ y función densidad de estados discreta formada por deltas de Dirac.}
+    \label{fig:t7_2_h}
+\end{figure}
+
+Modelando un punto cuántico como una caja de potencial tridimensional de dimensiones $a_x, a_y, a_z$ con barreras infinitas, el movimiento traslacional queda completamente suprimido y \textbf{solo existen niveles discretos de energía}:
+\[
+E_{n_1, n_2, n_3} = \frac{\hbar^2 \pi^2}{2 m^*} \left( \frac{n_1^2}{a_x^2} + \frac{n_2^2}{a_y^2} + \frac{n_3^2}{a_z^2} \right), \qquad n_1, n_2, n_3 = 1, 2, 3, \dots
+\]
+Por consiguiente, la densidad de estados $Z_{\text{0D}}(E)$ deja de ser una función continua y pasa a estar formada por una serie de picos infinitamente estrechos (deltas de Dirac) situados en las energías discretas permitidas (Figura~\ref{fig:t7_2_h}, abajo).
+
+Debido a esta cuantización total, los puntos cuánticos presentan propiedades físicas singulares:
+\begin{itemize}
+    \item \textbf{Átomos artificiales:} Su espectro de energías consiste en niveles discretos y no en bandas, comportándose de manera análoga a átomos individuales pero con la ventaja de que sus niveles energéticos pueden sintonizarse a voluntad modificando el tamaño del nanocristal.
+    \item \textbf{Energía de ionización y blocaje de Coulomb:} Presentan una energía de ionización bien definida (la energía necesaria para añadir o extraer un único electrón). Debido a su diminuta capacidad eléctrica $C$, la energía electrostática de carga de un solo electrón ($E_C = \frac{e^2}{2C}$) supera la agitación térmica ($k_B T$), dando lugar al fenómeno del \textbf{blocaje de Coulomb} (\textit{Coulomb blockade}): la presencia de un electrón en el interior del punto cuántico repele electrostáticamente e impide la entrada de otros electrones hasta que se aplica una tensión externa umbral.
+    \item \textbf{Aplicaciones:} En \textbf{optoelectrónica}, se emplean en detectores infrarrojos, \textbf{láseres de punto cuántico} de muy baja corriente umbral y alta estabilidad térmica, y emisores fluorescentes de distintos colores sintonizables por tamaño (pantallas QLED y marcadores biomédicos). En \textbf{nanoelectrónica}, el blocaje de Coulomb permite construir \textbf{transistores de un solo electrón (SET)} de ultrabajo consumo (Figura~\ref{fig:t7_2_i}, derecha) y bits cuánticos (cúbits) de estado sólido.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{imagenes/tema7/T7-2_i.png}
+    \caption{Aplicaciones de los puntos cuánticos: crecimiento autoensamblado de islas piramidales de $\text{InAs}$ sobre $\text{GaAs}$ para láseres de punto cuántico (izquierda) y micrografía electrónica de barrido (SEM) de un transistor de un solo electrón con isla cuántica central (derecha).}
+    \label{fig:t7_2_i}
+\end{figure}
+
+\paragraph{Hilos cuánticos (sistemas 1D)}
+Los \textbf{hilos cuánticos} (\textit{quantum wires}) son nanoestructuras alargadas en las que los portadores están confinados cuánticamente en dos dimensiones transversales y poseen \textbf{movimiento libre en una única dimensión} axial (por ejemplo, nanohilos semiconductores o \textbf{nanotubos de carbono}). Su espectro energético consta de subbandas unidimensionales cuya densidad de estados presenta picos singulares ($Z_{\text{1D}}(E) \propto (E - E_{n_1,n_2})^{-1/2}$) y en los que el transporte balístico exhibe conductancia cuantizada en múltiplos de $2e^2/h$.
+
+Actualmente tienen menos aplicaciones comerciales directas que los pozos cuánticos debido a la dificultad tecnológica de fabricarlos de forma masiva y perfectamente controlada, si bien constituyen una línea de investigación clave para futuras \textbf{interconexiones nanométricas en circuitos integrados} y transistores de efecto campo ultracompactos con puerta envolvente (GAA).

@@ -1,0 +1,594 @@
+%=============================================================
+%  DISPOSITIVOS OPTOELECTRÓNICOS
+%=============================================================
+\chapter*{Tema 6. Dispositivos optoelectrónicos}
+\setcounter{chapter}{6}
+\setcounter{section}{0}
+\addcontentsline{toc}{chapter}{Tema 6. Dispositivos optoelectrónicos}
+%=============================================================
+% SECCIÓN 1: DISPOSITIVOS DETECTORES DE LUZ: FOTODIODOS, FOTOTRANSISTORES
+%=============================================================
+\section{Dispositivos detectores de luz: fotodiodos, fototransistores}
+
+Los \textbf{fotodetectores} (o dispositivos detectores de luz) son dispositivos semiconductores capaces de detectar señales ópticas y convertirlas en señales eléctricas (corriente o tensión) mediante procesos electrónicos de absorción de fotones y generación de pares electrón-hueco. Cuando sobre el semiconductor inciden fotones con energía igual o superior a la anchura de la banda prohibida ($h\nu \geq E_g$), se promueven electrones de la banda de valencia a la banda de conducción, incrementando la densidad de portadores libres y modulando la corriente eléctrica del dispositivo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagenes/tema6/T6-1_0.png}
+\end{figure}
+
+%=============================================================
+% SUBSECCIÓN 1: FOTODIODOS
+%=============================================================
+\subsection{Fotodiodos}
+
+\paragraph{Fotodiodo PN convencional}
+Un \textbf{fotodiodo PN} es una unión PN diseñada para operar habitualmente en polarización inversa, en la cual la corriente inversa aumenta de forma proporcional con el flujo de fotones incidente.
+
+Desde el punto de vista físico, en las proximidades de la unión PN (la zona de carga espacial o zona de transición, de anchura $W$) existe un intenso campo eléctrico interno, que además se ve reforzado al aplicar una tensión externa en inversa ($V = -V_R < 0$). Este campo eléctrico es capaz de separar y barrer rápidamente los pares electrón-hueco fotogenerados (enviando los electrones hacia el lado N y los huecos hacia el lado P) antes de que puedan recombinarse y perderse.
+
+Por este motivo, la región más eficiente para que la radiación incida y genere portadores útiles sin que desaparezcan por recombinación es precisamente la \textbf{zona de transición}. Sin embargo, en una unión PN estándar dicha zona $W$ es muy estrecha, por lo que en la práctica la radiación óptica ilumina toda la unión PN (tanto la zona de carga espacial como las regiones neutras adyacentes).
+
+En ausencia de iluminación (oscuridad), la característica corriente-tensión del diodo sigue la ecuación ideal de Shockley:
+\[
+I = I_0 \left( \exp\left(\frac{eV}{k_B T}\right) - 1 \right)
+\]
+donde $I_0$ es la corriente inversa de saturación. Al iluminar la unión, se genera una \textbf{fotocorriente} $I_{ph} > 0$ que circula en sentido inverso (del lado N hacia el lado P), desplazando hacia abajo la curva característica:
+\[
+I = -I_{ph} + I_0 \left( \exp\left(\frac{eV}{k_B T}\right) - 1 \right)
+\]
+Cuando el fotodiodo trabaja en polarización inversa ($V = -V_R < 0$ con $V_R \gg k_B T / e$), el término exponencial resulta despreciable frente a la unidad y la corriente inversa total es directamente la suma de la corriente de oscuridad y la fotocorriente:
+\[
+I \approx -(I_0 + I_{ph})
+\]
+Por tanto, los fotodiodos operan en el \textbf{tercer cuadrante} de las características $I-V$ (tensión negativa y corriente negativa). Desde el punto de vista constructivo, para maximizar su sensibilidad se aumenta el área de la zona de transición, se incorpora un anillo de guarda (\textit{guard ring}) que evita rupturas prematuras en los bordes y se expone el semiconductor a través de una ventana transparente (a menudo dotada de lente) con un recubrimiento antirreflectante.
+
+\paragraph{Cálculo de la fotocorriente bajo iluminación uniforme}
+Consideremos una unión PN larga polarizada en inversa sometida a una \textbf{iluminación uniforme} en todo su volumen, caracterizada por una tasa de generación óptica $G_L$ (número de pares electrón-hueco generados por unidad de volumen y por unidad de tiempo, en $\text{cm}^{-3}\text{s}^{-1}$). En régimen estacionario, existen tres regiones del dispositivo que contribuyen a la densidad de corriente inversa total:
+
+\begin{enumerate}
+    \item \textbf{Zona de carga espacial (anchura $W$):} Todos los pares electrón-hueco generados dentro de la zona de transición son separados casi instantáneamente por el intenso campo eléctrico antes de recombinarse, originando una densidad de corriente de arrastre:
+    \[
+    J_{L1} = e G_L W
+    \]
+
+    \item \textbf{Electrones minoritarios desde el lado P:} En el interior neutro del semiconductor tipo P, la iluminación uniforme eleva la concentración estacionaria de electrones minoritarios hasta $n_{p0} + \delta n_p = n_{p0} + G_L \tau_{n0}$. Al estar la unión polarizada en inversa, en el borde $x = 0$ de la zona de transición la concentración cae a cero ($n_p(0) = 0$), estableciéndose un gradiente de concentración. Los electrones generados a una distancia inferior a su longitud de difusión $L_n = \sqrt{D_n \tau_{n0}}$ logran difundir hasta el borde de la zona de transición y son barridos hacia el lado N. Evaluando la densidad de corriente de difusión en $x = 0$ (y usando $D_n \tau_{n0} = L_n^2$), se obtiene:
+    \[
+    J_{n1} = e D_n \left.\frac{dn_p(x)}{dx}\right|_{x=0} = e D_n \frac{n_{p0} + G_L \tau_{n0}}{L_n} = e G_L L_n + \frac{e D_n n_{p0}}{L_n}
+    \]
+
+    \item \textbf{Huecos minoritarios desde el lado N:} De forma completamente simétrica, los huecos fotogenerados en la región neutra tipo N a una distancia menor que $L_p = \sqrt{D_p \tau_{p0}}$ del borde $x' = 0$ difunden hasta la unión y son barridos hacia el lado P, generando una densidad de corriente de difusión:
+    \[
+    J_{p1} = e D_p \left.\frac{dp_n(x')}{dx'}\right|_{x'=0} = e D_p \frac{p_{n0} + G_L \tau_{p0}}{L_p} = e G_L L_p + \frac{e D_p p_{n0}}{L_p}
+    \]
+\end{enumerate}
+
+Multiplicando la suma de las tres densidades de corriente por el área transversal $A$ de la unión, la corriente inversa total bajo iluminación resulta:
+\[
+I_{\text{inv}} = A (J_{L1} + J_{n1} + J_{p1}) = e A G_L (W + L_n + L_p) + e A \left( \frac{D_n n_{p0}}{L_n} + \frac{D_p p_{n0}}{L_p} \right) = I_{ph} + I_0
+\]
+Separando la corriente térmica de oscuridad $I_0$, la \textbf{fotocorriente neta} generada por la luz incidente es:
+\[
+I_{ph} = e A G_L (W + L_n + L_p)
+\]
+De esta expresión se deduce que, si logramos aumentar significativamente la anchura $W$ de la zona de transición, la contribución rápida de arrastre $e A G_L W$ pasa a ser la componente dominante frente a las corrientes lentas de difusión ($L_n, L_p$).
+
+\paragraph{Fotodiodos PIN}
+Para superar las limitaciones de estrechez de la zona de transición en los diodos PN convencionales, se diseña el \textbf{fotodiodo PIN}, que consiste en interponer una región semiconductora \textbf{intrínseca} (o muy ligeramente dopada) larga, de longitud $W$, entre dos regiones fuertemente dopadas $p^+$ y $n^+$ (estructura $p^+ - i - n^+$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.58\textwidth]{imagenes/tema6/T6-1_a.png}
+    \caption{Fotodiodo PIN polarizado en inversa: (a) estructura $p^+-i-n^+$ con región intrínseca de longitud $W$; (b) atenuación exponencial del flujo de fotones incidente $\Phi(x)$ a través de la región intrínseca.}
+    \label{fig:t6_1_a}
+\end{figure}
+
+Las características fundamentales del fotodiodo PIN son las siguientes:
+\begin{enumerate}
+    \item \textbf{Zona de vaciamiento extendida:} Al polarizar el dispositivo en inversa con una tensión $V_R$, prácticamente toda la caída de potencial se produce en la región intrínseca. De este modo, \textbf{toda la región intrínseca de longitud $W$ actúa como zona de vaciamiento (transición)} con un campo eléctrico uniforme e intenso, maximizando el volumen de captura eficiente de fotones y aumentando notablemente la fotocorriente.
+    \item \textbf{Mayor velocidad de respuesta:} Al incrementarse el espesor $W$ de la zona de carga espacial, \textbf{se reduce drásticamente la capacidad de la unión} ($C_j = \frac{\varepsilon_s A}{W}$), lo que disminuye la constante de tiempo $RC$ y mejora sustancialmente la velocidad de respuesta (ancho de banda) del detector.
+    \item \textbf{Posible absorción no uniforme de la luz:} Si la radiación incide, por ejemplo, a través del lado $p^+$ (Figura~\ref{fig:t6_1_a}b), el flujo de fotones $\Phi(x)$ disminuye exponencialmente conforme penetra en el semiconductor según la ley de absorción óptica $\Phi(x) = \Phi_0 e^{-\alpha x}$ (donde $\alpha$ es el coeficiente de absorción). Si la región intrínseca $W$ es demasiado larga o el coeficiente de absorción es muy alto, la intensidad de la radiación decrecerá considerablemente antes de llegar al lado $n^+$. Por ello, en el diseño de un fotodiodo PIN debe alcanzarse un compromiso entre elegir $W$ suficientemente grande para absorber la mayor parte de los fotones (y reducir la capacidad $C_j$) y mantener $W$ lo bastante contenido para evitar tiempos de tránsito excesivos de los portadores.
+\end{enumerate}
+
+\subsubsection{Fotodiodos de avalancha}
+
+Un \textbf{fotodiodo de avalancha} (APD, \textit{Avalanche Photodiode}) posee una estructura análoga a la de un fotodiodo PN o PIN, pero opera sometido a una \textbf{polarización inversa muy intensa}, próxima a la tensión de ruptura por avalancha del dispositivo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.52\textwidth]{imagenes/tema6/T6-1_b.png}
+    \caption{Esquema físico de multiplicación de portadores por ionización por impacto en la zona de transición de un fotodiodo de avalancha (APD).}
+    \label{fig:t6_1_b}
+\end{figure}
+
+En la zona de transición se produce la generación primaria de pares electrón-hueco debida a la absorción de los fotones incidentes. Debido al elevadísimo campo eléctrico aplicado, los portadores fotogenerados son fuertemente acelerados y adquieren energía cinética suficiente como para arrancar electrones de valencia al colisionar con los átomos de la red cristalina, originando \textbf{pares electrón-hueco adicionales por ionización por impacto}.
+
+Estos portadores secundarios vuelven a ser acelerados y generan a su vez nuevos pares, desencadenando una \textbf{avalancha de portadores} controlada. El resultado es que \textbf{la fotocorriente queda amplificada internamente} dentro del propio detector por un factor de multiplicación $M > 1$ ($I_{ph,\text{APD}} = M \cdot I_{ph}$), lo que proporciona una sensibilidad muy superior a la de los fotodiodos convencionales. Sin embargo, el principal inconveniente que presenta este dispositivo es un \textbf{mayor nivel de ruido eléctrico}, debido a la naturaleza estadística y fluctuante del proceso de multiplicación por avalancha, además de requerir tensiones de alimentación elevadas y bien estabilizadas.
+
+\subsubsection{Fototransistores}
+
+El \textbf{fototransistor bipolar} es un transistor de unión bipolar (habitualmente de tipo NPN) diseñado con una ventana óptica y una unión colector-base de gran superficie expuesta a la radiación incidente. La idea fundamental de funcionamiento consiste en \textbf{amplificar la fotocorriente $I_{ph}$ haciendo que forme parte de la corriente de base}, aprovechando así la ganancia de corriente propia del transistor.
+
+Por lo general, el fototransistor opera en configuración de \textbf{base flotante}, es decir, con el terminal de base desconectado y sin polarización externa, de modo que la corriente externa de base es nula:
+\[
+I_B = 0 \qquad \Longrightarrow \qquad I_C = -I_E
+\]
+Aplicando una tensión positiva entre colector y emisor ($V_{CE} > 0$), la unión colector-base queda polarizada en inversa ($V_{CB} > 0$), mientras que los huecos fotogenerados que se acumulan en la región de base polarizan ligeramente en directa la unión base-emisor ($V_{BE} > 0$), permitiendo la inyección masiva de electrones desde el emisor hacia el colector.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{imagenes/tema6/T6-1_c.png}
+    \caption{(a) Sección transversal de un fototransistor bipolar NPN; (b) diagrama de bloques y flujos de corriente del fototransistor en configuración de base flotante.}
+    \label{fig:t6_1_c}
+\end{figure}
+
+\paragraph{Deducción de la corriente amplificada}
+Partimos de las ecuaciones de Ebers-Moll para un transistor bipolar NPN en ausencia de iluminación, donde la corriente de colector viene dada por:
+\[
+I_C = -\alpha_F I_E - I_{CO} \left( e^{-e V_{CB} / k_B T} - 1 \right)
+\]
+siendo $\alpha_F$ la ganancia de corriente directa en base común e $I_{CO}$ la corriente inversa de saturación de la unión colector-base.
+
+Al iluminar la unión colectora, la generación óptica de pares electrón-hueco añade una fotocorriente $I_{ph}$ en sentido inverso (de colector hacia base):
+\[
+I_C = -\alpha_F I_E - I_{CO} \left( e^{-e V_{CB} / k_B T} - 1 \right) + I_{ph}
+\]
+Dado que la unión colector-base se encuentra polarizada en inversa ($V_{CB} > 0$ con $V_{CB} \gg k_B T / e$), podemos despreciar el término exponencial frente a $-1$, quedando:
+\[
+I_C = -\alpha_F I_E + I_{CO} + I_{ph}
+\]
+
+Sustituyendo la condición de base flotante $I_E = -I_C$:
+\[
+I_C = \alpha_F I_C + I_{CO} + I_{ph} \implies I_C (1 - \alpha_F) = I_{CO} + I_{ph}
+\]
+Despejando $I_C$ y recordando que la ganancia de corriente en emisor común es $\beta_F = \frac{\alpha_F}{1 - \alpha_F}$ (lo que equivale a $\frac{1}{1 - \alpha_F} = 1 + \beta_F$), obtenemos:
+\[
+I_C = \frac{I_{CO} + I_{ph}}{1 - \alpha_F} = (1 + \beta_F)(I_{CO} + I_{ph})
+\]
+
+Comprobamos así que se obtiene efectivamente una \textbf{corriente amplificada} en un factor $(1 + \beta_F)$, presentando además un nivel de ruido significativamente menor que el de un fotodiodo de avalancha.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.52\textwidth]{imagenes/tema6/T6-1_d.png}
+    \caption{Esquema del circuito equivalente de un fototransistor, mostrando el fotodiodo colector-base ($I_{ph}$), su capacidad de unión $C_{CB}$ y la corriente amplificada $\beta_F I_{ph}$.}
+    \label{fig:t6_1_d}
+\end{figure}
+
+No obstante, la principal \textbf{desventaja} del fototransistor reside en que, para captar eficientemente la luz incidente, se requiere una \textbf{elevada área en la unión colector-base (BC)}. Esto incrementa considerablemente su capacidad de unión $C_{CB}$ (además multiplicada por el efecto Miller en configuración de emisor común), lo que \textbf{deteriora severamente la respuesta en frecuencia} y limita su uso a aplicaciones de baja o media velocidad frente a los fotodiodos PIN.
+
+\newpage
+%=============================================================
+% SECCIÓN 2: CÉLULAS SOLARES
+%=============================================================
+\section{Células solares}
+
+Las \textbf{células solares} (o células fotovoltaicas) son dispositivos semiconductores que convierten directamente la radiación óptica incidente (energía solar) en energía eléctrica útil mediante el efecto fotovoltaico.
+
+Para aprovechar eficazmente el espectro de la radiación solar, el material semiconductor empleado debe poseer una anchura de banda prohibida $E_g$ adecuada al rango espectral de mayor irradiancia. Solo los fotones incidentes con energía $h\nu \geq E_g$ (es decir, con longitud de onda $\lambda \leq \lambda_c = \frac{hc}{E_g}$) pueden ser absorbidos para generar pares electrón-hueco; el exceso de energía $(h\nu - E_g)$ se disipa térmicamente en la red cristalina en forma de fonones, mientras que los fotones con $h\nu < E_g$ atraviesan el semiconductor sin ser absorbidos. En la Figura~\ref{fig:t6_1_e} se muestra la distribución espectral de la radiación solar fuera de la atmósfera (AM0, $1353\text{ W/m}^2$) y sobre la superficie terrestre (AM1, $925\text{ W/m}^2$), indicando las longitudes de onda de corte $\lambda_c$ para el arseniuro de galio ($\text{GaAs}$, $\lambda_c = 0{,}87\,\mu\text{m}$) y el silicio ($\text{Si}$, $\lambda_c = 1{,}1\,\mu\text{m}$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{imagenes/tema6/T6-1_e.png}
+    \caption{Irradiancia espectral solar en condiciones AM0 (fuera de la atmósfera) y AM1 (en la superficie terrestre), mostrando el rango visible y las longitudes de onda umbral de absorción para $\text{GaAs}$ y $\text{Si}$.}
+    \label{fig:t6_1_e}
+\end{figure}
+
+\paragraph{Principio de funcionamiento y circuito equivalente}
+Desde el punto de vista estructural, una célula solar es esencialmente una \textbf{unión PN de gran superficie sin polarización externa}, conectada únicamente a una resistencia de carga $R_L$. Su esquema físico es análogo al de un fotodiodo, pero operando sin fuente de alimentación externa: dado que el objetivo es \textbf{extraer potencia eléctrica} del sistema, no tendría sentido aportar un voltaje externo para polarizarlo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.60\textwidth]{imagenes/tema6/T6-1_f.png}
+    \caption{Esquema físico de una célula solar de unión PN iluminada conectada a una resistencia de carga $R_L$.}
+    \label{fig:t6_1_f}
+\end{figure}
+
+Cuando la radiación óptica incide sobre la unión PN, los fotones absorbidos generan pares electrón-hueco. El campo eléctrico interno de la zona de transición (dirigido desde el lado $n$ hacia el lado $p$) barre los electrones fotogenerados hacia la región $n$ y los huecos hacia la región $p$. Esta acumulación de carga positiva en el terminal $p$ y negativa en el terminal $n$ induce una diferencia de potencial directa $V > 0$ entre los extremos de la célula (separando los cuasi-niveles de Fermi en una energía $eV$, que alcanza su máximo $eV_{OC}$ en circuito abierto) e impulsa una corriente eléctrica a través de la resistencia de carga $R_L$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{imagenes/tema6/T6-1_g.png}
+    \caption{Diagrama de bandas de energía de la célula solar iluminada en circuito abierto (izquierda) y circuito equivalente eléctrico conectado a una resistencia de carga $R_L$ (derecha).}
+    \label{fig:t6_1_g}
+\end{figure}
+
+El circuito equivalente de la célula solar ideal (Figura~\ref{fig:t6_1_g}, derecha) consiste en una fuente de corriente $I_{ph}$ (correspondiente a la corriente fotogenerada) en paralelo con un diodo ideal en oscuridad, cuya corriente viene dada por la ecuación de Shockley. Aplicando la ley de Kirchhoff en el nodo superior con el criterio habitual de signos del diodo (corriente $I$ positiva entrante por el terminal $p$), la corriente que circula por el circuito viene dada por:
+\[
+I = I_0 \left( \exp\left(\frac{eV}{k_B T}\right) - 1 \right) - I_{ph}
+\]
+donde $I_0$ es la corriente inversa de saturación de la unión en oscuridad. Por su parte, aplicando la ley de Ohm sobre la resistencia de carga $R_L$, la caída de tensión en bornes de la célula verifica:
+\[
+V = -I R_L \qquad \Longleftrightarrow \qquad I = -\frac{V}{R_L}
+\]
+
+\paragraph{Característica $I-V$ en el cuarto cuadrante y parámetros de rendimiento}
+Al representar la característica corriente-tensión de la célula iluminada, la zona activa de generación fotovoltaica se sitúa en el \textbf{cuarto cuadrante} ($V > 0$ e $I < 0$). En esta región, el producto de tensión por corriente es negativo ($P = I \cdot V < 0$), lo que significa físicamente que \textbf{el dispositivo entrega potencia eléctrica} al circuito exterior en lugar de consumirla. El punto de trabajo exacto viene determinado por la intersección entre la curva $I(V)$ de la célula y la recta de carga $I = -V/R_L$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.52\textwidth]{imagenes/tema6/T6-1_h.png}
+    \caption{Característica corriente-tensión en el cuarto cuadrante de una célula solar iluminada, mostrando la corriente de cortocircuito $I_L$, la tensión de circuito abierto $V_{OC}$, la recta de carga y el rectángulo de máxima potencia $(V_{mp}, I_{mp})$.}
+    \label{fig:t6_1_h}
+\end{figure}
+
+Los parámetros fundamentales que caracterizan el comportamiento de la célula solar son:
+\begin{enumerate}
+    \item \textbf{Tensión en circuito abierto ($V_{OC}$):} Es la tensión máxima que aparece en bornes de la célula cuando los terminales están abiertos ($R_L \to \infty$), por lo que la corriente neta es nula ($I = 0$):
+    \[
+    0 = I_0 \left( \exp\left(\frac{eV_{OC}}{k_B T}\right) - 1 \right) - I_{ph} \implies V_{OC} = \frac{k_B T}{e} \ln\left(1 + \frac{I_{ph}}{I_0}\right)
+    \]
+
+    \item \textbf{Corriente en cortocircuito ($I_L$ o $I_{sc}$):} Es la corriente máxima que suministra la célula cuando sus terminales se cortocircuitan ($R_L = 0$), de modo que la tensión en bornes es nula ($V = 0$):
+    \[
+    I_L = -I_{ph}
+    \]
+
+    \item \textbf{Punto de máxima potencia ($V_{mp}$, $I_{mp}$):} La potencia eléctrica asociada al dispositivo (negativa en el cuarto cuadrante al ser entregada a la carga) viene dada por:
+    \[
+    P = I V = V I_0 \left( \exp\left(\frac{eV}{k_B T}\right) - 1 \right) - I_{ph} V
+    \]
+    Para hallar el valor de tensión $V_{mp}$ que maximiza la potencia entregada a la carga, derivamos $P$ respecto a $V$ e igualamos a cero:
+    \[
+    \frac{\partial P}{\partial V} = I_0 \left( \exp\left(\frac{eV_{mp}}{k_B T}\right) - 1 \right) + V_{mp} I_0 \frac{e}{k_B T} \exp\left(\frac{eV_{mp}}{k_B T}\right) - I_{ph} = 0
+    \]
+    Reagrupando términos, se obtiene la ecuación trascendente:
+    \[
+    \left( 1 + \frac{e V_{mp}}{k_B T} \right) \exp\left(\frac{e V_{mp}}{k_B T}\right) = 1 + \frac{I_{ph}}{I_0}
+    \]
+    Esta ecuación se resuelve numéricamente para obtener el voltaje de máxima potencia $V_{mp}$. Sustituyendo dicho valor en la ecuación característica, se obtiene la corriente óptima correspondiente:
+    \[
+    I_{mp} = I_0 \left( \exp\left(\frac{e V_{mp}}{k_B T}\right) - 1 \right) - I_{ph}
+    \]
+    Gráficamente, el producto $P_m = |I_{mp}| V_{mp}$ corresponde al área del mayor rectángulo inscribible bajo la curva en el cuarto cuadrante (Figura~\ref{fig:t6_1_h}), y se alcanza conectando una resistencia de carga óptima $R_{L,\text{opt}} = -V_{mp}/I_{mp}$.
+
+    \item \textbf{Eficiencia de conversión ($\eta$):} Se define como la relación porcentual entre la potencia eléctrica máxima entregada por la célula ($P_m = |I_{mp}| V_{mp}$) y la potencia óptica total incidente sobre su superficie ($P_{\text{in}}$):
+    \[
+    \eta = \frac{P_m}{P_{\text{in}}} \times 100\% = \frac{|I_{mp}| V_{mp}}{P_{\text{in}}} \times 100\%
+    \]
+\end{enumerate}
+
+\begin{ejemplo}[Voltaje de circuito abierto de una célula solar de unión PN]
+Considere una unión PN de silicio a $T = 300\text{ K}$ ($V_t = \frac{k_B T}{e} = 0{,}0259\text{ V}$ y $n_i = 1{,}5 \times 10^{10}\text{ cm}^{-3}$) con los siguientes parámetros estructurales:
+\begin{align*}
+    N_a &= 5 \times 10^{18}\text{ cm}^{-3}, & D_n &= 25\text{ cm}^2/\text{s}, & \tau_{n0} &= 5 \times 10^{-7}\text{ s} \\
+    N_d &= 10^{16}\text{ cm}^{-3}, & D_p &= 10\text{ cm}^2/\text{s}, & \tau_{p0} &= 10^{-7}\text{ s}
+\end{align*}
+Suponiendo que bajo iluminación solar la densidad de fotocorriente generada es $J_L = \frac{I_{ph}}{A} = 15\text{ mA/cm}^2$, determine el voltaje en circuito abierto $V_{OC}$ y compárelo con el potencial de contacto $V_{bi}$ de la unión.
+
+\tcblower
+\textbf{Solución:}
+
+Calculamos en primer lugar las longitudes de difusión de los portadores minoritarios en ambos lados de la unión:
+\[
+L_n = \sqrt{D_n \tau_{n0}} = \sqrt{(25\text{ cm}^2/\text{s})(5 \times 10^{-7}\text{ s})} = 3{,}54 \times 10^{-3}\text{ cm} = 35{,}4\,\mu\text{m}
+\]
+\[
+L_p = \sqrt{D_p \tau_{p0}} = \sqrt{(10\text{ cm}^2/\text{s})(10^{-7}\text{ s})} = 1{,}00 \times 10^{-3}\text{ cm} = 10{,}0\,\mu\text{m}
+\]
+
+A continuación, determinamos la densidad de corriente inversa de saturación en oscuridad $J_0 = \frac{I_0}{A}$ utilizando la ley de acción de masas ($n_{p0} = n_i^2 / N_a$ y $p_{n0} = n_i^2 / N_d$):
+\[
+J_0 = \frac{e D_n n_{p0}}{L_n} + \frac{e D_p p_{n0}}{L_p} = e n_i^2 \left( \frac{D_n}{L_n N_a} + \frac{D_p}{L_p N_d} \right)
+\]
+Sustituyendo los datos numéricos:
+\[
+J_0 = (1{,}6 \times 10^{-19}\text{ C})(1{,}5 \times 10^{10}\text{ cm}^{-3})^2 \left[ \frac{25}{(35{,}4 \times 10^{-4})(5 \times 10^{18})} + \frac{10}{(10{,}0 \times 10^{-4})(10^{16})} \right] = 3{,}6 \times 10^{-11}\text{ A/cm}^2
+\]
+
+Sustituyendo $J_L = 15 \times 10^{-3}\text{ A/cm}^2$ y $J_0$ en la expresión de la tensión de circuito abierto, obtenemos:
+\[
+V_{OC} = V_t \ln\left(1 + \frac{I_{ph}}{I_0}\right) = V_t \ln\left(1 + \frac{J_L}{J_0}\right) = (0{,}0259\text{ V}) \ln\left(1 + \frac{15 \times 10^{-3}}{3{,}6 \times 10^{-11}}\right) = 0{,}514\text{ V}
+\]
+
+\paragraph{Nota sobre el potencial de contacto ($V_{bi}$):}
+El \textbf{potencial de contacto} o barrera de potencial interna ($V_{bi}$, \textit{built-in potential}) de la unión PN en equilibrio térmico viene dado por:
+\[
+V_{bi} = V_t \ln\left(\frac{N_a N_d}{n_i^2}\right) = (0{,}0259\text{ V}) \ln\left(\frac{(5 \times 10^{18})(10^{16})}{(1{,}5 \times 10^{10})^2}\right) = 0{,}8556\text{ V}
+\]
+Físicamente, $V_{bi}$ representa la diferencia de potencial electrostático que surge de forma espontánea entre las regiones $n$ y $p$ en equilibrio al igualarse sus niveles de Fermi, y es la responsable de generar el campo eléctrico interno que separa los pares electrón-hueco fotogenerados. Al iluminar la célula, la acumulación de portadores en los contactos establece una polarización directa $V_{OC}$ que reduce la altura efectiva de la barrera de potencial desde $eV_{bi}$ hasta $e(V_{bi} - V_{OC})$. Dado que si $V_{OC}$ igualase a $V_{bi}$ desaparecería el campo eléctrico interno encargado de separar los portadores, \textbf{el voltaje en circuito abierto $V_{OC}$ siempre será estrictamente menor que el potencial de contacto $V_{bi}$}. En este ejemplo, la relación vale $\frac{V_{OC}}{V_{bi}} = \frac{0{,}514}{0{,}8556} \approx 0{,}60$ ($60\%$).
+\end{ejemplo}
+
+\subsection{Célula solar de heterounión}
+
+Una \textbf{heterounión} es una unión semiconductora formada por el contacto íntimo entre dos materiales semiconductores cristalinos diferentes que poseen distinta anchura de banda prohibida ($E_{g1} \neq E_{g2}$), distinta afinidad electrónica ($\chi_1 \neq \chi_2$) y distinta permitividad dieléctrica, crecidos epitaxialmente con constantes de red compatibles para evitar defectos estructurales en la interfaz (por ejemplo, $\text{Al}_x\text{Ga}_{1-x}\text{As}$ sobre $\text{GaAs}$). Debido a la diferencia entre sus bandas prohibidas y afinidades electrónicas, en la interfaz metalúrgica aparecen discontinuidades abruptas en los bordes de la banda de conducción ($\Delta E_c$) y de la banda de valencia ($\Delta E_v$).
+
+Aplicada al diseño de células solares, se construye una heterounión anisótropa (por ejemplo, de tipo $pN$, donde el material superior tipo $N$ posee un \textit{gap} ancho $E_{gN}$ y el material inferior tipo $p$ posee un \textit{gap} más estrecho $E_{gp}$). En esta estructura, el material superior de \textit{gap} ancho actúa como una \textbf{ventana óptica} transparente para todos los fotones incidentes cuya energía $E_\gamma = h\nu$ cumple:
+\[
+E_{gp} < E_\gamma = h\nu < E_{gN}
+\]
+
+En una homounión convencional, los fotones de alta energía se absorben muy cerca de la superficie frontal, donde la elevada tasa de recombinación superficial destruye gran parte de los pares electrón-hueco antes de que puedan ser recolectados. Por el contrario, \textbf{la heterounión permite localizar la absorción de los fotones que interesan directamente en la zona de carga espacial (z.c.e.) de la unión PN} del semiconductor de \textit{gap} estrecho (tras atravesar sin pérdidas la ventana superior), donde el intenso campo eléctrico los separa de inmediato antes de recombinarse, proporcionando así una eficiencia de conversión mucho mayor.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.58\textwidth]{imagenes/tema6/T6-2_a.png}
+    \caption{Diagrama de bandas de energía en equilibrio térmico de una heterounión $pN$, ilustrando el efecto ventana del semiconductor de banda prohibida ancha ($E_{gN}$) frente a la radiación $h\nu$.}
+    \label{fig:t6_2_a}
+\end{figure}
+
+En la Figura~\ref{fig:t6_2_b} se muestra la respuesta espectral normalizada de varias células solares de heterounión $\text{Al}_x\text{Ga}_{1-x}\text{As}/\text{GaAs}$ para diferentes fracciones molares de aluminio $x$. Al aumentar la proporción $x$ de aluminio, aumenta la anchura de banda prohibida $E_{g1}$ de la capa ventana de $\text{Al}_x\text{Ga}_{1-x}\text{As}$, desplazando el umbral superior de absorción hacia mayores energías de fotón y ampliando la ventana espectral ($E_{g2} < h\nu < E_{g1}$) en la que los fotones alcanzan directamente la zona de carga espacial de la homounión base de $\text{GaAs}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.60\textwidth]{imagenes/tema6/T6-2_b.png}
+    \caption{Respuesta espectral normalizada de distintas células solares de heterounión $\text{Al}_x\text{Ga}_{1-x}\text{As}/\text{GaAs}$ en función de la composición molar $x$ de aluminio.}
+    \label{fig:t6_2_b}
+\end{figure}
+
+\subsection{Célula solar de Si amorfo}
+
+Las células solares basadas en \textbf{silicio amorfo hidrogenado} (\textit{a}-Si:H) constituyen una alternativa de lámina delgada frente al silicio monocristalino o policristalino. Su principal ventaja reside en que \textbf{su proceso de fabricación es mucho más barato} (se deposita a bajas temperaturas sobre sustratos económicos como vidrio, acero o plásticos flexibles), lo que permite construir módulos fotovoltaicos de \textbf{gran superficie}.
+
+Desde el punto de vista de su estructura electrónica, la ausencia de orden cristalino de largo alcance en el silicio amorfo da lugar a una distribución continua de \textbf{estados electrónicos localizados dentro del \textit{gap}} (estados de cola y defectos de enlaces sueltos), delimitados por los denominados \textbf{bordes de movilidad} ($E_c$ y $E_v$). Los portadores en estos estados presentan una \textbf{movilidad muy baja} y longitudes de difusión muy cortas, si bien es posible modificar los bordes de movilidad y pasivar parcialmente los defectos mediante la incorporación controlada de hidrógeno e impurezas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/tema6/T6-2_c.png}
+    \caption{Propiedades del silicio amorfo: densidad de estados $N(E)$ frente a la energía mostrando los estados dentro del \textit{gap} y los bordes de movilidad (izquierda); sección transversal (a) y diagramas de bandas en equilibrio (b) y bajo iluminación (c) de una célula solar PIN de silicio amorfo (derecha).}
+    \label{fig:t6_2_c}
+\end{figure}
+
+No obstante, el silicio amorfo presenta un \textbf{coeficiente de absorción óptica muy elevado} en el espectro visible (comportándose de manera similar a un semiconductor de \textit{gap} directo al relajarse las reglas de conservación del momento cristalino). Como consecuencia, la absorción de la luz es básicamente superficial y \textbf{bastan capas extremadamente finas} (del orden de $0{,}5\text{ a }1\,\mu\text{m}$ de espesor) para captar la radiación solar. Para compensar la baja movilidad de los portadores, estas células se fabrican habitualmente con una estructura \textbf{PIN} ($p^+ - i - n^+$) recubierta por un óxido conductor transparente (como el óxido de indio y estaño, ITO), de modo que el campo eléctrico interno atraviese toda la capa intrínseca y arrastre los portadores fotogenerados por deriva antes de que se recombinen.
+
+En conclusión, aunque la \textbf{eficiencia de conversión del silicio amorfo es notablemente más baja que la del silicio cristalino} (debido a la mayor recombinación a través de los estados del \textit{gap}), su \textbf{coste de producción es mucho menor}, lo que lo hace muy competitivo en aplicaciones de bajo coste, electrónica portátil y paneles de gran extensión. La evolución comparativa de las eficiencias récord alcanzadas por las distintas tecnologías fotovoltaicas (multounión III-V, silicio cristalino, lámina delgada de silicio amorfo y tecnologías emergentes) se recoge en la Figura~\ref{fig:t6_2_d}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagenes/tema6/T6-2_d.png}
+    \caption{Evolución histórica de las eficiencias máximas de conversión en células solares de investigación para las principales tecnologías fotovoltaicas (NREL).}
+    \label{fig:t6_2_d}
+\end{figure}
+
+\newpage
+%=============================================================
+% SECCIÓN 3: DISPOSITIVOS EMISORES DE LUZ: LED, DIODO LÁSER
+%=============================================================
+\section{Dispositivos emisores de luz: LED, diodo láser}
+
+Los \textbf{dispositivos emisores de luz} (o fuentes optoelectrónicas) convierten energía eléctrica en radiación óptica mediante procesos de recombinación radiativa de portadores en exceso dentro de un semiconductor. Según el mecanismo físico dominante de emisión, se distinguen dos grandes familias: los \textbf{diodos emisores de luz (LED)}, basados en la emisión espontánea, y los \textbf{diodos láser}, basados en la emisión estimulada.
+
+%=============================================================
+% SUBSECCIÓN 1: DIODOS EMISORES DE LUZ - LEDs
+%=============================================================
+\subsection{Diodos emisores de luz - LEDs}
+
+La base física del funcionamiento de un \textbf{diodo emisor de luz} (LED, \textit{Light-Emitting Diode}) es la \textbf{luminiscencia de inyección} (electroluminiscencia). Consiste estructuralmente en una \textbf{unión PN polarizada en directa}: al aplicar una tensión directa suficientemente elevada, se inyectan portadores minoritarios en ambos lados de la unión (electrones hacia el lado P y huecos hacia el lado N), creándose una elevada concentración de portadores en exceso que acaban recombinándose. Cuando esta recombinación es \textbf{radiativa}, la energía liberada al caer un electrón desde la banda de conducción hasta la banda de valencia se emite en forma de un fotón cuya energía viene determinada aproximadamente por la anchura de la banda prohibida ($E_g$) del semiconductor:
+\[
+h\nu \approx E_g \qquad \Longrightarrow \qquad \lambda \approx \frac{hc}{E_g}
+\]
+
+En la Figura~\ref{fig:t6_3_a} se representa el espectro electromagnético en función de la longitud de onda $\lambda$ y de la energía del fotón $E_g$, junto con la curva de sensibilidad relativa del ojo humano (cuyo máximo se sitúa en el verde-amarillo, $\lambda_m = 0{,}555\,\mu\text{m}$) y los principales materiales semiconductores empleados. Cabe destacar que no solo resulta de interés el rango visible: los LED que emiten en el \textbf{infrarrojo} (como los basados en $\text{GaAs}$ o $\text{InGaAsP}$) poseen enormes aplicaciones en telecomunicaciones por fibra óptica, mandos a distancia y sensores optoelectrónicos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{imagenes/tema6/T6-3_a.png}
+    \caption{Espectro electromagnético frente a la longitud de onda y la energía del fotón, incluyendo la respuesta espectral relativa del ojo humano y la anchura de banda prohibida de distintos semiconductores.}
+    \label{fig:t6_3_a}
+\end{figure}
+
+\paragraph{Influencia de la estructura de bandas: GAP directo frente a GAP indirecto}
+Para fabricar un LED eficiente es imprescindible emplear semiconductores de \textbf{banda prohibida directa} (\textit{gap} directo), en los cuales el mínimo de la banda de conducción y el máximo de la banda de valencia coinciden en el mismo valor del vector de ondas cristalino ($\vec{k}$). En estos materiales, un electrón puede recombinarse directamente con un hueco emitiendo un fotón sin necesidad de alterar su momento cristalino, lo que hace que la probabilidad de recombinación radiativa sea muy alta.
+
+Por el contrario, \textbf{pasar de un semiconductor de \textit{gap} directo a uno de \textit{gap} indirecto hace que el dispositivo sea mucho menos eficiente}. En los materiales de \textit{gap} indirecto (como el $\text{Si}$, el $\text{Ge}$ o el $\text{GaP}$), el mínimo de $E_C$ y el máximo de $E_V$ se encuentran desplazados en el espacio $\vec{k}$; para conservar el momento cristalino durante la transición, la recombinación requiere la participación simultánea de un \textbf{fonón} (vibración de la red), lo que convierte la emisión de luz en un proceso de segundo orden muy poco probable frente a las recombinaciones no radiativas que disipan la energía en forma de calor.
+
+Esta transición entre \textit{gap} directo e indirecto se observa claramente en los compuestos semiconductores ternarios mostrados en la Figura~\ref{fig:t6_3_b}:
+\begin{itemize}
+    \item En el $\text{GaAs}_{1-x}\text{P}_x$, la banda prohibida es directa para fracciones molares de fósforo $x < 0{,}45$ (desde $\text{GaAs}$ en el infrarrojo cercano con $E_g = 1{,}424\text{ eV}$ hasta el rojo-naranja con $E_g = 1{,}977\text{ eV}$), volviéndose indirecta para $x > 0{,}45$ hasta alcanzar el $\text{GaP}$ puro ($E_g = 2{,}261\text{ eV}$).
+    \item De forma análoga, en el $\text{Al}_x\text{Ga}_{1-x}\text{As}$, el semiconductor posee \textit{gap} directo para $x < 0{,}45$ y pasa a ser de \textit{gap} indirecto para concentraciones superiores de aluminio hasta llegar al $\text{AlAs}$ ($E_g = 2{,}168\text{ eV}$).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{imagenes/tema6/T6-3_b.png}
+    \caption{Variación de la energía de la banda prohibida $E_g$ y transición entre régimen de \textit{gap} directo e indirecto en función de la fracción molar $x$ para las aleaciones ternarias $\text{GaAs}_{1-x}\text{P}_x$ (izquierda) y $\text{Al}_x\text{Ga}_{1-x}\text{As}$ (derecha).}
+    \label{fig:t6_3_b}
+\end{figure}
+
+\paragraph{Desarrollo de LEDs visibles y generación de luz blanca}
+Para poder crear dispositivos emisores eficientes en todo el rango del espectro visible (especialmente en el verde y el azul) ha sido necesario sintetizar semiconductores compuestos de \textbf{\textit{gap} elevado y directo}, tales como el $\text{AlGaInP}$ (para rojo, naranja y amarillo) y los nitruros del grupo III como el $\text{GaInN}$ o $\text{InGaN}$ (para verde y azul), tal como se ilustra en la Figura~\ref{fig:t6_3_c}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/tema6/T6-3_c.png}
+    \caption{Rendimiento luminoso ($\text{lm/W}$) frente a la longitud de onda de pico para diferentes tecnologías de LEDs visibles.}
+    \label{fig:t6_3_c}
+\end{figure}
+
+\textit{Nota:} Los valores numéricos de eficiencia luminosa mostrados en el diagrama histórico de la Figura~\ref{fig:t6_3_c} están obsoletos; en la actualidad, gracias a la optimización de los materiales basados en $\text{InGaN}$ y $\text{AlGaInP}$, se han logrado eficacias luminosas muy superiores (superando los $150\text{--}200\text{ lm/W}$ en lámparas LED blancas comerciales).
+
+Para obtener \textbf{luz blanca} mediante tecnología LED existen dos estrategias principales:
+\begin{enumerate}
+    \item \textbf{Mezcla tricromática (RGB):} Combinar en un mismo encapsulado la luz emitida por tres chips LED independientes de colores primarios (azul + verde + rojo). Este método resulta más complejo, costoso y menos eficiente debido a la distinta degradación térmica de cada chip y a la menor eficiencia histórica en la banda verde.
+    \item \textbf{Conversión mediante fósforo (método estándar actual):} Se fabrica un \textbf{LED azul de $\text{InGaN}$} de alta eficiencia recubierto con una \textbf{capa de fósforo} (\textit{phosphor}, como el YAG:Ce). Parte de los fotones azules emitidos por el semiconductor atraviesan la capa sin alterarse, mientras que otra parte es absorbida por el fósforo y reemitida por fotoluminiscencia en longitudes de onda más largas (bandas verde, amarilla y roja). La combinación espectral resultante es percibida por el ojo humano como luz blanca de alta eficacia, con un consumo energético mucho menor que el de las bombillas incandescentes o halógenas, escaso calentamiento y una vida útil muy prolongada.
+\end{enumerate}
+
+\paragraph{Estructura física y parámetros característicos de un LED}
+La Figura~\ref{fig:t6_3_d} muestra la constitución interna de un diodo LED comercial y el mecanismo de emisión óptica en la unión PN. El chip semiconductor se monta sobre una copa reflectora y se protege mediante un encapsulado plástico en forma de cúpula (transparente o coloreado) que actúa como lente y facilita la extracción de la luz.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{imagenes/tema6/T6-3_d.png}
+    \caption{Estructura interna de un diodo LED encapsulado (izquierda) y esquema de emisión isotrópica de fotones con recubrimiento reflectante inferior en la unión PN (derecha).}
+    \label{fig:t6_3_d}
+\end{figure}
+
+Lo característico de los diodos LED (frente a un diodo láser) es que la recombinación sucede de forma \textbf{espontánea}, lo que significa que \textbf{los fotones son emitidos de manera aleatoria (incoherente) y en todas direcciones} (isotrópicamente). Dado que en la práctica interesa que la mayor parte de los fotones salgan hacia adelante en una misma dirección útil, el LED se diseña con un \textbf{recubrimiento reflectante} (\textit{reflective coating}) en su cara posterior para redirigir hacia el frente los fotones emitidos hacia abajo. No obstante, subsisten dos limitaciones importantes: parte de los fotones reflejados vuelven a atravesar el material y \textbf{se reabsorben} en el propio semiconductor, y muchos otros inciden sobre la superficie superior con ángulos superiores al ángulo crítico, quedando atrapados por \textbf{reflexión interna total} debido al elevado índice de refracción del semiconductor frente al aire.
+
+Para evaluar cuantitativamente el rendimiento optoelectrónico de un LED se definen dos parámetros fundamentales:
+\begin{itemize}
+    \item \textbf{Eficiencia cuántica interna ($\eta_{\text{int}}$):} Es la fracción de la corriente eléctrica que circula por el diodo (portadores inyectados) que produce efectivamente luminiscencia (fotones generados internamente). Depende del producto de dos factores: la \textbf{eficiencia de inyección} (proporción de los portadores inyectados que alcanzan la región activa donde tienen lugar las recombinaciones) y el \textbf{porcentaje de recombinaciones radiativas frente al total} (ya que muchas recombinaciones se producen por vías no radiativas a través de defectos o fonones sin emitir fotones).
+    \item \textbf{Eficiencia cuántica externa ($\eta_{\text{ext}}$):} Es la fracción de los fotones generados internamente que consiguen salir realmente al exterior del dispositivo. Siempre es significativamente menor que $\eta_{\text{int}}$ debido a la reabsorción dentro del semiconductor y a las pérdidas por reflexión y refracción en las interfaces.
+\end{itemize}
+
+En la Figura~\ref{fig:t6_3_e} se ilustra cómo el diseño estructural influye en la eficiencia cuántica externa: (a) en un LED de $\text{GaP}$ en función de la concentración de impurezas aceptoras $N_a$ (al aumentar el dopado crecen inicialmente las recombinaciones radiativas hasta que un exceso de impurezas introduce defectos no radiativos que reducen la eficiencia), y (b) en un LED de $\text{GaAs}$ en función de la profundidad $x$ de la unión respecto a la superficie emisora (a mayor profundidad aumenta la distancia que deben recorrer los fotones y, por tanto, crecen las pérdidas por reabsorción).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/tema6/T6-3_e.png}
+    \caption{Eficiencia cuántica externa ($\eta_{\text{ext}}$): (a) en un LED de $\text{GaP}$ frente a la concentración de impurezas aceptoras $N_a$; (b) en un LED de $\text{GaAs}$ frente a la profundidad $x$ de la unión.}
+    \label{fig:t6_3_e}
+\end{figure}
+
+%=============================================================
+% SUBSECCIÓN 2: DIODO LED DE HETEROUNIÓN
+%=============================================================
+\subsection{Diodo LED de heterounión}
+
+Para mejorar drásticamente la eficiencia cuántica externa y reducir las pérdidas por reabsorción interna, se emplean \textbf{diodos LED de heterounión}. La idea física fundamental consiste en utilizar un \textbf{material semiconductor de \textit{gap} ancho como ventana óptica} transparente para los fotones generados en una región adyacente formada por un \textbf{material semiconductor de \textit{gap} más estrecho}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/tema6/T6-3_f.png}
+    \caption{Diodo LED de heterounión $\text{GaAlAs}$: (a) sección transversal de la estructura epitaxial; (b) diagrama de bandas de energía en equilibrio térmico mostrando el efecto ventana de la capa superior.}
+    \label{fig:t6_3_f}
+\end{figure}
+
+En la estructura de la Figura~\ref{fig:t6_3_f}, formada por una capa superior tipo $N$ de $\text{GaAl}_{0{,}7}\text{As}_{0{,}3}$ ($E_{gN} = 2{,}1\text{ eV}$) sobre una región activa tipo $P$ de $\text{GaAl}_{0{,}6}\text{As}_{0{,}4}$ ($E_{gP} = 2{,}0\text{ eV}$), al polarizar en directa se producen dos efectos altamente beneficiosos:
+\begin{enumerate}
+    \item La discontinuidad de bandas favorece una inyección masiva y unidireccional de electrones desde el lado $N$ de mayor \textit{gap} hacia el lado $P$ de menor \textit{gap}, donde quedan confinados y se recombinan radiativamente emitiendo fotones de energía $h\nu \approx E_{gP} = 2{,}0\text{ eV}$.
+    \item Dado que la energía de estos fotones es menor que la anchura de banda prohibida de la capa superior ($h\nu \approx E_{gP} < E_{gN} = 2{,}1\text{ eV}$), los fotones atraviesan el semiconductor tipo $N$ sin ser absorbidos (\textbf{efecto ventana óptica}), incrementando notablemente la eficiencia cuántica externa.
+\end{enumerate}
+
+%=============================================================
+% SUBSECCIÓN 3: DIODO LASER
+%=============================================================
+\subsection{Diodo LASER}
+
+El acrónimo \textbf{LASER} (\textit{Light Amplification by Stimulated Emission of Radiation}) describe un dispositivo optoelectrónico diseñado para \textbf{amplificar radiación óptica} y generar un haz de \textbf{luz monocromática} (espectro muy estrecho en frecuencia) y \textbf{coherente} (todos los fotones emitidos poseen la misma fase, frecuencia, polarización y dirección de propagación).
+
+El proceso físico clave sobre el que se sustenta el láser es la \textbf{emisión (o recombinación) estimulada}: cuando un electrón se encuentra en un estado excitado de energía $E_2$ (en la banda de conducción) y recibe la interacción de un fotón incidente cuya energía coincide exactamente con la diferencia entre niveles ($E_2 - E_1 = h\nu_{12}$), dicho fotón induce al electrón a decaer al estado fundamental $E_1$ (banda de valencia), emitiéndose un segundo fotón idéntico al incidente en energía, fase y dirección (Figura~\ref{fig:t6_3_g}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{imagenes/tema6/T6-3_g.png}
+    \caption{Esquema elemental del proceso de emisión estimulada entre dos niveles energéticos $E_2$ y $E_1$ separados por $h\nu_{12}$.}
+    \label{fig:t6_3_g}
+\end{figure}
+
+Tal como ilustra la Figura~\ref{fig:t6_3_h}, en un sistema cuántico de dos niveles ($E_1$ y $E_2$) sometido a radiación de frecuencia $\nu_{12} = (E_2 - E_1)/h$, la emisión estimulada compite simultáneamente con otros dos procesos radiativos:
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Absorción inducida:} Un electrón en el nivel inferior $E_1$ absorbe un fotón incidente de energía $h\nu_{12}$ y promociona al nivel superior $E_2$, destruyendo el fotón.
+    \item \textbf{Emisión espontánea:} Un electrón en el nivel excitado $E_2$ decae de forma aleatoria al nivel $E_1$ sin intervención de ningún campo óptico externo, emitiendo un fotón con fase y dirección arbitrarias. Este proceso genera luz incoherente (ruido óptico) y interesa minimizarlo frente a la emisión estimulada.
+    \item \textbf{Emisión estimulada:} Un fotón incidente induce la transición $E_2 \to E_1$, produciendo dos fotones coherentes en fase.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{imagenes/tema6/T6-3_h.png}
+    \caption{Representación comparativa de los tres procesos de interacción radiación-materia en un sistema de dos niveles: (a) absorción inducida, (b) emisión espontánea y (c) emisión estimulada.}
+    \label{fig:t6_3_h}
+\end{figure}
+
+\paragraph{Condiciones de dominancia de la emisión estimulada (coeficientes de Einstein)}
+Sean $n_1$ y $n_2$ las densidades de ocupación de electrones en los niveles $E_1$ y $E_2$, respectivamente, y sea $\rho(\nu_{12})$ la densidad espectral de energía del campo de fotones a la frecuencia de transición $\nu_{12}$. Las tasas de transición por unidad de volumen y tiempo de cada proceso (Figura~\ref{fig:t6_3_i}) vienen dadas por las relaciones de Einstein:
+\begin{align*}
+    R_{\text{estim}} &= B_{21} n_2 \rho(\nu_{12}) \qquad (\text{tasa de emisión estimulada}) \\
+    R_{\text{abs}}   &= B_{12} n_1 \rho(\nu_{12}) \qquad (\text{tasa de absorción inducida}) \\
+    R_{\text{espont}} &= A_{21} n_2 \qquad\qquad\;\; (\text{tasa de emisión espontánea})
+\end{align*}
+donde $A_{21}$, $B_{12}$ y $B_{21}$ son los coeficientes de Einstein (cumpliéndose $B_{12} = B_{21}$ para niveles de igual degeneración).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.58\textwidth]{imagenes/tema6/T6-3_i.png}
+    \caption{Balance de tasas de transición radiativa entre los niveles $E_1$ y $E_2$ en presencia de un campo de fotones de densidad espectral $\rho(\nu_{12})$.}
+    \label{fig:t6_3_i}
+\end{figure}
+
+Para lograr amplificación óptica coherente es necesario que \textbf{domine la recombinación estimulada} sobre los otros dos procesos, lo cual exige satisfacer dos requisitos físicos fundamentales:
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Emisión estimulada $\gg$ Emisión espontánea:}
+    \[
+    \frac{R_{\text{estim}}}{R_{\text{espont}}} = \frac{B_{21} n_2 \rho(\nu_{12})}{A_{21} n_2} = \frac{B_{21}}{A_{21}} \rho(\nu_{12}) \gg 1
+    \]
+    Esto exige alcanzar una \textbf{densidad de energía del campo de fotones $\rho(\nu_{12})$ muy elevada}, lo que se consigue confinando los fotones mediante una \textbf{cavidad resonante óptica}.
+
+    \item \textbf{Emisión estimulada $\gg$ Absorción inducida:}
+    \[
+    \frac{R_{\text{estim}}}{R_{\text{abs}}} = \frac{B_{21} n_2 \rho(\nu_{12})}{B_{12} n_1 \rho(\nu_{12})} = \frac{n_2}{n_1} > 1 \qquad \Longrightarrow \qquad n_2 > n_1
+    \]
+    Dado que en equilibrio térmico siempre se cumple $n_1 \gg n_2$ (según la distribución de Fermi-Dirac), para que la emisión estimulada supere a la absorción es imprescindible forzar una situación de no equilibrio denominada \textbf{inversión en la ocupación} (o inversión de población), en la que el estado excitado esté más poblado que el fundamental ($n_2 > n_1$).
+\end{enumerate}
+
+\subsubsection{Inversión en la ocupación}
+
+Para conseguir la condición de \textbf{inversión en la ocupación} ($n_2 > n_1$) en un semiconductor, se emplea una \textbf{unión PN fabricada con semiconductores degenerados} (es decir, dopados tan fuertemente, $p^+$ y $n^+$, que en equilibrio térmico el nivel de Fermi $E_F$ se sitúa dentro de la banda de valencia en el lado $p$ y dentro de la banda de conducción en el lado $n$, tal como muestra la Figura~\ref{fig:t6_3_j}a).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{imagenes/tema6/T6-3_j.png}
+    \caption{Unión PN con semiconductores degenerados: (a) diagrama de bandas en equilibrio térmico ($V = 0$); (b) bajo intensa polarización directa, mostrando la región activa de espesor $t$ con inversión de población y emisión de fotones.}
+    \label{fig:t6_3_j}
+\end{figure}
+
+Al aplicar una intensa \textbf{polarización directa} (Figura~\ref{fig:t6_3_j}b), se rebaja drásticamente la barrera de potencial de la unión y se inyectan grandes concentraciones de electrones en la banda de conducción y de huecos en la banda de valencia. El nivel de Fermi único se desdobla en dos cuasi-niveles de Fermi $E_{Fn}$ y $E_{Fp}$ cuya separación energética supera la anchura de la banda prohibida ($E_{Fn} - E_{Fp} > E_g$).
+
+En la estrecha zona de transición activa de espesor $t$, coexisten simultáneamente una alta densidad de estados ocupados por electrones en la parte inferior de $E_C$ (nivel superior $E_2$) y una alta densidad de estados vacíos (huecos) en la parte superior de $E_V$ (nivel inferior $E_1$). Se alcanza así la inversión de población y el medio presenta ganancia óptica neta para los fotones cuya energía se encuentra en el intervalo:
+\[
+E_g < h\nu < E_{Fn} - E_{Fp}
+\]
+
+\subsubsection{Cavidad resonante óptica}
+
+Para obtener una densidad de fotones $\rho(\nu_{12})$ elevada y proporcionar realimentación óptica positiva, la región activa se sitúa en el interior de una \textbf{cavidad resonante óptica de tipo Fabry-Perot} de longitud $L$ (Figura~\ref{fig:t6_3_k}, izquierda). En los diodos láser semiconductores, los espejos de la cavidad se forman aprovechando dos caras cristalinas paralelas y ópticamente planas (obtenidas por exfoliación o clivaje a lo largo de planos cristalográficos $\{110\}$ perpendiculares a la unión), que reflejan parcialmente la luz hacia el interior debido al salto de índice de refracción entre el semiconductor ($\bar{n} \approx 3{,}5$) y el aire ($\bar{n} = 1$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{imagenes/tema6/T6-3_k.png}
+    \caption{Cavidad resonante óptica Fabry-Perot de longitud $L$ formada por planos cristalinos exfoliados (izquierda) y formación del espectro de emisión láser a partir de los modos longitudinales de la cavidad contenidos dentro de la curva de ganancia óptica (derecha).}
+    \label{fig:t6_3_k}
+\end{figure}
+
+Al reflejarse repetidamente entre ambos extremos de la cavidad de longitud $L$, solo aquellas ondas electromagnéticas que forman \textbf{ondas estacionarias} (interfiriendo constructivamente consigo mismas tras cada recorrido de ida y vuelta) logran amplificarse. La condición de resonancia exige que la longitud $L$ de la cavidad sea un múltiplo entero $N$ de semilongitudes de onda en el medio:
+\[
+N \left( \frac{\lambda}{2} \right) = L \qquad (N = 1, 2, 3, \dots)
+\]
+donde $\lambda = \lambda_0 / \bar{n}$ es la longitud de onda en el interior del semiconductor de índice de refracción $\bar{n}$. Esta condición selecciona un conjunto discreto de longitudes de onda permitidas denominadas \textbf{modos resonantes longitudinales} de la cavidad, separados espectralmente por $\Delta\lambda_0 \approx \frac{\lambda_0^2}{2\bar{n}L}$ (Figura~\ref{fig:t6_3_k}a).
+
+De todos estos modos longitudinales posibles, únicamente oscilarán y serán emitidos hacia el exterior aquellos cuya longitud de onda caiga dentro de la banda espectral en la que la \textbf{curva de ganancia óptica} del medio activo supera las \textbf{pérdidas ópticas} totales de la cavidad (Figura~\ref{fig:t6_3_k}b y c), dando lugar a las líneas espectrales características de emisión láser.
+
+%=============================================================
+% SUBSECCIÓN 4: DIODO LÁSER DE DOBLE HETEROESTRUCTURA
+%=============================================================
+\subsection{Diodo láser de doble heteroestructura}
+
+En un diodo láser de homounión simple, los portadores inyectados difunden libremente lejos de la unión y la radiación óptica se dispersa hacia las regiones neutras circundantes, lo que obliga a aplicar densidades de corriente extremadamente altas para alcanzar la emisión láser (impidiendo la operación continua a temperatura ambiente). Para resolver este problema y favorecer enormemente la formación de la cavidad resonante, se utiliza el \textbf{diodo láser de doble heteroestructura (DH)}.
+
+Como se muestra en la Figura~\ref{fig:t6_3_l}, un láser de doble heteroestructura consiste en intercalar una delgada capa activa de un semiconductor de \textit{gap} estrecho (por ejemplo, $p\text{-GaAs}$ de espesor $d < 1\,\mu\text{m}$) entre dos capas envolventes de un semiconductor de \textit{gap} más ancho y conductividades opuestas (por ejemplo, $n\text{-Al}_x\text{Ga}_{1-x}\text{As}$ y $p\text{-Al}_x\text{Ga}_{1-x}\text{As}$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{imagenes/tema6/T6-3_l.png}
+    \caption{Diodo láser de doble heteroestructura $\text{Al}_x\text{Ga}_{1-x}\text{As}/\text{GaAs}/\text{Al}_x\text{Ga}_{1-x}\text{As}$: (a) estructura física; (b) diagrama de bandas en polarización directa con confinamiento de portadores; (c) perfil escalonado del índice de refracción; (d) confinamiento espacial de la onda luminosa en la guía dieléctrica.}
+    \label{fig:t6_3_l}
+\end{figure}
+
+Esta arquitectura aporta dos ventajas decisivas:
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Confinamiento de portadores (extensa zona con inversión de población):} Bajo polarización directa (Figura~\ref{fig:t6_3_l}b), las discontinuidades de las bandas de conducción y de valencia en ambas heterouniones crean sendas barreras de potencial que impiden que los electrones inyectados desde el lado $n$ y los huecos inyectados desde el lado $p$ escapen de la región central $p\text{-GaAs}$ de espesor $d$. De este modo, todos los portadores quedan confinados en un volumen muy reducido, alcanzándose una elevada inversión de población en toda la capa activa con corrientes de inyección mucho menores.
+
+    \item \textbf{Confinamiento óptico (guía de ondas dieléctrica):} Tal como muestra la variación del índice de refracción $\bar{n}$ del $\text{Al}_x\text{Ga}_{1-x}\text{As}$ en función de la fracción molar $x$ de aluminio (Figura~\ref{fig:t6_3_m}), el índice de refracción disminuye al aumentar $x$, siendo máximo en el $\text{GaAs}$ puro ($x = 0$, $\bar{n} \approx 3{,}57$) y menor en las capas envolventes de $\text{Al}_x\text{Ga}_{1-x}\text{As}$ (alrededor de un $5\%$ inferior). Al poseer la zona central $p\text{-GaAs}$ un \textbf{índice de refracción mayor} que el de las regiones adyacentes, actúa como una \textbf{guía de ondas dieléctrica} (por reflexión interna total en sus fronteras) que \textbf{confina la luz en el interior de la zona activa $p$} (Figura~\ref{fig:t6_3_l}c y d), maximizando la densidad de fotones $\rho(\nu_{12})$ y reduciendo las pérdidas ópticas por absorción en las zonas pasivas.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.46\textwidth]{imagenes/tema6/T6-3_m.png}
+    \caption{Índice de refracción $\bar{n}$ de la aleación $\text{Al}_x\text{Ga}_{1-x}\text{As}$ en función de la fracción molar $x$ de $\text{AlAs}$ (a $T = 297\text{ K}$ y $h\nu = 1{,}38\text{ eV}$).}
+    \label{fig:t6_3_m}
+\end{figure}
+
+\paragraph{Corriente umbral de emisión láser ($I_{\text{th}}$)}
+En todo diodo láser \textbf{existe una corriente umbral ($I_{\text{th}}$) necesaria para que comience la emisión láser} coherente (Figura~\ref{fig:t6_3_n}):
+\begin{itemize}
+    \item Para corrientes inferiores al umbral ($I < I_{\text{th}}$), la ganancia óptica del medio aún no compensa las pérdidas internas y de los espejos de la cavidad; domina la emisión espontánea y el dispositivo emite una potencia óptica muy débil e incoherente (comportamiento tipo LED).
+    \item Al alcanzar la \textbf{corriente umbral} ($I = I_{\text{th}}$), se logra la inversión de ocupación suficiente para que la ganancia por emisión estimulada iguale exactamente a las pérdidas totales de la estructura. A partir de ese punto ($I > I_{\text{th}}$), se dispara la oscilación láser y la potencia óptica emitida crece de forma abrupta y lineal con la corriente aplicada. Asimismo, al aumentar la temperatura de operación, la corriente umbral $I_{\text{th}}$ se desplaza hacia valores más elevados debido al ensanchamiento térmico de la distribución de portadores y al aumento de las recombinaciones no radiativas.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.52\textwidth]{imagenes/tema6/T6-3_n.png}
+    \caption{Curvas características de potencia óptica emitida frente a la corriente del diodo para un láser de doble heteroestructura $\text{AlGaAs}$ a distintas temperaturas, mostrando el codo correspondiente a la corriente umbral $I_{\text{th}}$.}
+    \label{fig:t6_3_n}
+\end{figure}

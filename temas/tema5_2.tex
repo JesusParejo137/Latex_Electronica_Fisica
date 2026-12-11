@@ -3,6 +3,7 @@
 %=============================================================
 \chapter*{Tema 5. Transistores. Parte II: Transistor de efecto de campo metal-óxido-semiconductor (MOSFET)}
 \setcounter{chapter}{5}
+\setcounter{section}{0}
 \addcontentsline{toc}{chapter}{Tema 5. Transistores. Parte II: Transistor de efecto de campo metal-óxido-semiconductor (MOSFET)}
 
 %=============================================================
@@ -646,9 +647,1195 @@ En función del signo del voltaje umbral $V_T$, los transistores MOSFET (de cana
 \end{center}
 \end{ejemplo}
 
+\newpage
+%=============================================================
+% SECCIÓN: TRANSISTOR DE EFECTO DE CAMPO METAL-ÓXIDO-SEMICONDUCTOR: MOSFET
+%=============================================================
+\section{Transistor de efecto de campo metal-óxido-semiconductor: MOSFET}
+
+El \textbf{transistor de efecto de campo metal-óxido-semiconductor (MOSFET)} es un dispositivo semiconductor unipolar de tres o cuatro terminales en el que la conducción eléctrica se controla transversalmente mediante un campo eléctrico aplicado a través de una capa aislante.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.80\textwidth]{imagenes/tema5-2/T5-2_4a.png}
+    \caption{Estructura tridimensional básica de un transistor MOSFET de canal N sobre sustrato tipo P (izquierda) y de un transistor MOSFET de canal P sobre sustrato tipo N (derecha).}
+    \label{fig:t5_2_4a}
+\end{figure}
+
+\paragraph{Estructura física}
+Desde el punto de vista constructivo, todo transistor MOSFET está formado por:
+\begin{enumerate}
+    \item \textbf{Una estructura metal-óxido-semiconductor (MOS):} constituida por una capa conductora metálica (o de polisilicio fuertemente dopado) y un sustrato semiconductor separados por una fina película de óxido dieléctrico (habitualmente dióxido de silicio, $\text{SiO}_2$), que actúa como aislante eléctrico.
+    \item \textbf{Dos regiones fuertemente impurificadas:} difundidas o implantadas en la superficie del sustrato a ambos lados de la zona de puerta, con un tipo de conductividad contrario al del semiconductor que forma el sustrato (regiones $n^+$ en un sustrato tipo P, o regiones $p^+$ en un sustrato tipo N).
+\end{enumerate}
+
+\paragraph{Electrodos o terminales}
+El dispositivo dispone de los siguientes terminales de conexión externa:
+\begin{itemize}
+    \item \textbf{Puerta (\textit{Gate}, $G$):} Se conecta a la placa metálica superior situada sobre el óxido aislante. Debido a la presencia de la barrera dieléctrica de $\text{SiO}_2$, la corriente continua que circula por el terminal de puerta es prácticamente nula ($I_G = 0$), lo que dota al MOSFET de una impedancia de entrada extremadamente elevada.
+    \item \textbf{Fuente (\textit{Source}, $S$) y Drenador (\textit{Drain}, $D$):} Ambos electrodos son geométricamente simétricos y están conectados mediante contactos óhmicos a las dos zonas fuertemente dopadas ($n^+$ o $p^+$). Funcionalmente, la fuente actúa como el terminal que suministra los portadores mayoritarios al canal, mientras que el drenador es el terminal que los recoge.
+    \item \textbf{Sustrato (\textit{Substrate} o \textit{Body}, $B$):} En muchos dispositivos discretos y en circuitos integrados existe un cuarto electrodo conectado al contacto metálico inferior del cuerpo semiconductor. Habitualmente se polariza de forma que las uniones PN entre el sustrato y las regiones de fuente y drenador permanezcan siempre en inversa (por ejemplo, conectando $B$ directamente a la fuente $S$).
+\end{itemize}
+
+\paragraph{Idea fundamental de funcionamiento}
+El principio de operación del MOSFET consiste en \textbf{controlar la corriente longitudinal que fluye entre la fuente ($S$) y el drenador ($D$) mediante la tensión aplicada a la puerta ($G$)}. En ausencia de canal conductor, las dos uniones PN enfrentadas (fuente-sustrato y sustrato-drenador) bloquean el paso de corriente. Para que exista conducción eléctrica entre fuente y drenador es imprescindible inducir una \textbf{capa de inversión} debajo del óxido que conecte eléctricamente ambas regiones fuertemente dopadas.
+
+\paragraph{Tipos de MOSFET según su canal y sustrato}
+Dependiendo del tipo de dopado del sustrato y de los portadores que forman el canal de inversión, se distinguen dos polaridades complementarias:
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{imagenes/tema5-2/T5-2_4b.png}
+    \caption{Esquema de polarización y sentidos de corriente en operación normal para un MOSFET de canal N sobre sustrato tipo P (arriba) y un MOSFET de canal P sobre sustrato tipo N (abajo).}
+    \label{fig:t5_2_4b}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{MOSFET de canal N (sustrato tipo P):} Las regiones de fuente y drenador son de tipo $N^+$ sobre un sustrato de silicio tipo P. Cuando se aplica una tensión positiva suficiente entre puerta y fuente ($V_{GS} > V_T$), se induce una capa de inversión de \textbf{electrones} bajo el $\text{SiO}_2$. Al aplicar una tensión drenador-fuente positiva ($V_{DS} > 0$), los electrones se desplazan desde la fuente hacia el drenador, estableciéndose una corriente convencional entrante por el drenador ($I_D > 0$), con corriente de puerta nula ($I_G = 0$).
+    \item \textbf{MOSFET de canal P (sustrato tipo N):} Las regiones de fuente y drenador son de tipo $P^+$ sobre un sustrato de silicio tipo N. Cuando se aplica una tensión puerta-fuente suficientemente negativa ($V_{GS} < V_T$), se induce una capa de inversión de \textbf{huecos} bajo el $\text{SiO}_2$. Al aplicar una tensión drenador-fuente negativa ($V_{DS} < 0$), los huecos fluyen desde la fuente hacia el drenador, generando una corriente saliente por el drenador ($I_D < 0$), con $I_G = 0$.
+\end{itemize}
+
+\newpage
+%=============================================================
+% SUBSECCIÓN: TIPOS DE MOSFET Y REPRESENTACIÓN
+%=============================================================
+\subsection{Tipos de MOSFET y representación}
+
+Además de clasificarse por la naturaleza de sus portadores (canal N o canal P), los transistores MOSFET se dividen según su estado de conducción en equilibrio térmico ($V_{GS} = 0$) en dispositivos de \textbf{realce} (o enriquecimiento) y dispositivos de \textbf{vaciamiento} (o empobrecimiento). Esto da lugar a cuatro tipos fundamentales de MOSFET:
+
+\begin{itemize}
+    \item \textbf{MOSFET de realce (\textit{enhancement mode}):} En equilibrio ($V_{GS} = 0$) no existe canal conductor entre fuente y drenador (dispositivo normalmente apagado). Es necesario aplicar una tensión de puerta que supere el umbral para inducir la capa de inversión:
+    \begin{itemize}
+        \item \textbf{Canal N de realce:} posee un voltaje umbral positivo ($V_T > 0$) y requiere $V_{GS} > V_T > 0$ para conducir.
+        \item \textbf{Canal P de realce:} posee un voltaje umbral negativo ($V_T < 0$) y requiere $V_{GS} < V_T < 0$ para conducir.
+    \end{itemize}
+    
+    \item \textbf{MOSFET de vaciamiento (\textit{depletion mode}):} Debido al proceso de fabricación o implantación iónica superficial, ya existe una capa de inversión conductora formada en equilibrio cuando $V_{GS} = 0$ (dispositivo normalmente encendido), por lo que circula corriente en cuanto existe una diferencia de potencial entre drenador y fuente. Para interrumpir la conducción es preciso aplicar una tensión de puerta que vacíe el canal:
+    \begin{itemize}
+        \item \textbf{Canal N de vaciamiento:} ya conduce a $V_{GS} = 0$, por lo que su voltaje umbral es negativo ($V_T < 0$).
+        \item \textbf{Canal P de vaciamiento:} ya conduce a $V_{GS} = 0$, por lo que su voltaje umbral es positivo ($V_T > 0$).
+    \end{itemize}
+\end{itemize}
+
+\paragraph{Criterios de identificación en la representación simbólica}
+En los esquemas circuitales estándar de cuatro terminales ($G$, $D$, $S$, $B$), el símbolo gráfico permite identificar inequívocamente tanto el tipo de canal como el modo de operación:
+\begin{enumerate}
+    \item \textbf{Identificación del canal (N o P):} Nos fijamos en el \textbf{sentido de la flecha situada en el terminal de sustrato ($B$)}, la cual indica el sentido de conducción directa de la unión PN entre el sustrato y el canal:
+    \begin{itemize}
+        \item Si la flecha apunta \textbf{hacia dentro} (del sustrato tipo P hacia el canal), se trata de un dispositivo de \textbf{canal N}.
+        \item Si la flecha apunta \textbf{hacia fuera} (del canal hacia el sustrato tipo N), se trata de un dispositivo de \textbf{canal P}.
+    \end{itemize}
+    \item \textbf{Identificación del modo de operación (realce o vaciamiento):} Nos fijamos en la línea vertical que representa el canal entre el drenador ($D$) y la fuente ($S$):
+    \begin{itemize}
+        \item Si la línea que une drenador y fuente es \textbf{discontinua} (dividida en tres segmentos), indica que en equilibrio ($V_{GS} = 0$) no hay capa de inversión ni circula corriente; corresponde a un \textbf{MOSFET de realce} ($V_T > 0$ para canal N y $V_T < 0$ para canal P).
+        \item Si la línea que une drenador y fuente es \textbf{continua}, indica que ya existe una capa de inversión conductora con $V_{GS} = 0$; corresponde a un \textbf{MOSFET de vaciamiento} ($V_T < 0$ para canal N y $V_T > 0$ para canal P).
+    \end{itemize}
+\end{enumerate}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_Simbolos.png}
+    \caption{Símbolos de los cuatro tipos de MOSFET.}
+    \label{fig:t5_2_simbolos}
+\end{figure}
+
+\paragraph{Identificación en la sección transversal física}
+Del mismo modo, en los diagramas de sección transversal del dispositivo también es posible distinguir directamente entre un MOSFET de realce y uno de vaciamiento observando la región semiconductora situada inmediatamente debajo del óxido aislante entre los electrodos de fuente ($S$) y drenador ($D$):
+\begin{itemize}
+    \item \textbf{En un MOSFET de realce:} no existe ninguna franja o línea de canal conectando ambas regiones dopadas bajo el óxido; la fuente y el drenador están separados directamente por el sustrato, lo que significa que para una tensión de puerta nula no circula corriente.
+    \item \textbf{En un MOSFET de vaciamiento:} aparece dibujado un canal conductor continuo (canal N o canal P) que une directamente las regiones de fuente y drenador por debajo del dieléctrico, indicando que el transistor conduce corriente incluso cuando el voltaje aplicado en la puerta es nulo ($V_{GS} = 0$).
+\end{itemize}
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|c|c|c|}
+        \hline
+        \textbf{Tipo de MOSFET} & \textbf{Sustrato / Canal} & \textbf{Signo de $V_T$} & \textbf{Flecha en $B$} & \textbf{Línea $D$--$S$} \\
+        \hline
+        Canal N de realce & Sustrato P / Canal N & $V_T > 0$ & Hacia dentro & Discontinua \\
+        \hline
+        Canal N de vaciamiento & Sustrato P / Canal N & $V_T < 0$ & Hacia dentro & Continua \\
+        \hline
+        Canal P de realce & Sustrato N / Canal P & $V_T < 0$ & Hacia fuera & Discontinua \\
+        \hline
+        Canal P de vaciamiento & Sustrato N / Canal P & $V_T > 0$ & Hacia fuera & Continua \\
+        \hline
+    \end{tabular}
+    \caption{Resumen comparativo de los cuatro tipos de transistores MOSFET, signo de su voltaje umbral y convenciones de representación simbólica.}
+    \label{tab:resumen_tipos_mosfet}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_Secciones.png}
+    \caption{Sección transversal de realce y de vaciamiento}
+    \label{fig:t5_2_secciones}
+\end{figure}
+
+\newpage
+%=============================================================
+% SUBSECCIÓN: COMPORTAMIENTO ESTÁTICO
+%=============================================================
+\subsection{Comportamiento estático}
+
+Para analizar cuantitativamente el funcionamiento estático del transistor MOSFET y deducir su ecuación característica corriente-tensión, tomaremos como referencia un \textbf{MOSFET de canal N fabricado sobre un sustrato de silicio tipo P} bajo las siguientes hipótesis iniciales:
+\begin{itemize}
+    \item La diferencia de funciones de trabajo entre el metal de puerta y el semiconductor es nula ($\phi_{MS} = \phi_M - \phi_S = 0 \implies \phi_M = \phi_S$).
+    \item No existen cargas fijas atrapadas en el óxido ni estados de interfaz ($V_{SS} = 0$).
+\end{itemize}
+
+Como consecuencia de ambas condiciones, el voltaje de banda plana del dispositivo resulta nulo:
+\[
+V_{FB} = \frac{\phi_{MS}}{e} - V_{SS} = 0
+\]
+lo que significa que el transistor parte de una \textbf{situación de banda plana en equilibrio térmico}.
+
+\paragraph{Sistema de coordenadas y referencias de tensión}
+Definimos un sistema de referencia cartesiano adaptado a la geometría planar del dispositivo:
+\begin{itemize}
+    \item \textbf{Coordenada $x$ (dirección transversal):} Recorre la estructura verticalmente desde la interfaz óxido-semiconductor ($x = 0$) hacia el interior del sustrato ($x > 0$), siendo su sentido positivo el que va de la puerta hacia el sustrato.
+    \item \textbf{Coordenada $y$ (dirección longitudinal):} Recorre el canal horizontalmente desde el borde de la fuente ($y = 0$) hasta el borde del drenador ($y = L$), donde $L$ es la longitud efectiva del canal.
+    \item \textbf{Coordenada $z$ (anchura del dispositivo):} Representa la dimensión transversal al plano de corte, correspondiente a la anchura $Z$ (o $W$) del canal.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{imagenes/tema5-2/T5-2_Geometria.png}
+    \caption{Geometría, ejes y polarizaciones}
+    \label{fig:t5_2_geometria}
+\end{figure}
+
+En cuanto a las polarizaciones externas, tomamos el terminal de \textbf{fuente ($S$) como referencia común de potencial} ($V_S = 0$), por lo que las tensiones aplicadas son $V_{GS}$ (puerta-fuente) y $V_{DS}$ (drenador-fuente). Asimismo, consideramos que el sustrato ($B$) y la fuente ($S$) están cortocircuitados y conectados a tierra ($V_{BS} = 0$). En operación normal de conducción ($V_{GS} > V_T$ y $V_{DS} > 0$), la corriente de puerta es nula ($I_G = 0$) y los electrones circulan desde la fuente hacia el drenador (sentido $+y$), dando lugar a una corriente convencional entrante por el drenador ($I_D > 0$, en sentido $-y$).
+
+\subsubsection{Equilibrio ($V_{GS} = 0$, $V_{DS} = 0$)}
+
+En ausencia de tensiones externas aplicadas tanto en la puerta como entre drenador y fuente ($V_{GS} = 0$, $V_{DS} = 0$), no circula corriente alguna por el dispositivo ($I_D = 0$, $I_G = 0$) y el sistema se encuentra en equilibrio térmico. Por tanto, el \textbf{nivel de Fermi $E_F$ es único, constante y horizontal} en toda la estructura.
+
+Analizamos el diagrama de bandas de energía a lo largo de las dos direcciones espaciales principales:
+\begin{itemize}
+    \item \textbf{Dirección transversal (eje $x$):} Dado que $V_{FB} = 0$ y $V_{GS} = 0$, estamos en condición de banda plana en equilibrio. Todos los niveles energéticos del semiconductor ($E_C$, $E_i$ y $E_V$) permanecen completamente horizontales hasta la interfaz con el óxido. Al tratarse de un sustrato tipo P, el nivel de Fermi $E_F$ se sitúa próximo a $E_V$ y por debajo del nivel intrínseco $E_i$.
+    \item \textbf{Dirección longitudinal (eje $y$):} A lo largo del corte fuente-sustrato-drenador tenemos una estructura $N^+ - P - N^+$ cuyo perfil de bandas es análogo al de un transistor bipolar NPN en equilibrio. Las regiones fuertemente dopadas $N^+$ de fuente ($y < 0$) y drenador ($y > L$) presentan su nivel intrínseco $E_i$ por debajo de $E_F$, mientras que en el sustrato tipo P ($0 < y < L$) el nivel $E_i$ queda por encima de $E_F$. Se forman así dos barreras de potencial simétricas en las uniones $y = 0$ y $y = L$ que impiden la circulación de electrones entre fuente y drenador.
+\end{itemize}
+
+\subsubsection{\texorpdfstring{$V_{GS} > 0$ ($V_{DS} = 0$)}{VGS > 0 (VDS = 0)}}
+
+Al aplicar una tensión positiva sobre la puerta respecto a la fuente ($V_{GS} > 0$), manteniendo aún cortocircuitados drenador y fuente ($V_{DS} = 0$), se establece un campo eléctrico transversal a través del óxido (donde se produce una caída de tensión $V_{OX} > 0$) y en la superficie del semiconductor.
+
+El comportamiento de las bandas de energía es el siguiente:
+\begin{itemize}
+    \item \textbf{Dirección transversal (eje $x$):} Las bandas del semiconductor ($E_C$, $E_i$ y $E_V$) se curvan hacia abajo en las proximidades de la interfaz con el óxido ($x \to 0$), acercándose el borde de la banda de conducción $E_C$ al nivel de Fermi $E_F$. Cuando $V_{GS}$ supera el voltaje umbral ($V_{GS} \geq V_T$), el nivel intrínseco $E_i$ cruza por debajo de $E_F$ en la superficie ($\varphi_S \geq 2\varphi_F$) y se induce una \textbf{capa de inversión de electrones} uniforme desde $y = 0$ hasta $y = L$.
+    \item \textbf{Dirección longitudinal (eje $y$):} Cualitativamente, el perfil longitudinal mantiene su simetría entre fuente y drenador, pero ahora presenta una dependencia con la coordenada vertical $x$: en las proximidades de la superficie ($x \approx 0$), la barrera de potencial entre fuente, sustrato y drenador queda fuertemente rebajada por la capa de inversión, estableciendo un camino conductor continuo entre ambos terminales.
+\end{itemize}
+
+Sin embargo, al no existir diferencia de potencial entre drenador y fuente ($V_{DS} = 0$) y ser el óxido un aislante perfecto ($I_G = 0$), sigue sin circular corriente ($I_D = 0$), por lo que el \textbf{nivel de Fermi $E_F$ continúa siendo constante con la posición}.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_BandasVGS.png}
+    \caption{Bandas con $V_{GS} > V_T$ y $V_{DS} = 0$}
+    \label{fig:t5_2_bandasvgs}
+\end{figure}
+
+\subsubsection{\texorpdfstring{$\mathbf{V_{GS} > 0}$, $\mathbf{V_{DS} > 0}$}{VGS > 0, VDS > 0}}
+
+Si aplicamos ahora una tensión positiva en el drenador respecto a la fuente ($V_{DS} > 0$) manteniendo $V_{GS} > V_T$, las bandas de energía en el extremo del drenador ($y = L$) descienden una cantidad energética $e V_{DS}$ respecto a la fuente ($y = 0$). Esto impulsa a los electrones de la capa de inversión a desplazarse desde la fuente hacia el drenador, estableciéndose una corriente neta de drenador ($I_D > 0$).
+
+El diagrama de bandas de energía resulta de la \textbf{superposición de dos efectos electrostáticos}:
+\begin{enumerate}
+    \item La caída de potencial transversal en la dirección $x$ al acercarnos a la interfaz con el óxido ($x \to 0$), debida a la polarización de puerta $V_{GS}$.
+    \item La caída de potencial longitudinal en la dirección $y$ al avanzar desde la fuente hacia el drenador ($y \to L$), debida a la polarización de drenador $V_{DS}$.
+\end{enumerate}
+
+\paragraph{Cuasi-niveles de Fermi fuera del equilibrio}
+Al existir circulación de corriente ($I_D > 0$), el dispositivo abandona el equilibrio térmico y es necesario describir las poblaciones de portadores mediante dos cuasi-niveles de Fermi independientes: $E_{FN}$ para los electrones y $E_{FP}$ para los huecos.
+\begin{itemize}
+    \item En el sustrato tipo P no circula corriente neta de huecos ($\vec{J}_p = 0$), ya que las uniones fuente-sustrato y drenador-sustrato bloquean el flujo de mayoritarios del sustrato. En consecuencia, el \textbf{cuasi-nivel de Fermi de los huecos $E_{FP}$ permanece constante y horizontal}, coincidiendo con el nivel de Fermi de equilibrio $E_{F0}$ del sustrato conectado a tierra.
+    \item Por el contrario, en el canal circula una corriente de electrones no nula ($\vec{J}_n \neq 0$), por lo que el \textbf{cuasi-nivel de Fermi de los electrones $E_{FN}$ desciende progresivamente hacia el drenador}. Definiendo $V(x,y)$ como el potencial electrostático local del canal respecto a la fuente (es decir, la separación en voltios entre ambos cuasi-niveles de Fermi), se cumple:
+    \[
+    E_{FN}(x,y) = E_{FP} - e V(x,y)
+    \]
+    La densidad de corriente de electrones viene determinada precisamente por el gradiente espacial de $E_{FN}$:
+    \[
+    \vec{J}_n = n \mu_n \vec{\nabla} E_{FN}(x,y) = -e n \mu_n \vec{\nabla} V(x,y)
+    \]
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_CuasiFermi.png}
+    \caption{Cuasi-niveles de Fermi con $V_{DS} > 0$}
+    \label{fig:t5_2_CuasiFermi}
+\end{figure}
+
+\paragraph{Aproximación del canal gradual y condición generalizada de inversión}
+Dado que el óxido aislante impide cualquier flujo de corriente transversal ($J_x = 0$), el cuasi-nivel de Fermi de los electrones $E_{FN}$ es constante a lo largo del eje $x$ dentro de la capa de inversión. Esto permite asumir que el potencial del canal depende únicamente de la coordenada longitudinal $y$ (hipótesis del \textbf{canal gradual}):
+\[
+V(x,y) \equiv V(y)
+\]
+Al estar la fuente conectada a tierra y caer todo el potencial aplicado $V_{DS}$ a lo largo del canal (y en la unión drenador-sustrato polarizada en inversa), las condiciones de contorno para $V(y)$ son:
+\[
+V(0) = 0, \qquad V(L) = V_{DS}
+\]
+
+Esta caída longitudinal de potencial modifica la condición necesaria para alcanzar el régimen de inversión fuerte. En el condensador MOS aislado ($V_{DS} = 0$), bastaba con curvar las bandas superficiales una cantidad $\varphi_S \geq 2\varphi_F$ para que $E_C$ se aproximase lo suficiente al nivel de Fermi único $E_F$. Sin embargo, al aplicar $V_{DS} > 0$, el cuasi-nivel de Fermi de los electrones $E_{FN}(y) = E_{FP} - eV(y)$ ha descendido una energía $eV(y)$ respecto a $E_{FP}$ (o, equivalentemente, la unión canal-sustrato queda polarizada en inversa con una tensión local $V(y)$). Por consiguiente, para que la banda de conducción $E_C$ se acerque a $E_{FN}(y)$ en la misma medida requerida para sostener la inversión fuerte, el potencial superficial $\varphi_S(y)$ debe compensar también esa caída adicional $V(y)$:
+\[
+\varphi_S(y) \geq 2\varphi_F + V(y)
+\]
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_BandasFuenteDrenador.png}
+    \caption{Bandas transversales cerca de la fuente y cerca del drenador.}
+    \label{fig:t5_2_bandasfuentedrenador}
+\end{figure}
+
+\paragraph{Consecuencia física sobre la geometría del canal}
+Como $V(y)$ aumenta monótonamente desde $V(0) = 0$ en la fuente hasta $V(L) = V_{DS}$ en el drenador, la condición de inversión deja de ser homogénea a lo largo del dispositivo:
+\begin{itemize}
+    \item En el extremo de la fuente ($y = 0$), se requiere $\varphi_S(0) \geq 2\varphi_F$.
+    \item En el extremo del drenador ($y = L$), se exige una curvatura mayor: $\varphi_S(L) \geq 2\varphi_F + V_{DS}$.
+\end{itemize}
+Por lo tanto, frente a un mismo voltaje de puerta $V_{GS}$, es mucho más fácil mantener la capa de inversión cerca de la fuente que cerca del drenador. Como resultado, \textbf{la concentración de electrones y el espesor de la capa de inversión se estrechan progresivamente desde $y = 0$ hasta $y = L$}, siendo mínimos en el extremo del drenador.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_CanalGradual.png}
+    \caption{La capa de inversión se estrecha hacia el drenador.}
+    \label{fig:t5_2_canalgradual}
+\end{figure}
+
+\newpage
+\subsection{Voltaje umbral}
+
+El \textbf{voltaje umbral} ($V_T$) del transistor MOSFET se define como la tensión mínima puerta-fuente ($V_{GS}$) que es necesario aplicar para que el dispositivo entre en conducción, es decir, para inducir una capa de inversión continua que conecte eléctricamente la fuente con el drenador bajo una tensión drenador-fuente nula ($V_{DS} = 0$).
+
+Al considerar $V_{DS} = 0$, no existe caída de potencial longitudinal a lo largo del canal ($V(y) = 0$ para todo $y \in [0, L]$), por lo que la capa de inversión inducida es completamente homogénea desde la fuente hasta el drenador. En consecuencia, el voltaje umbral del transistor completo coincide exactamente con el voltaje umbral de la estructura metal-óxido-semiconductor (MOS) unidimensional analizada previamente.
+
+Manteniendo las condiciones ideales de partida ($\phi_{MS} = 0$ y $V_{SS} = 0$, de modo que $V_{FB} = \frac{\phi_{MS}}{e} - V_{SS} = 0$), el voltaje umbral viene dado por:
+\[
+V_T = V_{OX} + 2\varphi_F + \frac{\phi_{MS}}{e} - V_{SS} = -\frac{Q_{S,\max}}{\varepsilon_{OX}} d + 2\varphi_F = -\frac{Q_{S,\max}}{C_{OX}} + 2\varphi_F
+\]
+donde $C_{OX} = \frac{\varepsilon_{OX}}{d}$ es la capacidad por unidad de área del óxido aislante de espesor $d$, y $Q_{S,\max}$ representa la densidad superficial máxima de carga fija en la zona de vaciamiento al alcanzarse la condición de inversión fuerte ($\varphi_S = 2\varphi_F$):
+\[
+Q_{S,\max} = -e N_A W_{\max} = -\sqrt{2 e N_A \varepsilon_S (2\varphi_F)} < 0
+\]
+
+Sustituyendo la expresión de $Q_{S,\max}$ en la ecuación del voltaje umbral, podemos reescribir $V_T$ de forma más compacta como:
+\[
+V_T = 2\varphi_F + K\sqrt{2\varphi_F}
+\]
+donde hemos introducido el parámetro estructural $K$ (denominado habitualmente \textit{factor de cuerpo} o parámetro de efecto sustrato), definido mediante:
+\[
+K = \frac{\sqrt{2 e N_A \varepsilon_S}}{C_{OX}} \qquad \Longleftrightarrow \qquad K^2 = \frac{2 e N_A \varepsilon_S}{C_{OX}^2}
+\]
+(En caso de que la estructura presente una diferencia de funciones de trabajo o cargas fijas en el óxido no nulas, bastaría con sumar el término de banda plana $V_{FB} = \frac{\phi_{MS}}{e} - V_{SS}$ a la expresión anterior).
+
+\paragraph{Interpretación física y criterio de diseño del factor $K$}
+La expresión $V_T = 2\varphi_F + K\sqrt{2\varphi_F}$ descompone el voltaje umbral en dos contribuciones físicas bien diferenciadas:
+\begin{enumerate}
+    \item El primer término ($2\varphi_F$) corresponde a la caída de potencial en el interior del semiconductor necesaria para curvar las bandas hasta alcanzar el régimen de inversión fuerte.
+    \item El segundo término ($K\sqrt{2\varphi_F} = -Q_{S,\max}/C_{OX}$) representa la caída de tensión parásita a través del óxido aislante necesaria para sostener la carga de la zona de vaciamiento.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagenes/tema5-2/T5-2_Umbral.png}
+    \caption{Bandas en el umbral, $V_T = V_OX + 2\phi_F$.}
+    \label{fig:t5_2_umbral}
+\end{figure}
+
+Desde el punto de vista del diseño microelectrónico, interesa fabricar transistores en los que la tensión aplicada en la puerta caiga en la mayor proporción posible sobre el semiconductor para modular eficazmente el canal, minimizando la caída improductiva en el aislante. Por ello, \textbf{interesa que el factor $K$ sea lo más pequeño posible}. Observando su definición:
+\[
+K = \frac{d}{\varepsilon_{OX}}\sqrt{2 e N_A \varepsilon_S}
+\]
+se deduce que reducir $K$ requiere disminuir el espesor del óxido $d$ (o emplear dieléctricos de alta permitividad $\varepsilon_{OX}$ para aumentar $C_{OX}$) y evitar dopados excesivamente elevados $N_A$ en el sustrato.
+
+\paragraph{Condición de inversión bajo tensión drenador-fuente no nula ($V_{DS} \neq 0$)}
+Analicemos ahora qué ocurre cuando se aplica una tensión positiva entre drenador y fuente ($V_{DS} > 0$). En una posición longitudinal genérica $y \in [0, L]$ del canal, el potencial electrostático local del canal respecto a la fuente es $V(y)$. Como se demostró anteriormente, la caída de potencial superficial en el semiconductor necesaria para alcanzar el inicio de la inversión fuerte en dicha posición deja de ser $2\varphi_F$ y pasa a ser:
+\[
+\varphi_S(y) = 2\varphi_F + V(y)
+\]
+
+En consecuencia, la anchura de la zona de carga espacial en la posición $y$ aumenta hasta $W(y) = \sqrt{\frac{2\varepsilon_S [2\varphi_F + V(y)]}{e N_A}}$, induciendo una densidad superficial de carga de vaciamiento:
+\[
+Q_S\big(2\varphi_F + V(y)\big) = -e N_A W(y) = -\sqrt{2 e N_A \varepsilon_S \big[2\varphi_F + V(y)\big]}
+\]
+
+Sustituyendo esta caída en el semiconductor y la correspondiente caída en el óxido en el balance de potenciales de puerta (con $\frac{\phi_{MS}}{e} - V_{SS} = 0$), obtenemos el voltaje de puerta $V_{GS}$ necesario para que exista capa de inversión en la posición $y$:
+\[
+V_{GS} = V_{OX} + \big[2\varphi_F + V(y)\big] + \frac{\phi_{MS}}{e} - V_{SS} = -\frac{Q_S\big(2\varphi_F + V(y)\big)}{\varepsilon_{OX}} d + \big[2\varphi_F + V(y)\big]
+\]
+
+Expresando este resultado en función del factor $K$, llegamos a la relación generalizada:
+\[
+V_{GS} = \big[2\varphi_F + V(y)\big] + K\sqrt{2\varphi_F + V(y)}
+\]
+
+\paragraph{Planteamiento inverso: localización del extremo del canal}
+Esta misma ecuación puede plantearse en sentido inverso: fijada una tensión de puerta $V_{GS} > V_T$ y aplicando una tensión $V_{DS}$ suficientemente grande, ¿en qué posición $y$ del canal se alcanza exactamente el límite de existencia de la capa de inversión (punto de estrangulamiento)? Para determinarlo, basta con invertir la relación anterior resolviendo la ecuación de segundo grado respecto a la variable auxiliar $u = \sqrt{2\varphi_F + V(y)} > 0$:
+\[
+u^2 + K u - V_{GS} = 0 \implies \sqrt{2\varphi_F + V(y)} = \frac{-K + \sqrt{K^2 + 4 V_{GS}}}{2}
+\]
+Despejando finalmente el potencial local $V(y)$ en el borde de la capa de inversión:
+\[
+V(y) = \left( \frac{-K + \sqrt{K^2 + 4 V_{GS}}}{2} \right)^2 - 2\varphi_F
+\]
+Conocida la distribución espacial $V(y)$ a lo largo del canal, esta expresión permite identificar de forma exacta la coordenada $y$ hasta la cual se extiende la capa de inversión.
+
+\newpage
+%=============================================================
+% SUBSECCIÓN: CARACTERÍSTICAS I_D - V_DS EN EQUILIBRIO, NO SATURACIÓN Y SATURACIÓN
+%=============================================================
+\subsection{Características $I_D - V_{DS}$: equilibrio, no saturación y saturación}
+
+\begin{tcolorbox}[colback=red!5!white, colframe=red!80!black, title=\textbf{ATENCIÓN: PREGUNTA DE EXAMEN}]
+El análisis físico y gráfico de la evolución del canal de inversión y de la curva característica $I_D - V_{DS}$ en los regímenes de \textbf{equilibrio}, \textbf{no saturación (lineal/óhmico)} y \textbf{saturación (estrangulamiento)} para una tensión de puerta constante $V_{GS} > V_T$ es una cuestión fundamental de examen. Es imprescindible dominar tanto los esquemas de sección transversal (perfil de la capa de inversión y anchura de la zona de vaciamiento) como la justificación física de por qué la corriente deja de crecer a partir de $V_{DS} = V_{Dsat}$.
+\end{tcolorbox}
+
+Para estudiar la formación de las características de salida $I_D - V_{DS}$ de un transistor MOSFET de canal N en modo de enriquecimiento (sustrato tipo P), partimos de la premisa de que aplicamos una tensión puerta-fuente constante superior al voltaje umbral ($V_{GS} > V_T$), manteniendo el terminal de sustrato cortocircuitado con la fuente ($V_{BS} = 0$). Bajo esta condición, existe una \textbf{capa de inversión de electrones} conectando fuente y drenador, separada del sustrato neutro por una \textbf{zona de vaciamiento} de iones aceptores fijos ($N_A^-$).
+
+Analizamos paso a paso cómo evoluciona el dispositivo al incrementar progresivamente la tensión drenador-fuente $V_{DS} \geq 0$ manteniendo $V_{GS} > V_T$ constante:
+
+\paragraph{1. Equilibrio ($V_{DS} = 0$)}
+Cuando la tensión entre drenador y fuente es nula ($V_{DS} = 0$):
+\begin{itemize}
+    \item No existe campo eléctrico longitudinal a lo largo del canal (dirección $y$), por lo que el potencial del canal es nulo en todos sus puntos: $V(y) = 0$ para todo $y \in [0, L]$.
+    \item La caída de potencial superficial en el semiconductor es constante a lo largo de toda la longitud del dispositivo ($\varphi_S(y) = \varphi_S(0) \geq 2\varphi_F$).
+    \item Como resultado, tanto el espesor de la \textbf{capa de inversión} (densidad superficial de electrones libres) como la anchura de la \textbf{zona de vaciamiento} subyacente son completamente \textbf{homogéneos y uniformes} desde la fuente ($y = 0$) hasta el drenador ($y = L$).
+    \item Al no haber gradiente de potencial ni de concentración entre fuente y drenador, la corriente neta de drenador es nula: $I_D = 0$.
+\end{itemize}
+
+\paragraph{2. Región de no saturación, lineal u óhmica ($0 < V_{DS} < V_{Dsat}$)}
+Al aplicar una tensión positiva entre drenador y fuente ($V_{DS} > 0$), los electrones de la capa de inversión son atraídos hacia el drenador y circulan desde la fuente ($y = 0$) hacia el drenador ($y = L$), estableciéndose una corriente convencional entrante por el drenador ($I_D > 0$).
+
+Debido a la resistencia eléctrica finita del canal, la tensión aplicada $V_{DS}$ cae de manera progresiva a lo largo de la coordenada longitudinal $y$, desde $V(0) = 0$ en el borde de la fuente hasta $V(L) = V_{DS}$ en el borde del drenador:
+
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Para tensiones $V_{DS}$ muy pequeñas ($V_{DS} \ll V_{GS} - V_T$):} La caída de potencial longitudinal $V(y)$ es despreciable frente a la sobretensión efectiva de puerta. La capa de inversión conserva un espesor prácticamente uniforme desde $y = 0$ hasta $y = L$, comportándose el canal como una resistencia óhmica constante modulada por $V_{GS}$. Por tanto, en el origen la corriente $I_D$ aumenta \textbf{linealmente} con $V_{DS}$.
+    
+    \item \textbf{Al incrementar $V_{DS}$ (manteniendo $V_{DS} < V_{Dsat}$):} La caída local de potencial $V(y)$ deja de ser despreciable cerca del drenador. Dado que el potencial del canal respecto al sustrato aumenta hacia el drenador, la unión canal-sustrato queda cada vez más polarizada en inversa al aproximarnos a $y = L$. Esto provoca dos efectos simultáneos:
+    \begin{itemize}
+        \item La \textbf{zona de vaciamiento se ensancha progresivamente} desde la fuente hacia el drenador.
+        \item La diferencia de potencial efectiva entre la puerta y el canal, $V_{GS} - V(y)$, disminuye a medida que $y$ se acerca a $L$, reduciendo la densidad local de electrones inducidos. En consecuencia, \textbf{la capa de inversión se estrecha (afila) progresivamente desde la fuente hacia el drenador}, presentando su espesor mínimo en $y = L$.
+    \end{itemize}
+    Este estrechamiento geométrico del canal cerca del drenador incrementa su resistencia eléctrica diferencial conforme aumenta $V_{DS}$. Por ello, la curva $I_D(V_{DS})$ pierde su linealidad inicial y se curva hacia abajo (crecimiento sublineal), disminuyendo su pendiente $\frac{\partial I_D}{\partial V_{DS}}$ hasta anularse en $V_{DS} = V_{Dsat}$.
+\end{enumerate}
+
+\paragraph{3. Inicio de la saturación o estrangulamiento ($V_{DS} = V_{Dsat}$)}
+Cuando la tensión drenador-fuente alcanza un valor crítico denominado \textbf{voltaje de saturación} $V_{Dsat}$ (o $V_{DS}(\text{sat})$), el potencial en el extremo del drenador ($y = L$) iguala exactamente el valor máximo compatible con la existencia de inversión fuerte en dicho punto.
+
+En este instante, la densidad de carga móvil de inversión en $y = L$ se reduce prácticamente a cero: se dice que el canal sufre un \textbf{estrangulamiento} (\textit{pinch-off}) justo en el borde del drenador. La corriente de drenador alcanza entonces su valor máximo de saturación $I_{D,\text{sat}}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/tema5-2/T5-2_perfilesCanal.png}
+    \caption{Potencial y carga de inversión a lo largo del canal.}
+    \label{fig:t5_2_perfilescanales}
+\end{figure}
+
+\paragraph{4. Región de saturación ($V_{DS} > V_{Dsat}$)}
+Si continuamos aumentando la tensión drenador-fuente por encima del potencial de saturación ($V_{DS} > V_{Dsat}$), el punto del canal donde el potencial local vale exactamente $V_{Dsat}$ (punto de estrangulamiento) se desplaza ligeramente hacia la izquierda, desde $y = L$ hasta una nueva posición $y = L'$. Entre $y = L'$ y el borde del drenador $y = L$ aparece una estrecha región de carga espacial de longitud $\Delta L = L - L'$ carente de capa de inversión.
+
+¿Por qué la corriente $I_D$ permanece constante y deja de aumentar con $V_{DS}$ en esta región?
+\begin{itemize}
+    \item A lo largo del tramo conductor del canal, comprendido entre la fuente ($y = 0$) y el punto de estrangulamiento ($y = L'$), las tensiones en los extremos permanecen inalteradas: $V(0) = 0$ y $V(L') = V_{Dsat}$.
+    \item Suponiendo que el desplazamiento del punto de estrangulamiento es muy pequeño frente a la longitud total del canal ($\Delta L \ll L \implies L' \approx L$), ni la distribución de potencial ni el gradiente de concentración de electrones en el canal conductor cambian al aumentar $V_{DS}$. Por tanto, el flujo de electrones que llega desde la fuente hasta $y = L'$ permanece constante.
+    \item Todo el incremento adicional de tensión $(V_{DS} - V_{Dsat})$ cae exclusivamente a través de la zona de vaciamiento $\Delta L$ entre $L'$ y $L$, generando un intenso campo eléctrico longitudinal dirigido del drenador hacia la fuente. Cuando los electrones alcanzan el punto de estrangulamiento $y = L'$, son barridos inmediatamente por este campo eléctrico hacia el contacto $N^+$ del drenador.
+    \item En consecuencia, en el modelo ideal de canal largo, \textbf{la corriente de drenador $I_D$ se mantiene constante e independiente de $V_{DS}$} para todo $V_{DS} \geq V_{Dsat}$.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_saturacionDetalle.png}
+    \caption{Estrangulamiento, zona $\Delta L$ y potencial en saturación.}
+    \label{fig:t5_2_saturaciondetalle}
+\end{figure}
+
+\paragraph{Efecto de segundo orden: modulación de la longitud del canal ($\Delta L$)}
+En dispositivos reales de canal corto, la anchura $\Delta L$ de la zona de vaciamiento próxima al drenador no es completamente despreciable frente a $L$. Modelando dicha región como una unión abrupta asimétrica que soporta la caída de tensión $(V_{DS} - V_{Dsat})$, su anchura viene dada por:
+\[
+\Delta L = L - L' = \sqrt{\frac{2\varepsilon_S (V_{DS} - V_{Dsat})}{e N_A}}
+\]
+Al aumentar $V_{DS}$, crece $\Delta L$ y disminuye ligeramente la longitud efectiva del canal conductor $L' = L - \Delta L$, lo que provoca un leve incremento lineal de $I_D$ con $V_{DS}$ en la región de saturación (fenómeno análogo al efecto Early del transistor bipolar).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_5a.png}
+    \caption{Evolución de la capa de inversión, de la zona de vaciamiento y de la curva característica $I_D - V_{DS}$ (para $V_{GS} > V_T$ constante) en equilibrio ($V_{DS} = 0$), en el inicio de saturación ($V_{DS} = V_{Dsat}$) y en saturación ($V_{DS} > V_{Dsat}$).}
+    \label{fig:t5_2_5a}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{imagenes/tema5-2/T5-2_5b.png}
+    \caption{Sección transversal detallada y construcción punto a punto de la curva $I_D$ frente a $V_{DS}$ para $V_{GS1} > V_T$: (a) $V_{DS}$ pequeño (régimen lineal), (b) $V_{DS}$ intermedio (estrechamiento del canal), (c) $V_{DS} = V_{DS}(\text{sat})$ (estrangulamiento en el drenador) y (d) $V_{DS} > V_{DS}(\text{sat})$ (región de saturación).}
+    \label{fig:t5_2_5b}
+\end{figure}
+
+\paragraph{Nota importante sobre terminología (comparación con el BJT):}
+Debe prestarse especial atención a la nomenclatura de las regiones de operación respecto al transistor bipolar: en el \textbf{MOSFET}, la \textbf{región de saturación} se sitúa en la zona de \textbf{tensiones $V_{DS}$ elevadas} ($V_{DS} \geq V_{Dsat}$), donde la corriente $I_D$ es horizontal (independiente de $V_{DS}$) y el transistor opera como fuente de corriente controlada por tensión para \textbf{amplificación lineal}. Por el contrario, en el \textbf{BJT}, la región de corriente constante se denominaba \textit{región activa directa}, mientras que la \textit{saturación} correspondía a tensiones $V_{CE}$ próximas a cero (en el MOSFET, esa zona vertical inicial de baja tensión $V_{DS}$ se denomina \textbf{región óhmica, lineal o de no saturación}).
+
+\subsection{Potencial de saturación}
+
+Para determinar analíticamente el valor del potencial de saturación $V_{Dsat}$, partimos de la relación deducida anteriormente que vincula la tensión de puerta constante $V_{GS}$ con el potencial del canal $V(y)$ en un punto $y$ situado justo en el límite de existencia de la capa de inversión:
+\[
+V_{GS} = 2\varphi_F + V(y) + K\sqrt{2\varphi_F + V(y)}
+\]
+donde $K = \frac{\sqrt{2 e N_A \varepsilon_S}}{C_{OX}}$ es el factor de cuerpo del sustrato.
+
+El comienzo de la región de saturación tiene lugar cuando el extremo del canal situado en el drenador ($y = L$) alcanza exactamente el borde de la inversión fuerte, es decir, cuando $V(L) = V_{DS} = V_{Dsat}$. Sustituyendo esta condición en la ecuación anterior:
+\[
+V_{GS} = 2\varphi_F + V_{Dsat} + K\sqrt{2\varphi_F + V_{Dsat}}
+\]
+
+Para despejar $V_{Dsat}$, definimos la variable auxiliar positiva $u = \sqrt{2\varphi_F + V_{Dsat}} > 0$, transformando la expresión en una ecuación de segundo grado:
+\[
+u^2 + K u - V_{GS} = 0
+\]
+Tomando la raíz con sentido físico ($u > 0$):
+\[
+\sqrt{2\varphi_F + V_{Dsat}} = \frac{-K + \sqrt{K^2 + 4 V_{GS}}}{2} = \frac{K}{2}\left( \sqrt{1 + \frac{4 V_{GS}}{K^2}} - 1 \right)
+\]
+
+Elevando ambos miembros al cuadrado:
+\[
+2\varphi_F + V_{Dsat} = \frac{K^2}{4}\left( 1 + \frac{4 V_{GS}}{K^2} - 2\sqrt{1 + \frac{4 V_{GS}}{K^2}} + 1 \right) = V_{GS} + \frac{K^2}{2}\left( 1 - \sqrt{1 + \frac{4 V_{GS}}{K^2}} \right)
+\]
+
+Despejando finalmente el \textbf{potencial de saturación} $V_{Dsat}$:
+\[
+V_{Dsat} = V_{GS} - 2\varphi_F + \frac{K^2}{2}\left( 1 - \sqrt{1 + \frac{4 V_{GS}}{K^2}} \right), \qquad \text{con } K^2 = \frac{2 e N_A \varepsilon_S}{C_{OX}^2}
+\]
+
+\paragraph{Aproximación para $K$ pequeño ($N_A$ baja o $C_{OX}$ alta)}
+En la mayoría de tecnologías MOSFET modernas, el espesor del óxido es muy reducido ($C_{OX}$ elevada) y el dopado del sustrato $N_A$ es moderado, de modo que el parámetro $K$ toma valores muy pequeños ($K \to 0$). Bajo esta aproximación:
+\begin{itemize}
+    \item El voltaje umbral se reduce a $V_T = 2\varphi_F + K\sqrt{2\varphi_F} \approx 2\varphi_F$.
+    \item El término correctivo de $V_{Dsat}$ tiende a cero ($\frac{K^2}{2}\big[1 - \sqrt{1 + 4V_{GS}/K^2}\big] \approx -K\sqrt{V_{GS}} \to 0$).
+\end{itemize}
+Por consiguiente, el potencial de saturación adopta la expresión simplificada estándar:
+\[
+V_{Dsat} \approx V_{GS} - 2\varphi_F \approx V_{GS} - V_T
+\]
+Esta relación define una curva parabólica en el plano $(V_{DS}, I_D)$ que separa la región de no saturación ($V_{DS} < V_{GS} - V_T$) de la región de saturación ($V_{DS} \geq V_{GS} - V_T$).
+
+\begin{figure}[H]
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_regiones.png}
+    \caption{Familia de curvas características $I_D$ frente a $V_{DS}$ para un MOSFET de canal N en modo de enriquecimiento (realce) para distintos valores crecientes de $V_{GS} > V_T$.}
+    \label{fig:t5_2_regiones}
+\end{figure}
+
+\paragraph{Nota sobre el espaciado entre curvas características:}
+Como se demostrará cuantitativamente al deducir la ecuación de la corriente de drenador, en la región de saturación la corriente $I_{D,\text{sat}}$ depende \textbf{cuadráticamente} de la sobretensión de puerta $(V_{GS} - V_T)$. Por este motivo, si incrementamos $V_{GS}$ en saltos uniformes ($\Delta V_{GS} = V_{GS2} - V_{GS1} = V_{GS3} - V_{GS2} = \dots = \text{cte}$), el incremento $\Delta I_D$ entre curvas consecutivas crece con $V_{GS}$, haciendo que \textbf{las curvas características horizontales aparezcan cada vez más separadas entre sí} al aumentar la tensión de puerta (a diferencia del transistor bipolar, donde incrementos uniformes de $I_B$ producían curvas equidistantes en $I_C$).
+
+\newpage
+%=============================================================
+% SUBSECCIÓN: EXPRESIONES ANALÍTICAS
+%=============================================================
+\subsection{Expresiones analíticas}
+
+Para deducir las ecuaciones analíticas que describen las curvas características de salida $I_D - V_{DS}$ del MOSFET (con $V_{GS} > V_T$ constante y $V_{BS} = 0$), recurrimos a la \textbf{aproximación del canal gradual}.
+
+Desde el punto de vista electrostático, el potencial $\varphi(x,y)$ en el interior del semiconductor está regido por la ecuación de Poisson bidimensional. Sin embargo, en dispositivos en los que la longitud del canal $L$ es suficientemente grande frente al espesor del óxido y de la zona de vaciamiento, la variación del campo eléctrico transversal (controlado por la puerta en la dirección $x$) es mucho mayor que la variación del campo eléctrico longitudinal (debido al drenador en la dirección $y$):
+\[
+\frac{\partial^2 \varphi}{\partial x^2} \gg \frac{\partial^2 \varphi}{\partial y^2} \qquad \Longrightarrow \qquad \left| \frac{\partial E_x}{\partial x} \right| \gg \left| \frac{\partial E_y}{\partial y} \right|
+\]
+En consecuencia, el campo longitudinal $E_y$ varía suavemente a lo largo del canal ($E_y \approx \text{cte}$ localmente), lo que permite desacoplar el problema transversal del longitudinal y aplicar en cada posición $y \in [0,L]$ las ecuaciones unidimensionales del condensador MOS obtenidas previamente.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_canalGradualCampos.png}
+    \caption{Aproximación del canal gradual ($E_x \gg E_y$).}
+    \label{fig:t5_2_canalGradualCampos}
+\end{figure}
+
+\subsubsection{No saturación}
+
+Consideremos en primer lugar el régimen de no saturación ($0 \leq V_{DS} < V_{Dsat}$), en el que la capa de inversión se extiende de forma continua desde la fuente ($y = 0$) hasta el drenador ($y = L$).
+
+En una sección genérica situada a una distancia $y$ de la fuente, donde el potencial del canal respecto a la fuente es $V(y)$, la tensión aplicada en la puerta (manteniendo $\phi_{MS} = 0$ y $V_{SS} = 0$) se reparte entre la caída en el óxido y el potencial superficial del semiconductor:
+\[
+V_{GS} = -\frac{Q_S(y)}{C_{OX}} + \varphi_S(y)
+\]
+donde $Q_S(y)$ es la densidad superficial total de carga inducida en el semiconductor, compuesta por la suma de la carga móvil de electrones en la capa de inversión ($Q_n(y) < 0$) y la carga fija de iones aceptores en la zona de vaciamiento ($Q_{vac}(y) < 0$):
+\[
+Q_S(y) = Q_n(y) + Q_{vac}(y)
+\]
+
+En régimen de inversión fuerte se cumple $\varphi_S(y) \approx 2\varphi_F + V(y)$, por lo que la carga fija de vaciamiento vale:
+\[
+Q_{vac}(y) = -\sqrt{2 e N_A \varepsilon_S \big[ 2\varphi_F + V(y) \big]}
+\]
+Despejando la magnitud de la densidad superficial de carga móvil de inversión $|Q_n(y)| = -Q_n(y)$ en función del potencial local $V(y)$:
+\[
+|Q_n(y)| = C_{OX} \big[ V_{GS} - 2\varphi_F - V(y) \big] - \sqrt{2 e N_A \varepsilon_S \big[ 2\varphi_F + V(y) \big]}
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_cargaSeccion.png}
+    \caption{Balance de cargas y tensiones en una sección $y$.}
+    \label{fig:t5_2_cargaSeccion}
+\end{figure}
+
+Despreciando la corriente de difusión frente a la de arrastre en el canal, la corriente convencional de drenador $I_D$ que atraviesa una sección transversal de anchura $Z$ (dimensión del transistor en la dirección $z$, perpendicular al plano de corte) viene dada por:
+\[
+I_D = Z \mu_n |Q_n(y)| E_y(y) = Z \mu_n |Q_n(y)| \frac{dV(y)}{dy}
+\]
+donde $\mu_n$ es la movilidad efectiva de los electrones en el canal superficial.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_planta.png}
+    \caption{Vista en planta del canal y rebanada $dy$.}
+    \label{fig:t5_2_planta}
+\end{figure}
+Dado que en régimen estacionario y en ausencia de corriente de puerta ($I_G = 0$) la corriente $I_D$ debe ser constante en cualquier sección $y$ del canal, podemos separar variables e integrar a lo largo de toda la longitud del canal, desde $y = 0$ (donde $V(0) = 0$) hasta $y = L$ (donde $V(L) = V_{DS}$):
+\[
+\int_0^L I_D \, dy = Z \mu_n \int_0^{V_{DS}} \left( C_{OX} \big[ V_{GS} - 2\varphi_F - V \big] - \sqrt{2 e N_A \varepsilon_S (2\varphi_F + V)} \right) dV
+\]
+
+Evaluando la integral definida e introduciendo el factor de cuerpo $K = \frac{\sqrt{2 e N_A \varepsilon_S}}{C_{OX}}$, obtenemos la \textbf{expresión analítica general de la corriente de drenador en no saturación}:
+\[
+I_D = \frac{Z \mu_n C_{OX}}{L} \left[ \left( V_{GS} - 2\varphi_F - \frac{V_{DS}}{2} \right) V_{DS} - \frac{2}{3} K \left( (V_{DS} + 2\varphi_F)^{3/2} - (2\varphi_F)^{3/2} \right) \right]
+\]
+
+De esta ecuación se desprenden las siguientes propiedades fundamentales:
+\begin{itemize}
+    \item El cociente adimensional $\frac{Z}{L}$ (o el producto $\frac{Z C_{OX}}{L}$) constituye el \textbf{factor geométrico} del transistor, que permite escalar la capacidad de corriente del dispositivo modificando su anchura $Z$ o su longitud de canal $L$ durante el diseño.
+    \item Para tensión drenador-fuente nula ($V_{DS} = 0$), ambos términos del corchete se anulan y la corriente es exactamente cero: $I_D(V_{DS} = 0) = 0$.
+    \item Dentro del rango $0 \leq V_{DS} < V_{Dsat}$, la corriente $I_D$ es una función monótona creciente tanto de la tensión drenador-fuente $V_{DS}$ ($V_{DS} \uparrow \implies I_D \uparrow$) como de la tensión de puerta $V_{GS}$ ($V_{GS} \uparrow \implies I_D \uparrow$).
+\end{itemize}
+
+\subsubsection{Saturación}
+
+Cuando la tensión aplicada alcanza o supera el potencial de saturación ($V_{DS} \geq V_{Dsat}$), el canal conductor queda estrangulado en la posición $y = L' \leq L$, donde el potencial local vale exactamente $V(L') = V_{Dsat}$.
+
+Repitiendo la integración de la corriente de arrastre desde la fuente ($y = 0$, $V = 0$) hasta el punto de estrangulamiento ($y = L'$, $V = V_{Dsat}$), la expresión de la corriente de drenador en régimen de saturación, que denotaremos por $I'_D$, resulta:
+\[
+I'_D = \frac{Z \mu_n C_{OX}}{L'} \left[ \left( V_{GS} - 2\varphi_F - \frac{V_{Dsat}}{2} \right) V_{Dsat} - \frac{2}{3} K \left( (V_{Dsat} + 2\varphi_F)^{3/2} - (2\varphi_F)^{3/2} \right) \right]
+\]
+
+En el punto frontera de inicio de la saturación ($V_{DS} = V_{Dsat}$), la longitud efectiva del canal coincide con la longitud física ($L' = L$), garantizándose la continuidad perfecta de la curva característica:
+\[
+I_D(V_{Dsat}) = I'_D(V_{Dsat})
+\]
+
+\paragraph{Nota sobre la variación de la corriente en saturación:}
+Aunque en primera aproximación se suele considerar que la corriente de drenador permanece constante e independiente de $V_{DS}$ en saturación ($L' \approx L$), existe en realidad una ligera dependencia con $V_{DS}$ que hace que la corriente en saturación \textbf{no sea exactamente constante}. Dicha dependencia aparece a través de la longitud efectiva del canal conductor $L' = L - \Delta L(V_{DS})$, ya que al aumentar $V_{DS}$ por encima de $V_{Dsat}$ se ensancha la zona de vaciamiento $\Delta L$ junto al drenador, disminuyendo ligeramente $L'$ y provocando un leve aumento lineal de $I'_D$ con $V_{DS}$ (modulación de la longitud del canal). Por supuesto, $I'_D$ sigue aumentando fuertemente al incrementar la tensión de puerta ($V_{GS} \uparrow \implies I'_D \uparrow$).
 
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_satreal.png}
+    \caption{Corriente en saturación, ideal frente a real.}
+    \label{fig:t5_2_satreal}
+\end{figure}
 
+\subsubsection{Aproximación cuadrática y parámetros diferenciales}
+
+Las expresiones generales anteriores resultan complejas debido al término fraccionario de potencia $3/2$. Sin embargo, en el caso habitual de tener un \textbf{factor $K$ pequeño} (sustrato poco dopado $N_A$ o capacidad de óxido $C_{OX}$ elevada), o bien cuando la tensión $V_{DS}$ es pequeña, podemos simplificar notablemente las ecuaciones.
+
+Desarrollando en serie de Taylor el término $(V_{DS} + 2\varphi_F)^{3/2}$ alrededor de $2\varphi_F$ hasta segundo orden (o tomando directamente el límite $K \to 0$, donde $V_T = 2\varphi_F + K\sqrt{2\varphi_F} \approx 2\varphi_F$), obtenemos la \textbf{expresión cuadrática simplificada en no saturación}:
+\[
+I_D \approx \frac{Z \mu_n C_{OX}}{L} \left[ (V_{GS} - V_T) V_{DS} - \frac{V_{DS}^2}{2} \right]
+\]
+
+\paragraph{1. Comportamiento resistivo ($V_{DS}$ muy pequeño):}
+Si la tensión drenador-fuente es suficientemente pequeña ($V_{DS} \ll V_{GS} - V_T$), podemos despreciar el término cuadrático $V_{DS}^2 / 2$ frente al término lineal, quedando:
+\[
+I_D \approx \frac{Z \mu_n C_{OX}}{L} (V_{GS} - V_T) V_{DS}
+\]
+Esta expresión lineal pone de manifiesto el \textbf{comportamiento puramente resistivo} del transistor en las proximidades del origen, donde el canal actúa como una resistencia óhmica controlada por la tensión de puerta de valor:
+\[
+R_{\text{canal}} = \frac{V_{DS}}{I_D} = \frac{L}{Z \mu_n C_{OX} (V_{GS} - V_T)}
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagenes/tema5-2/T5-2_resistivo.png}
+    \caption{Comportamiento resistivo cerca del origen.}
+    \label{fig:t5_2_resistivo}
+\end{figure}
+
+\paragraph{2. Ley cuadrática en la zona de saturación ($K$ pequeño):}
+En la región de saturación ($V_{DS} \geq V_{Dsat}$), bajo la aproximación de $K$ pequeño se cumple $V_{Dsat} \approx V_{GS} - V_T$. Sustituyendo este valor en la ecuación simplificada (con longitud efectiva $L'$), obtenemos:
+\[
+I'_D \approx \frac{Z \mu_n C_{OX}}{L'} \left[ (V_{GS} - V_T) V_{Dsat} - \frac{V_{Dsat}^2}{2} \right] = \frac{Z \mu_n C_{OX}}{L'} \frac{V_{Dsat}^2}{2} = \frac{Z \mu_n C_{OX}}{L'} \frac{(V_{GS} - V_T)^2}{2}
+\]
+Observamos que en saturación la corriente de drenador es \textbf{proporcional al cuadrado de la sobretensión de puerta} $(V_{GS} - V_T)^2$. Este comportamiento cuadrático explica por qué en la familia de curvas características $I_D - V_{DS}$, al aplicar incrementos uniformes de $V_{GS}$, las curvas horizontales resultantes \textbf{no están equiespaciadas}, sino que se separan cada vez más entre sí conforme aumenta $V_{GS}$.
+
+\paragraph{3. Parámetros diferenciales de pequeña señal:}
+Para caracterizar la respuesta dinámica incremental del transistor en torno a un punto de operación, definimos las siguientes derivadas parciales:
+
+\begin{itemize}
+    \item \textbf{Conductancia de salida ($g_D$):} Mide la variación de la corriente de drenador respecto a la tensión drenador-fuente manteniendo constante la tensión de puerta:
+    \[
+    g_D = \left. \frac{\partial I_D}{\partial V_{DS}} \right|_{V_{GS}=\text{cte}}
+    \]
+    En la región de no saturación (bajo la aproximación cuadrática), vale:
+    \[
+    g_D = \frac{Z \mu_n C_{OX}}{L} (V_{GS} - V_T - V_{DS})
+    \]
+    que decrece linealmente con $V_{DS}$ hasta anularse en $V_{DS} = V_{Dsat}$. En la región de saturación, la conductancia de salida $g'_D = \left. \frac{\partial I'_D}{\partial V_{DS}} \right|_{V_{GS}=\text{cte}}$ es idealmente nula ($g'_D = 0$), aunque en dispositivos reales toma un valor pequeño y positivo debido a la modulación de la longitud del canal $L'(V_{DS})$.
+
+    \item \textbf{Transconductancia ($g_m$):} Mide la variación de la corriente de drenador respecto a la tensión puerta-fuente manteniendo constante la tensión drenador-fuente:
+    \[
+    g_m = \left. \frac{\partial I_D}{\partial V_{GS}} \right|_{V_{DS}=\text{cte}}
+    \]
+    Evaluando esta derivada en ambos regímenes de operación (bajo la aproximación de $K$ pequeño):
+    \begin{align*}
+        \text{En no saturación:} \quad g_m &= \left. \frac{\partial I_D}{\partial V_{GS}} \right|_{V_{DS}=\text{cte}} = \frac{Z \mu_n C_{OX}}{L} V_{DS} \\
+        \text{En saturación:} \quad g'_m &= \left. \frac{\partial I'_D}{\partial V_{GS}} \right|_{V_{DS}=\text{cte}} = \frac{Z \mu_n C_{OX}}{L'} (V_{GS} - V_T)
+    \end{align*}
+    Físicamente, la transconductancia cuantifica la eficacia con la que la tensión aplicada a la puerta controla la corriente que circula por el drenador. Constituye el parámetro fundamental de mérito del transistor como elemento amplificador: \textbf{cuanto mayor sea $g'_m$, mayor ganancia y mejores prestaciones dinámicas ofrecerá el MOSFET}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{imagenes/tema5-2/T5-2_gD.png}
+    \caption{Conductancia de salida $g_D$.}
+    \label{fig:t5_2_gD}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{imagenes/tema5-2/T5-2_gm.png}
+    \caption{Transconductancia $g_m$ (característica de transferencia).}
+    \label{fig:t5_2_gm}
+\end{figure}
+\newpage
+%=============================================================
+% SUBSECCIÓN: MOSFET REAL
+%=============================================================
+\subsection{MOSFET real}
+
+En el análisis previo de las características corriente-tensión del transistor MOSFET partimos de un dispositivo ideal en el que se despreciaban la diferencia de funciones de trabajo metal-semiconductor ($\phi_{MS} = 0$), las cargas atrapadas en el óxido ($V_{SS} = 0$) y la posible polarización externa del sustrato respecto a la fuente ($V_{BS} = 0$). En un \textbf{MOSFET real}, estos tres efectos modifican el voltaje umbral y desplazan el origen de tensiones de la puerta.
+
+\paragraph{1. Efecto de $\phi_{MS}$ y de las cargas fijas en el óxido ($V_{SS}$)}
+Como se demostró en el estudio de la estructura MOS real, la diferencia de funciones de trabajo entre la puerta y el semiconductor ($\phi_{MS} \neq 0$) junto con la densidad superficial de carga fija en el óxido ($Q_{SS} \neq 0$, que produce una caída $V_{SS} = Q_{SS}/C_{OX}$) establecen un \textbf{voltaje de banda plana} no nulo:
+\[
+V_{FB} = \frac{\phi_{MS}}{e} - V_{SS} \neq 0
+\]
+Mientras que en el caso ideal al aplicar $V_{GS} = 0$ el dispositivo ya se encontraba en condición de banda plana, en el MOSFET real es necesario aplicar una tensión $V_{GS} = V_{FB} \neq 0$ para alcanzar dicha condición.
+
+Para incorporar ambos efectos en todas las ecuaciones analíticas del transistor, basta con realizar una \textbf{traslación en el potencial aplicado a la puerta}:
+\[
+V_{GS} \longrightarrow V_{GS} - V_{FB} = V_{GS} - \left( \frac{\phi_{MS}}{e} - V_{SS} \right)
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_VFB.png}
+    \caption{Traslación de la característica por $V_{FB}$}
+    \label{fig:t5_2_VFB}
+\end{figure}
+
+\paragraph{2. Efecto de la polarización del sustrato ($V_{BS} \neq 0$): efecto cuerpo}
+En muchos circuitos integrados, el sustrato ($B$) no está cortocircuitado con la fuente ($S$), sino conectado a una tensión común de referencia, por lo que $V_{BS} \neq 0$.
+
+En el funcionamiento normal de un MOSFET no interesa que circule corriente hacia el sustrato ($I_B = 0$), por lo que las uniones PN formadas entre el sustrato y las regiones fuertemente dopadas de fuente y drenador deben mantenerse siempre \textbf{polarizadas en inversa}. Para un transistor de \textbf{canal N} (sustrato tipo P), esto exige aplicar una tensión negativa en el sustrato respecto a la fuente:
+\[
+V_{BS} < 0
+\]
+
+Al añadir este potencial inverso adicional entre sustrato y fuente, los cuasi-niveles de Fermi se separan en una energía adicional $-eV_{BS} > 0$. Físicamente, la barrera de potencial que debe vencerse en el semiconductor para inducir la capa de inversión se incrementa en una cantidad $-V_{BS}$, lo que obliga a realizar las siguientes sustituciones:
+\begin{align*}
+    V_{GS} &\longrightarrow V_{GS} - V_{BS} = V_{GB} \\
+    2\varphi_F &\longrightarrow 2\varphi_F - V_{BS}
+\end{align*}
+donde $V_{GB}$ es la tensión puerta-sustrato.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{imagenes/tema5-2/T5-2_bandasCuerpo.png}
+    \caption{Bandas transversales con $V_{BS}=0$ y $V_{BS}<0$.}
+    \label{fig:t5_2_bandascuerpo}
+\end{figure}
+
+\paragraph{Voltaje umbral en el MOSFET real}
+Incorporando tanto la traslación por banda plana ($V_{FB}$) como el efecto de la polarización del sustrato ($V_{BS} < 0$), la condición de inicio de inversión fuerte en el extremo de la fuente ($y = 0$, $V(0) = 0$) se escribe como:
+\[
+V_{GS} - V_{BS} - V_{FB} = (2\varphi_F - V_{BS}) + K\sqrt{2\varphi_F - V_{BS}}
+\]
+Cancelando el término $-V_{BS}$ en ambos miembros, el \textbf{voltaje umbral real} adquiere un término adicional dependiente de la polarización del sustrato (fenómeno conocido como \textit{efecto cuerpo} o \textit{efecto sustrato}):
+\[
+V_T = V_x + K\sqrt{2\varphi_F - V_{BS}}
+\]
+donde $K = \frac{\sqrt{2 e N_A \varepsilon_S}}{C_{OX}}$ es el factor de cuerpo y hemos definido el potencial auxiliar $V_x$:
+\[
+V_x = 2\varphi_F + V_{FB} = 2\varphi_F + \frac{\phi_{MS}}{e} - V_{SS}
+\]
+
+De esta expresión se deducen dos consecuencias clave:
+\begin{itemize}
+    \item Al hacer $V_{BS}$ más negativo ($V_{BS} < 0$), el término $\sqrt{2\varphi_F - V_{BS}}$ crece, por lo que \textbf{el voltaje umbral $V_T$ aumenta}. Esto se debe a que la polarización inversa sustrato-fuente ensancha la zona de vaciamiento bajo el canal, aumentando la carga fija de iones aceptores que la puerta debe compensar antes de formar la capa de inversión.
+    \item En el caso de un \textbf{factor $K$ pequeño} ($N_A$ baja o $C_{OX}$ elevada), el segundo término resulta despreciable y domina el potencial $V_x$:
+    \[
+    V_T \approx V_x = 2\varphi_F + \frac{\phi_{MS}}{e} - V_{SS} = 2\varphi_F + V_{FB}
+    \]
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_seccionCuerpo.png}
+    \caption{La zona de vaciamiento se ensancha con $V_{BS}<0$.}
+    \label{fig:t5_2_seccionCuerpo}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_efectoCuerpo.png}
+    \caption{Efecto cuerpo sobre la característica y sobre $V_T$.}
+    \label{fig:t5_2_efectoCuerpo}
+\end{figure}
+
+\paragraph{Expresiones analíticas generales del MOSFET real}
+Aplicando las traslaciones anteriores en la integración del canal gradual, las expresiones completas de la corriente de drenador en no saturación ($0 \leq V_{DS} < V_{Dsat}$) y en saturación ($V_{DS} \geq V_{Dsat}$) resultan:
+\begin{align*}
+    I_D &= \frac{Z \mu_n C_{OX}}{L} \left[ \left( V_{GS} - V_x - \frac{V_{DS}}{2} \right) V_{DS} - \frac{2}{3} K \left( (V_{DS} + 2\varphi_F - V_{BS})^{3/2} - (2\varphi_F - V_{BS})^{3/2} \right) \right] \\
+    I'_D &= \frac{Z \mu_n C_{OX}}{L'} \left[ \left( V_{GS} - V_x - \frac{V_{Dsat}}{2} \right) V_{Dsat} - \frac{2}{3} K \left( (V_{Dsat} + 2\varphi_F - V_{BS})^{3/2} - (2\varphi_F - V_{BS})^{3/2} \right) \right]
+\end{align*}
+
+En la práctica habitual (aproximación cuadrática para $K$ pequeño o $V_{DS}$ pequeño), estas ecuaciones se simplifican definiendo el \textbf{parámetro de transconductancia del dispositivo} $\beta$ (medido en $\text{A/V}^2$):
+\[
+\beta = \frac{Z \mu_n C_{OX}}{L} = \frac{W \mu_n C_{OX}}{L}
+\]
+donde $Z$ (o $W$) representa la anchura física del canal y $L$ su longitud efectiva.
+
+\subsubsection{No saturación}
+
+Cuando el transistor trabaja en la región lineal u óhmica ($0 \leq V_{DS} < V_{Dsat}$, con $V_{Dsat} \approx V_{GS} - V_T$), la corriente de drenador viene dada por la expresión cuadrática:
+\[
+I_D = \beta \left[ (V_{GS} - V_T) V_{DS} - \frac{V_{DS}^2}{2} \right]
+\]
+y para tensiones $V_{DS}$ muy pequeñas ($V_{DS} \ll V_{GS} - V_T$), se reduce al régimen puramente resistivo:
+\[
+I_D \approx \beta (V_{GS} - V_T) V_{DS}
+\]
+
+\textit{Criterio práctico de cálculo:} Dado que esta expresión únicamente es válida para tensiones drenador-fuente inferiores al voltaje de saturación ($V_{DS} < V_{Dsat} = V_{GS} - V_T$), en la resolución de problemas prácticos \textbf{lo primero será siempre comprobar en qué región de operación se encuentra trabajando el transistor} comparando $V_{DS}$ con $(V_{GS} - V_T)$, y posteriormente aplicar la fórmula correspondiente.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{imagenes/tema5-2/T5-2_diagramaFlujo.png}
+    \caption{Diagrama de flujo del criterio práctico de cálculo.}
+    \label{fig:t5_2_diagramaFlujo}
+\end{figure}
+
+\subsubsection{Saturación}
+
+Cuando la tensión drenador-fuente iguala o supera el potencial de saturación ($V_{DS} \geq V_{Dsat} \approx V_{GS} - V_T$), despreciando el efecto de modulación de longitud de canal ($L' \approx L$), la corriente de drenador permanece constante y viene dada por:
+\[
+I'_D = \frac{\beta}{2} (V_{GS} - V_T)^2
+\]
+
+\paragraph{Nota sobre los signos según el tipo de MOSFET:}
+Las ecuaciones anteriores están escritas para un \textbf{MOSFET de canal N}, en el cual $V_{DS} > 0$, la conducción requiere $V_{GS} > V_T$ y la corriente convencional entra por el drenador ($I_D > 0$). Si se trabaja con un \textbf{MOSFET de canal P} o en modo de vaciamiento, pueden aparecer signos negativos según la convención de polaridades:
+\begin{itemize}
+    \item En un \textbf{MOSFET de canal P} (sustrato tipo N), se polariza con $V_{DS} < 0$ y la conducción requiere $V_{GS} < V_T$ (siendo $V_T < 0$ en realce). La corriente convencional sale por el drenador ($I_D < 0$), introduciéndose un signo menos delante de $\beta$:
+    \[
+    I_D = -\beta \left[ (V_{GS} - V_T) V_{DS} - \frac{V_{DS}^2}{2} \right] \quad (\text{no saturación}), \qquad I'_D = -\frac{\beta}{2} (V_{GS} - V_T)^2 \quad (\text{saturación})
+    \]
+    \item En un \textbf{MOSFET de vaciamiento} (normalmente encendido a $V_{GS} = 0$), el signo del voltaje umbral se invierte respecto al modo de realce: $V_T < 0$ para canal N y $V_T > 0$ para canal P.
+\end{itemize}
+
+\newpage
+\begin{ejemplo}[Diseñar la anchura de un MOSFET para una corriente determinada con un voltaje aplicado]
+Considere un MOSFET de canal N ideal con longitud de canal $L = 1{,}25\,\mu\text{m}$, movilidad electrónica en el canal $\mu_n = 650\text{ cm}^2/(\text{V}\cdot\text{s})$, capacidad del óxido por unidad de área $C_{OX} = 6{,}9 \times 10^{-8}\text{ F/cm}^2$ y voltaje umbral $V_T = 0{,}65\text{ V}$. Determine la anchura $W$ del canal necesaria para obtener una corriente de saturación $I_D(\text{sat}) = 4\text{ mA}$ cuando se aplica una tensión puerta-fuente $V_{GS} = 5\text{ V}$.
+\begin{center}
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_ejemploW.png}
+    \captionof{figure}{Geometría $W$ y $L$ del transistor del ejemplo.}
+    \label{fig:t5_2_ejemploW}
+\end{center}
+
+\tcblower
+\textbf{Solución:}
+
+Para un transistor polarizado en la región de saturación ($V_{DS} \geq V_{GS} - V_T = 5\text{ V} - 0{,}65\text{ V} = 4{,}35\text{ V}$), la corriente de saturación viene dada por:
+\[
+I_D(\text{sat}) = \frac{W \mu_n C_{OX}}{2 L} (V_{GS} - V_T)^2
+\]
+
+Expresando la longitud del canal en centímetros ($L = 1{,}25\,\mu\text{m} = 1{,}25 \times 10^{-4}\text{ cm}$) y sustituyendo los datos numéricos del enunciado:
+\[
+4 \times 10^{-3}\text{ A} = \frac{W \cdot (650\text{ cm}^2/\text{V}\cdot\text{s}) \cdot (6{,}9 \times 10^{-8}\text{ F/cm}^2)}{2 \cdot (1{,}25 \times 10^{-4}\text{ cm})} \cdot (5\text{ V} - 0{,}65\text{ V})^2
+\]
+\[
+4 \times 10^{-3} = \frac{4{,}485 \times 10^{-5}}{2{,}5 \times 10^{-4}} \cdot (4{,}35)^2 \cdot W = (0{,}1794) \cdot (18{,}9225) \cdot W \approx 3{,}39\,W
+\]
+
+Despejando la anchura $W$ del canal:
+\[
+W = \frac{4 \times 10^{-3}}{3{,}39} \approx 1{,}18 \times 10^{-3}\text{ cm} = 11{,}8\,\mu\text{m}
+\]
+
+\textbf{Nota:} La capacidad de conducción de corriente de un transistor MOSFET es directamente proporcional a la anchura de su canal $W$ (o $Z$). En el diseño de circuitos integrados, cuando se requiere que un transistor maneje corrientes elevadas manteniendo fijas las tensiones de polarización, se incrementa su anchura geométrica $W$.
+\end{ejemplo}
+
+\newpage
+%=============================================================
+% SUBSECCIÓN: TIPOS DE MOSFET
+%=============================================================
+\subsection{Tipos de MOSFET}
+
+A modo de síntesis global del comportamiento estático del transistor MOSFET, se recogen a continuación las condiciones de polarización, conducción y saturación que distinguen a las distintas familias de dispositivos según la naturaleza de su canal y su estado en equilibrio térmico.
+
+\paragraph{1. Clasificación según la polaridad del canal (Canal N frente a Canal P)}
+Dependiendo del tipo de dopado del sustrato semiconductor y de los portadores mayoritarios que constituyen la capa de inversión, se distinguen dos familias complementarias:
+
+\begin{itemize}
+    \item \textbf{MOSFET de canal N (sustrato tipo P):}
+    \begin{itemize}
+        \item \textbf{Polarización y sentido de corriente:} Opera con tensión drenador-fuente positiva ($V_{DS} > 0$), circulando los electrones desde la fuente hacia el drenador y estableciéndose una corriente convencional entrante por el drenador ($I_D > 0$).
+        \item \textbf{Condición de conducción:} Existe capa de inversión conductora cuando la tensión puerta-fuente supera el voltaje umbral:
+        \[
+        V_{GS} > V_T
+        \]
+        \item \textbf{Regiones de operación (aproximación $K \approx 0$, con $V_{Dsat} = V_{GS} - V_T > 0$):}
+        \[
+        \begin{cases}
+            0 < V_{DS} < V_{GS} - V_T = V_{Dsat} & \Longrightarrow \quad \text{Régimen no saturado (lineal u óhmico)} \\[4pt]
+            V_{DS} \geq V_{GS} - V_T = V_{Dsat} & \Longrightarrow \quad \text{Régimen saturado}
+        \end{cases}
+        \]
+    \end{itemize}
+
+    \item \textbf{MOSFET de canal P (sustrato tipo N):}
+    \begin{itemize}
+        \item \textbf{Polarización y sentido de corriente:} Opera con tensión drenador-fuente negativa ($V_{DS} < 0$), circulando los huecos desde la fuente hacia el drenador y estableciéndose una corriente convencional saliente por el drenador ($I_D < 0$).
+        \item \textbf{Condición de conducción:} Existe capa de inversión conductora cuando la tensión puerta-fuente es inferior (más negativa) que el voltaje umbral:
+        \[
+        V_{GS} < V_T
+        \]
+        \item \textbf{Regiones de operación (aproximación $K \approx 0$, con $V_{Dsat} = V_{GS} - V_T < 0$):}
+        \[
+        \begin{cases}
+            V_{GS} - V_T = V_{Dsat} < V_{DS} < 0 \quad (|V_{DS}| < |V_{Dsat}|) & \Longrightarrow \quad \text{Régimen no saturado (lineal u óhmico)} \\[4pt]
+            V_{DS} \leq V_{GS} - V_T = V_{Dsat} < 0 \quad (|V_{DS}| \geq |V_{Dsat}|) & \Longrightarrow \quad \text{Régimen saturado}
+        \end{cases}
+        \]
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_regionesNP.png}
+    \caption{Regiones de operación en canal N y en canal P.}
+    \label{fig:t5_2_regionesNP}
+\end{figure}
+
+\paragraph{2. Control tecnológico del voltaje umbral: modos de realce y vaciamiento}
+Recordemos que el voltaje umbral de un transistor MOSFET real (expresado para canal N) viene determinado por:
+\[
+V_T = V_x + K\sqrt{2\varphi_F - V_{BS}}, \qquad \text{con } V_x = 2\varphi_F + \frac{\phi_{MS}}{e} - V_{SS}
+\]
+El valor y el signo de $V_T$ (positivo o negativo) pueden ajustarse tecnológicamente durante el proceso de fabricación mediante la selección del material de puerta ($\phi_{MS}$), el control de las cargas fijas en el óxido ($V_{SS}$) y la implantación iónica superficial en la región del canal. En función del signo de $V_T$ y de la existencia o no de canal conductor en equilibrio ($V_{GS} = 0$), se definen dos modos de operación:
+
+\begin{itemize}
+    \item \textbf{Modo de realce o enriquecimiento (\textit{Normally OFF}):} En ausencia de tensión aplicada en la puerta ($V_{GS} = 0$), no existe capa de inversión entre fuente y drenador y el transistor permanece cortado ($I_D = 0$). Para que conduzca es imprescindible aplicar una tensión de puerta que supere el umbral:
+    \begin{itemize}
+        \item \textbf{Canal N de realce:} $V_T > 0$ (requiere $V_{GS} > V_T > 0$).
+        \item \textbf{Canal P de realce:} $V_T < 0$ (requiere $V_{GS} < V_T < 0$).
+    \end{itemize}
+
+    \item \textbf{Modo de vaciamiento o empobrecimiento (\textit{Normally ON}):} Ya en equilibrio térmico ($V_{GS} = 0$) existe una capa de inversión conductora bajo el óxido, por lo que circula corriente en cuanto se aplica una diferencia de potencial entre drenador y fuente. Para interrumpir la conducción es necesario aplicar una tensión de puerta que vacíe el canal:
+    \begin{itemize}
+        \item \textbf{Canal N de vaciamiento:} $V_T < 0$ (conduce a $V_{GS} = 0$ y se corta para $V_{GS} \leq V_T < 0$).
+        \item \textbf{Canal P de vaciamiento:} $V_T > 0$ (conduce a $V_{GS} = 0$ y se corta para $V_{GS} \geq V_T > 0$).
+    \end{itemize}
+\end{itemize}
+
+\paragraph{3. Cuadro sinóptico general de los transistores MOSFET}
+La Tabla~\ref{tab:cuadro_sinoptico_mosfet} resume las relaciones analíticas fundamentales de los cuatro tipos de MOSFET, mientras que la Figura~\ref{fig:t5_2_6} ilustra sus símbolos circuitales (tanto en configuración de cuatro terminales con contacto de sustrato $B$ como en representación simplificada de tres terminales) junto con sus curvas características de salida ($I_D$ frente a $V_{DS}$) y de transferencia ($I_D$ frente a $V_{GS}$ en saturación).
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.4}
+    \setlength{\tabcolsep}{4pt}
+
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}X|c|c|c|}
+        \hline
+        \textbf{Tipo de MOSFET} &
+        \textbf{Estado en $V_{GS}=0$} &
+        \textbf{Umbral $V_T$} &
+        \textbf{Conducción} &
+        \textbf{Polarización normal} \\
+        \hline
+
+        \textbf{Canal N -- Realce} &
+        Normalmente OFF &
+        \multirow{2}{*}{$V_T > 0$} &
+        \multirow{2}{*}{$V_{GS} > V_T$} &
+        \multirow{2}{*}{$V_{DS} > 0$,\; $I_D > 0$} \\
+
+        (Enriquecimiento) &
+        (sin canal) & & & \\
+        \hline
+
+        \textbf{Canal N -- Vaciamiento} &
+        Normalmente ON &
+        \multirow{2}{*}{$V_T < 0$} &
+        \multirow{2}{*}{$V_{GS} > V_T$} &
+        \multirow{2}{*}{$V_{DS} > 0$,\; $I_D > 0$} \\
+
+        (Empobrecimiento) &
+        (con canal N) & & & \\
+        \hline
+
+        \textbf{Canal P -- Realce} &
+        Normalmente OFF &
+        \multirow{2}{*}{$V_T < 0$} &
+        \multirow{2}{*}{$V_{GS} < V_T$} &
+        \multirow{2}{*}{$V_{DS} < 0$,\; $I_D < 0$} \\
+
+        (Enriquecimiento) &
+        (sin canal) & & & \\
+        \hline
+
+        \textbf{Canal P -- Vaciamiento} &
+        Normalmente ON &
+        \multirow{2}{*}{$V_T > 0$} &
+        \multirow{2}{*}{$V_{GS} < V_T$} &
+        \multirow{2}{*}{$V_{DS} < 0$,\; $I_D < 0$} \\
+
+        (Empobrecimiento) &
+        (con canal P) & & & \\
+        \hline
+    \end{tabularx}
+
+    \caption{Cuadro resumen de condiciones de conducción, polarización normal y signo del voltaje umbral para los cuatro tipos de transistores MOSFET.}
+    \label{tab:cuadro_sinoptico_mosfet}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{imagenes/tema5-2/T5-2_6.png}
+    \caption{Tabla gráfica comparativa de los cuatro tipos de MOSFET (canal N y canal P en modos de enriquecimiento/realce y empobrecimiento/vaciamiento): símbolos circuitales de cuatro y tres terminales, familias de características de salida ($I_D - V_{DS}$), características de transferencia ($I_D - V_{GS}$) y signo del potencial umbral $V_T$.}
+    \label{fig:t5_2_6}
+\end{figure}
+
+\newpage
+%=============================================================
+% SUBSECCIÓN: COMPORTAMIENTO DINÁMICO: SEÑALES DÉBILES DE BAJA FRECUENCIA
+%=============================================================
+\subsection{Comportamiento dinámico: señales débiles de baja frecuencia}
+
+Al igual que en el transistor bipolar, cuando el MOSFET se emplea como amplificador lineal en torno a un punto de operación estacionario $Q$ (habitualmente situado en la región de saturación), las magnitudes eléctricas instantáneas se expresan como la suma de una componente continua de polarización y una pequeña perturbación alterna variable en el tiempo:
+\[
+I_D(t) = I_{DQ} + i_d(t), \qquad V_{GS}(t) = V_{GSQ} + v_{gs}(t), \qquad V_{DS}(t) = V_{DSQ} + v_{ds}(t), \qquad V_{BS}(t) = V_{BSQ} + v_{bs}(t)
+\]
+
+Bajo la hipótesis de \textbf{pequeña señal} (amplitudes alternas suficientemente reducidas como para linealizar las curvas características en torno al punto $Q$), el incremento diferencial de la corriente de drenador $i_d$ se obtiene mediante un desarrollo de Taylor de primer orden en función de las tres tensiones de control independientes ($v_{gs}$, $v_{ds}$ y $v_{bs}$):
+\[
+i_d = \left.\frac{\partial I_D}{\partial V_{GS}}\right|_{V_{DS},\, V_{BS}=\text{cte}} v_{gs} + \left.\frac{\partial I_D}{\partial V_{DS}}\right|_{V_{GS},\, V_{BS}=\text{cte}} v_{ds} + \left.\frac{\partial I_D}{\partial V_{BS}}\right|_{V_{GS},\, V_{DS}=\text{cte}} v_{bs}
+\]
+
+Esta relación lineal se escribe de forma compacta como:
+\[
+i_d = g_m v_{gs} + g_d v_{ds} + g_{mb} v_{bs}
+\]
+donde se definen los tres parámetros incrementales de baja frecuencia del MOSFET:
+\begin{enumerate}
+    \item \textbf{Transconductancia puerta-drenador ($g_m$):} Cuantifica la eficacia con la que la tensión alterna de puerta controla la corriente de drenador. En saturación vale:
+    \[
+    g_m = \left.\frac{\partial I_D}{\partial V_{GS}}\right|_{V_{DS},\, V_{BS}=\text{cte}} = \beta (V_{GSQ} - V_T) = \sqrt{2\beta I_{DQ}}
+    \]
+    \item \textbf{Conductancia de salida ($g_d$):} Representa la inversa de la resistencia diferencial de salida ($r_o = 1/g_d$). En el modelo ideal de canal largo en saturación es nula ($g_d = 0$, es decir, $r_o \to \infty$), aunque en dispositivos reales toma un valor pequeño y positivo debido a la modulación de la longitud del canal:
+    \[
+    g_d = \left.\frac{\partial I_D}{\partial V_{DS}}\right|_{V_{GS},\, V_{BS}=\text{cte}}
+    \]
+    \item \textbf{Transconductancia de sustrato o efecto cuerpo ($g_{mb}$):} Modela la variación de la corriente de drenador debida a fluctuaciones en la tensión sustrato-fuente $v_{bs}$ (a través de la modulación del voltaje umbral $V_T$):
+    \[
+    g_{mb} = \left.\frac{\partial I_D}{\partial V_{BS}}\right|_{V_{GS},\, V_{DS}=\text{cte}} = -\frac{\partial I_D}{\partial V_T}\frac{\partial V_T}{\partial V_{BS}} = g_m \frac{K}{2\sqrt{2\varphi_F - V_{BSQ}}}
+    \]
+\end{enumerate}
+
+Todos estos parámetros ($g_m$, $g_d$ y $g_{mb}$) dependen directamente del \textbf{punto de operación estacionario} ($Q$) fijado por la polarización continua.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_pequenaSenal.png}
+    \caption{Linealización de pequeña señal en torno al punto $Q$.}
+    \label{fig:t5_2_pequenaSenal}
+\end{figure}
+
+\paragraph{Circuito equivalente de pequeña señal y baja frecuencia}
+En régimen de baja frecuencia, la capa aislante de $\text{SiO}_2$ impide cualquier circulación de corriente por el terminal de puerta ($i_g = 0$), por lo que la puerta aparece como un \textbf{circuito abierto} frente a la fuente ($S$). En el lado de salida, entre drenador ($D$) y fuente ($S$), el modelo consta de dos fuentes de corriente controladas por tensión ($g_m v_{gs}$ y $g_{mb} v_{bs}$) en paralelo con la resistencia de salida $1/g_d$. Cuando el sustrato está conectado directamente a la fuente ($v_{bs} = 0$), la fuente dependiente $g_{mb} v_{bs}$ desaparece.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/tema5-2/T5-2_circuitoBF.png}
+    \caption{Circuito equivalente de pequeña señal a baja frecuencia}
+    \label{fig:t5_2_circuitoBF}
+\end{figure}
+
+\paragraph{Circuito equivalente a alta frecuencia}
+Al aumentar la frecuencia de trabajo, las corrientes de desplazamiento asociadas a las capacidades internas del dispositivo dejan de ser despreciables y la corriente de puerta pasa a ser no nula ($i_g \neq 0$). Para modelar este comportamiento, se incorporan al circuito equivalente (tomando $v_{bs} = 0$) las tres capacidades parásitas e intrínsecas entre terminales:
+\begin{itemize}
+    \item $C_{gs}$: capacidad puerta-fuente (incluye la capacidad del canal de inversión y el solapamiento óxido-fuente).
+    \item $C_{gd}$: capacidad puerta-drenador (debida principalmente al solapamiento físico entre la puerta y la difusión de drenador, así como a la parte residual del canal).
+    \item $C_{ds}$: capacidad drenador-fuente (correspondiente a la capacidad de transición de la unión PN drenador-sustrato polarizada en inversa).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{imagenes/tema5-2/T5-2_capacidades.png}
+    \caption{Origen físico de $C_{gs}$, $C_{gd}$ y $C_{ds}$.}
+    \label{fig:t5_2_capacidades}
+\end{figure}
+
+\begin{center}
+    \includegraphics[width=0.75\textwidth]{imagenes/tema5-2/T5-2_6a.png}
+    \captionof{figure}{Circuito equivalente de pequeña señal a alta frecuencia de un transistor MOSFET (con sustrato conectado a fuente, $v_{bs} = 0$).}
+    \label{fig:t5_2_6a}
+\end{center}
+
+\newpage
+\begin{ejemplo}[Frecuencia de corte de ganancia unidad ($f_T$)]
+Determine la frecuencia de corte de ganancia unidad $f_T$ (frecuencia a la cual el módulo de la ganancia en corriente cae a la unidad, $|I_d / I_i| = 1$) para un transistor MOSFET de canal N en configuración de fuente común con una resistencia de carga $R_L$ conectada en el drenador.
+
+Para simplificar el análisis, considere el circuito equivalente de alta frecuencia de la Figura~\ref{fig:t5_2_6b}, donde se desprecian la conductancia de salida $g_d$ y la capacidad drenador-fuente $C_{ds}$, y se denotan por $C_{gsT}$ y $C_{gdT}$ las capacidades totales puerta-fuente y puerta-drenador.
+
+\begin{center}
+    \includegraphics[width=0.60\textwidth]{imagenes/tema5-2/T5-2_6b.png}
+    \captionof{figure}{Circuito equivalente de pequeña señal a alta frecuencia de un MOSFET de canal N en fuente común con carga $R_L$ (despreciando $g_d$ y $C_{ds}$).}
+    \label{fig:t5_2_6b}
+\end{center}
+
+\tcblower
+\textbf{Solución:}
+
+Aplicamos las leyes de Kirchhoff en régimen sinusoidal permanente (fasorial) a los nodos de puerta ($G$) y de drenador ($D$):
+
+\begin{enumerate}
+    \item \textbf{Ecuación de nudos en la puerta ($G$):} La corriente alterna de entrada $I_i$ se divide entre las ramas capacitivas $C_{gsT}$ y $C_{gdT}$:
+    \[
+    I_i = j\omega C_{gsT} V_{gs} + j\omega C_{gdT} (V_{gs} - V_d)
+    \]
+
+    \item \textbf{Ecuación de nudos en el drenador ($D$):} La suma de corrientes que abandonan el nodo de drenador es nula:
+    \[
+    \frac{V_d}{R_L} + g_m V_{gs} + j\omega C_{gdT} (V_d - V_{gs}) = 0
+    \]
+\end{enumerate}
+
+Despejamos la tensión de salida $V_d$ en función de la tensión de entrada $V_{gs}$ a partir de la ecuación del nodo de drenador:
+\[
+V_d \left( \frac{1}{R_L} + j\omega C_{gdT} \right) = -(g_m - j\omega C_{gdT}) V_{gs} \implies V_d = -\frac{(g_m - j\omega C_{gdT}) R_L}{1 + j\omega R_L C_{gdT}} V_{gs}
+\]
+
+En el rango de frecuencias de operación habitual, la corriente directa a través de $C_{gdT}$ es muy inferior a la corriente generada por transconductancia ($\omega C_{gdT} \ll g_m$), por lo que la ganancia de tensión se aproxima por:
+\[
+V_d \approx -\frac{g_m R_L}{1 + j\omega R_L C_{gdT}} V_{gs}
+\]
+
+Sustituyendo esta expresión en la ecuación de la corriente de entrada $I_i$, obtenemos:
+\[
+I_i = j\omega \left[ C_{gsT} + C_{gdT} \left( 1 + \frac{g_m R_L}{1 + j\omega R_L C_{gdT}} \right) \right] V_{gs}
+\]
+
+Bajo la condición $\omega R_L C_{gdT} \ll 1$, el denominador del término fraccionario tiende a la unidad, simplificándose la corriente de entrada a:
+\[
+I_i \approx j\omega \left[ C_{gsT} + C_{gdT}(1 + g_m R_L) \right] V_{gs} = j\omega (C_{gsT} + C_M) V_{gs}
+\]
+donde hemos introducido la \textbf{capacidad Miller} ($C_M$):
+\[
+C_M = C_{gdT}(1 + g_m R_L)
+\]
+
+Físicamente, el \textit{efecto Miller} refleja que la capacidad de realimentación $C_{gdT}$ conectada entre la entrada y una salida inversora de ganancia $-g_m R_L$ se comporta desde el puerto de entrada como una capacidad conectada a masa multiplicada por el factor $(1 + g_m R_L)$, tal como muestra el circuito equivalente desacoplado de la Figura~\ref{fig:t5_2_6c}.
+
+\begin{center}
+    \includegraphics[width=0.60\textwidth]{imagenes/tema5-2/T5-2_6c.png}
+    \captionof{figure}{Circuito equivalente de pequeña señal incorporando la capacidad Miller $C_M$ a la entrada.}
+    \label{fig:t5_2_6c}
+\end{center}
+
+Por otra parte, despreciando la pequeña fracción de corriente que atraviesa $C_{gdT}$ frente a la de la fuente controlada, la corriente de salida en el drenador es $I_d \approx g_m V_{gs}$. Calculamos el módulo de la ganancia en corriente en función de la frecuencia $f = \omega / (2\pi)$:
+\[
+\left|\frac{I_d}{I_i}\right| = \frac{g_m}{\omega (C_{gsT} + C_M)} = \frac{g_m}{2\pi f (C_{gsT} + C_M)}
+\]
+
+Imponiendo la condición de ganancia en corriente unitaria ($\left|I_d / I_i\right| = 1$ para $f = f_T$), despejamos finalmente la \textbf{frecuencia de corte de ganancia unidad}:
+\[
+f_T = \frac{g_m}{2\pi (C_{gsT} + C_M)} = \frac{g_m}{2\pi C_G}
+\]
+donde $C_G = C_{gsT} + C_M$ representa la \textbf{capacidad equivalente total de entrada} del transistor. Para maximizar la velocidad de respuesta a alta frecuencia ($f_T$ elevada), se requiere aumentar la transconductancia $g_m$ y minimizar las capacidades de puerta (reduciendo la longitud de canal $L$ y los solapamientos geométricos).
+
+\begin{center}
+    \includegraphics[width=0.58\textwidth]{imagenes/tema5-2/T5-2_fT.png}
+    \captionof{figure}{Ganancia en corriente frente a la frecuencia y $f_T$.}
+    \label{fig:t5_2_fT}
+\end{center}
+\end{ejemplo}
+
+\newpage
+\newpage
+%=============================================================
+% SUBSECCIÓN: TECNOLOGÍA CMOS: INVERSOR CMOS
+%=============================================================
+\subsection{Tecnología CMOS: inversor CMOS}
+
+La \textbf{tecnología CMOS} (\textit{Complementary Metal-Oxide-Semiconductor}) se basa en la integración monolítica sobre un mismo sustrato semiconductor de transistores MOSFET de canal N (\textbf{NMOS}) y de canal P (\textbf{PMOS}) operando en modo de enriquecimiento (realce). Gracias a la simetría funcional entre ambos tipos de dispositivos complementarios, los circuitos lógicos CMOS presentan un consumo de potencia estática prácticamente nulo, una elevada inmunidad al ruido y una altísima densidad de integración, lo que convierte a esta tecnología en el estándar fundamental de la microelectrónica digital moderna.
+
+\paragraph{Estructura del inversor CMOS}
+La puerta lógica elemental de la tecnología CMOS es el \textbf{inversor CMOS}, cuya configuración circuital y sección transversal integrada se muestran en la Figura~\ref{fig:t5_2_6d}. El circuito está constituido por dos transistores MOSFET de enriquecimiento conectados en serie entre la tensión de alimentación positiva $V_{DD}$ y la referencia de masa ($0\text{ V}$):
+\begin{itemize}
+    \item En la rama superior se dispone un \textbf{MOSFET de canal P (PMOS)}, con su terminal de fuente ($S$) y su sustrato ($B$) conectados a la alimentación $V_{DD}$ (garantizando así que las uniones $P^+-N$ entre fuente/drenador y sustrato nunca queden polarizadas en directa).
+    \item En la rama inferior se dispone un \textbf{MOSFET de canal N (NMOS)}, con su fuente ($S$) y su sustrato ($B$) conectados a tierra ($0\text{ V}$).
+    \item Ambos transistores comparten la señal de entrada en sus terminales de puerta ($G$), mientras que sus drenadores ($D$) están unidos entre sí formando el nodo de salida del inversor.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{imagenes/tema5-2/T5-2_6d.png}
+    \caption{Inversor CMOS: (a) esquema eléctrico circuital formado por un par complementario PMOS--NMOS; (b) sección transversal simplificada en circuito integrado utilizando tecnología de pozo P (\textit{p-well}).}
+    \label{fig:t5_2_6d}
+\end{figure}
+
+\paragraph{Principio de funcionamiento lógico y consumo de potencia}
+Consideremos que los voltajes umbral de ambos transistores satisfacen $0 < V_{Tn} < V_{DD}$ para el transistor NMOS y $-V_{DD} < V_{Tp} < 0$ para el transistor PMOS. Al aplicar los dos niveles lógicos binarios a la entrada ($V_{\text{in}} = 0\text{ V}$ o $V_{\text{in}} = V_{DD}$), los transistores operan de forma complementaria:
+
+\begin{enumerate}
+    \item \textbf{Entrada a nivel lógico bajo ($V_{\text{in}} = 0\text{ V}$, estado ``0''):}
+    \begin{itemize}
+        \item En el transistor \textbf{NMOS}, la tensión puerta-fuente es $V_{GS,n} = V_{\text{in}} - 0 = 0\text{ V} < V_{Tn}$, por lo que no se induce capa de inversión y el dispositivo permanece \textbf{cortado (OFF)}, comportándose como un circuito abierto.
+        \item En el transistor \textbf{PMOS}, la tensión puerta-fuente es $V_{GS,p} = V_{\text{in}} - V_{DD} = -V_{DD} < V_{Tp} < 0$, por lo que se forma un canal de inversión de huecos y el dispositivo entra fuertemente \textbf{en conducción (ON)}, estableciendo un camino de baja resistencia entre $V_{DD}$ y la salida.
+        \item Como resultado, la tensión de salida alcanza el nivel lógico alto:
+        \[
+        V_{\text{out}} = V_{DD} \quad (\text{estado ``1''})
+        \]
+    \end{itemize}
+
+    \item \textbf{Entrada a nivel lógico alto ($V_{\text{in}} = V_{DD}$, estado ``1''):}
+    \begin{itemize}
+        \item En el transistor \textbf{NMOS}, la tensión puerta-fuente es $V_{GS,n} = V_{DD} > V_{Tn} > 0$, por lo que se induce una capa de inversión de electrones y el dispositivo entra \textbf{en conducción (ON)}, conectando la salida a masa a través de una resistencia reducida.
+        \item En el transistor \textbf{PMOS}, la tensión puerta-fuente es $V_{GS,p} = V_{DD} - V_{DD} = 0\text{ V} > V_{Tp}$, desapareciendo el canal conductor y quedando el transistor \textbf{cortado (OFF)}.
+        \item En consecuencia, la salida se descarga hasta el potencial de referencia:
+        \[
+        V_{\text{out}} = 0\text{ V} \quad (\text{estado ``0''})
+        \]
+    \end{itemize}
+\end{enumerate}
+
+\paragraph{Ventaja energética del diseño complementario}
+En cualquiera de los dos estados lógicos estacionarios, uno de los dos transistores conectados en serie entre $V_{DD}$ y tierra permanece siempre en corte. Por tanto, no existe ningún camino conductor continuo entre la alimentación y masa en reposo: la corriente estática es prácticamente nula (limitada únicamente a las corrientes inversas de fuga de las uniones PN), lo que hace que \textbf{la disipación de potencia estática sea despreciable}. El consumo energético tiene lugar exclusivamente de forma \textbf{dinámica} durante las conmutaciones entre estados, al cargarse y descargarse las capacidades parásitas asociadas al nodo de salida.
+
+\paragraph{Estructuras de integración CMOS}
+Dado que el transistor NMOS requiere un sustrato tipo P y el transistor PMOS necesita un sustrato tipo N, la fabricación conjunta de ambos dispositivos sobre una misma oblea de silicio exige crear regiones locales de dopado opuesto denominadas \textbf{pozos} (\textit{wells} o \textit{tubs}), aisladas eléctricamente entre sí mediante gruesas capas de óxido de campo (\textbf{FOX}, \textit{Field Oxide}). Tal como se recoge en la Figura~\ref{fig:t5_2_6e}, existen tres arquitecturas fundamentales de fabricación CMOS:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{imagenes/tema5-2/T5-2_6e.png}
+    \caption{Arquitecturas básicas de integración en tecnología CMOS: (a) estructura de pozo P (\textit{p-well}); (b) estructura de pozo N (\textit{n-well}); (c) estructura de doble pozo (\textit{twin-well}).}
+    \label{fig:t5_2_6e}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Tecnología de pozo P (\textit{p-well}, Figura~\ref{fig:t5_2_6e}a):} Parte de un sustrato inicial de silicio \textbf{tipo N}, sobre el cual se fabrica directamente el transistor PMOS (mediante difusiones $p^+$), mientras que para alojar el transistor NMOS (difusiones $n^+$) se implanta previamente un pozo local de tipo P (\textit{p-well}). Esta configuración corresponde a la sección transversal ilustrada en la Figura~\ref{fig:t5_2_6d}(b).
+    \item \textbf{Tecnología de pozo N (\textit{n-well}, Figura~\ref{fig:t5_2_6e}b):} Utiliza un sustrato inicial de silicio \textbf{tipo P} donde se integra directamente el transistor NMOS, creando un pozo de tipo N (\textit{n-well}) para fabricar el transistor PMOS. Es la arquitectura más empleada en procesos estándar, ya que permite optimizar el transistor NMOS directamente sobre el sustrato base aprovechando la mayor movilidad de los electrones.
+    \item \textbf{Tecnología de doble pozo (\textit{twin-well}, Figura~\ref{fig:t5_2_6e}c):} Sobre un sustrato de partida ligeramente dopado (tipo P o tipo N), se definen dos pozos independientes, un \textit{p-well} para el NMOS y un \textit{n-well} para el PMOS. Esta técnica ofrece la máxima flexibilidad de diseño, pues permite ajustar de manera independiente las concentraciones de dopado y los voltajes umbral ($V_{Tn}$ y $V_{Tp}$) de ambos transistores complementarios.
+\end{itemize}
 
 
 
@@ -775,6 +1962,7 @@ Por tanto, en equilibrio térmico ($V_G = \SI{0}{\V}$), la superficie del semico
 %===================
 % Problema 11: Voltaje umbral y carga en equilibrio en estructura MIS
 %===================
+\setcounter{problemacontador}{11}
 \begin{problema}[Voltaje umbral y carga en equilibrio en estructura MIS]
 Se ha formado una estructura MIS de área $A = \SI{1}{\cm^2}$ con materiales de los que se conocen los siguientes parámetros:
 \begin{itemize}
@@ -896,6 +2084,639 @@ Finalmente, la carga total almacenada en la zona de vaciamiento del semiconducto
 (De forma equivalente, por neutralidad global $Q_s = -Q_M = -C_{ox} A V_{oo'} = +\SI{2.74e-9}{\coulomb}$). La carga es positiva debido a los iones donadores fijos $N_D^+$ descubiertos en la capa de vaciamiento del semiconductor tipo N.
 \end{problema}
 
+\newpage
+%===================
+% Problema 12: MOSFET como resistencia controlada por tensión
+%===================
+\begin{problema}[MOSFET como resistencia controlada por tensión]
+Consideremos un MOSFET de realce para el cual la región lineal de sus características de salida puede ponerse como:
+\[
+I_D = V_{DS} \left[ 2 V_{GS} - 4 - V_{DS} \right] \quad (\text{mA, con tensiones en V})
+\]
+mientras que en la región de saturación la corriente de drenador toma el valor máximo de esa ecuación para cada valor de $V_{GS}$.
+
+\begin{enumerate}[label=\alph*)]
+    \item Calcular el voltaje umbral del transistor $V_T$. Dígase el tipo de canal. Dar la expresión de las características de transferencia $I_D(\text{sat}) = f(V_{GS})$, y represéntese esquemáticamente.
+    \item Se conecta el MOSFET según el esquema de la figura, en donde $R$ es ``suficientemente grande''. Demostrar que el conjunto, entre drenador y fuente, y cuando el MOSFET está en su región lineal de funcionamiento, se comporta como una resistencia $R_{DS}$ controlada por la tensión $V_{GG}$. ¿Es esto válido también cuando el transistor está en saturación?
+\end{enumerate}
+
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{imagenes/tema5-2/T5-2_P12_enunciado.png}
+    \captionof{figure}{Esquema circuital de linealización del MOSFET mediante realimentación resistiva en puerta.}
+    \label{fig:t5_2_p12_enunciado}
+\end{center}
+\tcblower
+\textbf{a) Voltaje umbral, tipo de canal y característica de transferencia}
+
+La ecuación característica de un transistor MOSFET en la región lineal u óhmica (bajo la aproximación de factor de cuerpo $K$ pequeño) viene dada por:
+\[
+I_D = \beta \left[ (V_{GS} - V_T) V_{DS} - \frac{V_{DS}^2}{2} \right]
+\]
+
+Reescribiendo la expresión proporcionada por el enunciado para identificar términos:
+\[
+I_D = V_{DS} \left[ 2 V_{GS} - 4 - V_{DS} \right] = 2 \left[ (V_{GS} - 2) V_{DS} - \frac{V_{DS}^2}{2} \right] \quad (\si{\mA})
+\]
+
+Comparando ambas ecuaciones se identifican directamente los parámetros del dispositivo:
+\[
+\beta = \SI{2}{\mA/\V^2}, \qquad V_T = +\SI{2}{\V}
+\]
+
+Dado que se trata de un transistor MOSFET de realce (enriquecimiento) con un voltaje umbral positivo ($V_T > 0$), concluimos que es un \textbf{MOSFET de canal N}.
+
+Para obtener la expresión de la corriente en la región de saturación, determinamos el máximo de $I_D(V_{DS})$ para una tensión $V_{GS} > V_T$ constante derivando respecto a $V_{DS}$:
+\[
+\frac{\partial I_D}{\partial V_{DS}} = 2 (V_{GS} - 2 - V_{DS}) = 0 \implies V_{Dsat} = V_{GS} - 2 \quad (\si{\V})
+\]
+(comprobándose que $\frac{\partial^2 I_D}{\partial V_{DS}^2} = -2 < 0$, por lo que corresponde efectivamente a un máximo).
+
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{imagenes/tema5-2/T5-2_P12_caracteristicas.png}
+\end{center}
+
+Sustituyendo $V_{DS} = V_{Dsat} = V_{GS} - 2$ en la ecuación de la corriente de drenador, obtenemos la \textbf{característica de transferencia en saturación}:
+\[
+I_{D,\text{sat}} = f(V_{GS}) = \begin{cases}
+0 & \text{si } V_{GS} \leq \SI{2}{\V} \quad (\text{corte}) \\[6pt]
+\dfrac{\beta}{2}(V_{GS} - V_T)^2 = (V_{GS} - 2)^2 \quad (\si{\mA}) & \text{si } V_{GS} > \SI{2}{\V} \quad (\text{saturación})
+\end{cases}
+\]
+
+\begin{center}
+    \includegraphics[width=0.60\textwidth]{imagenes/tema5-2/T5-2_P12_a.png}
+    \captionof{figure}{Característica de transferencia $I_{D,\text{sat}} = f(V_{GS})$ del MOSFET de canal N de realce con $V_T = \SI{2}{\V}$.}
+    \label{fig:t5_2_p12_a}
+\end{center}
+
+Para tensiones $V_{GS} \leq \SI{2}{\V}$ no existe canal de inversión y el transistor permanece cortado ($I_{D,\text{sat}} = 0$). A partir de $V_{GS} = \SI{2}{\V}$, la corriente crece de forma parabólica con la sobretensión $(V_{GS} - 2)$.
+
+\textbf{b) Comportamiento como resistencia controlada por tensión ($R_{DS}$)}
+
+Tomamos el terminal de fuente ($S$) como referencia común de potencial ($V_S = \SI{0}{\V}$), de modo que el potencial del drenador es $V_D = V_{DS}$ y la tensión puerta-fuente coincide con el potencial de puerta ($V_{GS} = V_G$).
+
+Por el extremo izquierdo de la rama resistiva, la serie de las dos fuentes de tensión fija un potencial constante igual a $2V_T + V_{GG}$ respecto a la fuente. Dado que la corriente continua que entra por la puerta del MOSFET es nula ($I_G = 0$), las dos resistencias iguales $R$ constituyen un divisor de tensión simétrico entre el drenador ($V_{DS}$) y el nodo de polarización ($2V_T + V_{GG}$):
+\[
+V_{GS} = \frac{V_{DS} + (2V_T + V_{GG})}{2} = V_T + \frac{V_{GG}}{2} + \frac{V_{DS}}{2}
+\]
+
+\begin{center}
+    \includegraphics[width=0.60\textwidth]{imagenes/tema5-2/T5-2_P12_b.png}
+    \captionof{figure}{Distribución de corrientes y potenciales en el circuito equivalente entre drenador y fuente.}
+    \label{fig:t5_2_p12_b}
+\end{center}
+
+Sustituyendo la diferencia $V_{GS} - V_T = \frac{V_{GG}}{2} + \frac{V_{DS}}{2}$ en la ecuación de la corriente de drenador en la región lineal ($0 \leq V_{DS} < V_{GS} - V_T$, es decir, $0 \leq V_{DS} < V_{GG}$ con $V_{GG} > 0$):
+\[
+I_D = \beta \left[ \left( \frac{V_{GG}}{2} + \frac{V_{DS}}{2} \right) V_{DS} - \frac{V_{DS}^2}{2} \right] = \beta \left[ \frac{V_{GG}}{2} V_{DS} + \frac{V_{DS}^2}{2} - \frac{V_{DS}^2}{2} \right] = \frac{\beta V_{GG}}{2} V_{DS}
+\]
+
+El término cuadrático en $V_{DS}^2$ se cancela exactamente en toda la región lineal, obteniéndose una relación estrictamente proporcional entre corriente y tensión (ley de Ohm, $I_D = V_{DS} / R_{DS}$), con una resistencia equivalente controlada por la tensión $V_{GG}$:
+\[
+R_{DS}(V_{GG}) = \frac{V_{DS}}{I_D} = \frac{2}{\beta V_{GG}}
+\]
+Sustituyendo $\beta = \SI{2}{\mA/\V^2}$, resulta:
+\[
+R_{DS}(V_{GG}) = \frac{1}{V_{GG}} \quad (\si{\kilo\ohm}, \text{ con } V_{GG} \text{ en } \si{\V})
+\]
+
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{imagenes/tema5-2/T5-2_P12_RDS.png}
+\end{center}
+
+\paragraph{Condición de $R$ ``suficientemente grande''}
+La corriente total $I_{\text{ext}}$ que entra por el terminal exterior de drenador se bifurca entre la corriente de canal $I_D$ y la corriente $I_R$ que circula por la rama serie de las dos resistencias $R$:
+\[
+I_{\text{ext}} = I_D + I_R = I_D + \frac{V_{DS} - (2V_T + V_{GG})}{2R}
+\]
+Para que el bipolo entre drenador y fuente se comporte fielmente como la resistencia $R_{DS}$ sin verse perturbado por la corriente de polarización de la rama divisora, es necesario que $|I_R| \ll I_D$, lo que exige elegir $2R \gg R_{DS}$.
+
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{imagenes/tema5-2/T5-2_P12_bipolo.png}
+\end{center}
+
+\paragraph{Validez en la región de saturación}
+Cuando el transistor entra en saturación ($V_{DS} \geq V_{GS} - V_T$, equivalente a $V_{DS} \geq V_{GG}$), la corriente de drenador viene dada por la ecuación cuadrática de saturación. Sustituyendo de nuevo $V_{GS} - V_T = \frac{V_{GG} + V_{DS}}{2}$:
+\[
+I_{D,\text{sat}} = \frac{\beta}{2} (V_{GS} - V_T)^2 = \frac{\beta}{2} \left( \frac{V_{GG} + V_{DS}}{2} \right)^2 = \frac{\beta}{8} (V_{GG} + V_{DS})^2 = \frac{1}{4}(V_{GG} + V_{DS})^2 \quad (\si{\mA})
+\]
+En saturación la corriente $I_{D,\text{sat}}$ depende \textbf{cuadráticamente} de $V_{DS}$ y no cumple la proporcionalidad directa $I_D \propto V_{DS}$ de la ley de Ohm. Por tanto, \textbf{no es válido} modelar el conjunto como una resistencia lineal controlada por tensión cuando el MOSFET opera en saturación.
+
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{imagenes/tema5-2/T5-2_P12_IDVDS.png}
+\end{center}
+\end{problema}
+
+\newpage
+%===================
+% Problema 15: Inversor PMOS con carga activa conectada como diodo
+%===================
+\begin{problema}[Inversor PMOS con carga activa conectada como diodo]
+Los transistores del circuito de la figura son idénticos y obedecen las ecuaciones:
+\begin{itemize}
+    \item En saturación:
+    \[
+    I'_D = -\frac{\beta}{2}(V_{GS} - V_T)^2
+    \]
+    \item En no saturación:
+    \[
+    I_D = -\beta \left[ (V_{GS} - V_T)V_{DS} - \frac{V_{DS}^2}{2} \right]
+    \]
+\end{itemize}
+con los siguientes parámetros característicos:
+\[
+\frac{1}{2}\beta = \SI{0.3}{\mA/\V^2} \, ; \quad |V_T| = \SI{2}{\V}
+\]
+
+\begin{center}
+    \includegraphics[width=0.35\textwidth]{imagenes/tema5-2/T5-2_P15_enunciado.png}
+    \captionof{figure}{Etapa inversora formada por dos transistores MOSFET idénticos de canal P.}
+    \label{fig:t5_2_p15_enunciado}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+    \item Demostrar que $T_1$ está siempre en saturación.
+    \item Calcular el intervalo de valores del voltaje de entrada $V_I$ para que el transistor $T_2$ esté saturado.
+    \item Determinar el voltaje de salida $V_O$ para los siguientes valores del voltaje de entrada $V_I = \SI{1}{\V}$ y $V_I = \SI{2}{\V}$.
+\end{enumerate}
+\tcblower
+\textbf{Identificación de terminales y polaridades}
+
+Observando el sentido saliente de la flecha en el terminal de sustrato y el signo negativo de las ecuaciones de corriente ($I_D < 0$), ambos dispositivos son \textbf{MOSFET de canal P (PMOS) en modo de enriquecimiento (realce)}, por lo que su voltaje umbral es negativo:
+\[
+V_T = -|V_T| = -\SI{2}{\V}
+\]
+
+En un transistor PMOS la corriente convencional entra por la fuente ($S$, terminal a mayor potencial) y sale por el drenador ($D$, terminal a menor potencial). Además, el sustrato ($B$) está cortocircuitado con la fuente en ambos transistores:
+\begin{itemize}
+    \item \textbf{Transistor $T_1$ (carga conectada como diodo):} Fuente en el nodo de salida ($V_{S1} = V_O$), drenador a tierra ($V_{D1} = \SI{0}{\V}$) y puerta a tierra ($V_{G1} = \SI{0}{\V}$). Sus tensiones entre terminales son:
+    \[
+    V_{GS,1} = V_{G1} - V_{S1} = 0 - V_O = -V_O, \qquad V_{DS,1} = V_{D1} - V_{S1} = 0 - V_O = -V_O
+    \]
+    \item \textbf{Transistor $T_2$ (transistor excitador):} Fuente conectada a la alimentación ($V_{S2} = \SI{5}{\V}$), drenador en el nodo de salida ($V_{D2} = V_O$) y puerta en la entrada ($V_{G2} = V_I$). Sus tensiones entre terminales son:
+    \[
+    V_{GS,2} = V_{G2} - V_{S2} = V_I - 5, \qquad V_{DS,2} = V_{D2} - V_{S2} = V_O - 5
+    \]
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{imagenes/tema5-2/T5-2_P15_polaridades.png}
+\end{center}
+
+\textbf{a) Demostración de que $T_1$ está siempre en saturación}
+
+Para que un MOSFET de canal P de realce conduzca, debe inducirse una capa de inversión de huecos, lo que exige $V_{GS,1} < V_T$:
+\[
+-V_O < -\SI{2}{\V} \implies V_O > \SI{2}{\V}
+\]
+
+Cuando conduce, la condición de saturación para un dispositivo de canal P es $V_{DS,1} \leq V_{GS,1} - V_T$ (es decir, $|V_{DS,1}| \geq |V_{GS,1} - V_T|$). Sustituyendo las expresiones de $V_{DS,1}$, $V_{GS,1}$ y $V_T$:
+\[
+-V_O \leq -V_O - (-2) \iff -V_O \leq -V_O + 2 \iff 0 \leq \SI{2}{\V}
+\]
+
+Esta desigualdad se cumple idénticamente para cualquier valor de $V_O$. Físicamente, al estar la puerta y el drenador unidos al mismo potencial ($V_{GD,1} = \SI{0}{\V} > V_T = -\SI{2}{\V}$), no puede existir capa de inversión en el extremo del drenador (el canal permanece estrangulado en $D_1$), de modo que \textbf{$T_1$ opera siempre en saturación} mientras conduce.
+
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{imagenes/tema5-2/T5-2_P15_seccionT1.png}
+\end{center}
+
+\begin{center}
+    \includegraphics[width=0.55\textwidth]{imagenes/tema5-2/T5-2_P15_caractT1.png}
+\end{center}
+
+\textbf{b) Intervalo de $V_I$ para que $T_2$ esté saturado}
+
+En primer lugar, imponemos que $T_2$ esté en conducción (capa de inversión de huecos formada):
+\[
+V_{GS,2} < V_T \implies V_I - 5 < -2 \implies V_I < \SI{3}{\V}
+\]
+
+Dado que las corrientes de puerta son nulas ($I_{G1} = I_{G2} = 0$), ambos transistores están en serie y comparten exactamente la misma corriente de drenador ($I_{D1} = I_{D2}$). Cuando ambos transistores son idénticos ($\beta_1 = \beta_2 = \beta$, $V_{T1} = V_{T2} = V_T$) y operan simultáneamente en saturación:
+\[
+I'_{D1} = I'_{D2} \implies -\frac{\beta}{2}(V_{GS,1} - V_T)^2 = -\frac{\beta}{2}(V_{GS,2} - V_T)^2
+\]
+Como ambos dispositivos conducen ($V_{GS,1} - V_T < 0$ y $V_{GS,2} - V_T < 0$), al extraer la raíz cuadrada con el mismo signo resulta $V_{GS,1} = V_{GS,2}$:
+\[
+-V_O = V_I - 5 \implies V_O = 5 - V_I
+\]
+(Nótese que para $V_I < \SI{3}{\V}$ se cumple $V_O = 5 - V_I > \SI{2}{\V}$, garantizando que $T_1$ está efectivamente en conducción).
+
+A continuación, imponemos la condición de saturación para el transistor $T_2$:
+\[
+V_{DS,2} \leq V_{GS,2} - V_T \implies V_O - 5 \leq (V_I - 5) - (-2) \implies V_O - 5 \leq V_I - 3 \implies V_O \leq V_I + 2
+\]
+
+Sustituyendo la relación $V_O = 5 - V_I$ válida en saturación:
+\[
+5 - V_I \leq V_I + 2 \implies 2 V_I \geq 3 \implies V_I \geq \SI{1.5}{\V}
+\]
+
+Combinando la condición de conducción ($V_I < \SI{3}{\V}$) con la de saturación ($V_I \geq \SI{1.5}{\V}$), el transistor $T_2$ conduce en régimen de saturación para:
+\[
+\SI{1.5}{\V} \leq V_I < \SI{3}{\V}
+\]
+
+\begin{center}
+    \includegraphics[width=0.65\textwidth]{imagenes/tema5-2/T5-2_P15_b.png}
+    \captionof{figure}{Característica de transferencia $V_O$ frente a $V_I$ de la etapa inversora PMOS, mostrando las regiones de no saturación ($V_I < \SI{1.5}{\V}$), saturación ($\SI{1.5}{\V} \leq V_I < \SI{3}{\V}$) y corte ($V_I \geq \SI{3}{\V}$).}
+    \label{fig:t5_2_p15_b}
+\end{center}
+
+\textbf{c) Cálculo del voltaje de salida $V_O$ para $V_I = \SI{2}{\V}$ y $V_I = \SI{1}{\V}$}
+
+\begin{itemize}
+    \item \textbf{Caso $V_I = \SI{2}{\V}$:}
+    Puesto que $\SI{2}{\V} \in [\SI{1.5}{\V}, \SI{3}{\V})$, ambos transistores se encuentran en \textbf{saturación}. Aplicando la relación lineal obtenida en el apartado anterior:
+    \[
+    V_O = 5 - V_I = 5 - 2 = \SI{3}{\V}
+    \]
+
+    \item \textbf{Caso $V_I = \SI{1}{\V}$:}
+    Para $V_I = \SI{1}{\V} < \SI{1.5}{\V}$, el transistor $T_2$ conduce ($V_{GS,2} = 1 - 5 = -\SI{4}{\V} < -\SI{2}{\V}$) pero opera en la \textbf{región de no saturación (lineal)}, donde $V_{DS,2} > V_{GS,2} - V_T$ (es decir, $V_O > V_I + 2 = \SI{3}{\V}$), mientras que $T_1$ permanece en saturación.
+
+    Igualando la corriente de saturación de $T_1$ con la corriente de no saturación de $T_2$:
+    \[
+    I'_{D1} = I_{D2} \implies -\frac{\beta}{2}(V_{GS,1} - V_T)^2 = -\beta \left[ (V_{GS,2} - V_T)V_{DS,2} - \frac{V_{DS,2}^2}{2} \right]
+    \]
+    Sustituyendo $V_{GS,1} = -V_O$, $V_T = -\SI{2}{\V}$, $V_{GS,2} = -\SI{4}{\V}$ y $V_{DS,2} = V_O - 5$, y cancelando $-\beta/2$ en ambos miembros:
+    \[
+    (-V_O + 2)^2 = 2 \left[ (-4 + 2)(V_O - 5) - \frac{(V_O - 5)^2}{2} \right]
+    \]
+    \[
+    (V_O - 2)^2 = -4(V_O - 5) - (V_O - 5)^2
+    \]
+    Desarrollando y agrupando términos:
+    \[
+    V_O^2 - 4V_O + 4 = -4V_O + 20 - V_O^2 + 10V_O - 25 \implies 2V_O^2 - 10V_O + 9 = 0
+    \]
+    Resolviendo la ecuación cuadrática:
+    \[
+    V_O = \frac{10 \pm \sqrt{100 - 72}}{4} = \frac{5 \pm \sqrt{7}}{2} \implies \begin{cases} V_{O1} \approx \SI{1.18}{\V} \\ V_{O2} \approx \SI{3.82}{\V} \end{cases}
+    \]
+    \textbf{Selección de la solución física:} Para que $T_2$ opere en no saturación (y $T_1$ en conducción) debe cumplirse $\SI{3}{\V} < V_O < \SI{5}{\V}$. La raíz $V_{O1} \approx \SI{1.18}{\V}$ no es válida por ser menor que $\SI{3}{\V}$ (situaría a $T_2$ en saturación y a $T_1$ en corte). Por tanto, la tensión de salida es:
+    \[
+    V_O \approx \SI{3.82}{\V}
+    \]
+\end{itemize}
+\begin{center}
+    \includegraphics[width=0.65\textwidth]{imagenes/tema5-2/T5-2_P15_cargas.png}
+\end{center}
+\end{problema}
+
+\newpage
+%===================
+% Problema 16: Inversor NMOS con carga activa frente a carga resistiva
+%===================
+\begin{problema}[Inversor NMOS con carga activa frente a carga resistiva]
+En el circuito inversor de la figura, los dos transistores son descritos por las ecuaciones
+\begin{itemize}
+    \item en saturación:
+    \[
+    I'_D = \frac{\beta}{2}(V_{GS} - V_T)^2
+    \]
+    \item en no saturación:
+    \[
+    I_D = \beta \left[ (V_{GS} - V_T)V_{DS} - \frac{V_{DS}^2}{2} \right]
+    \]
+\end{itemize}
+con $\beta = \SI{4e-5}{\ampere\cdot\V^{-2}}$ y $V_T = \SI{2}{\V}$.
+
+\begin{center}
+    \includegraphics[width=0.3\textwidth]{imagenes/tema5-2/T5-2_P16_enunciado.png}
+    \captionof{figure}{Circuito inversor NMOS con transistor de carga activa $T_1$ conectado como diodo y alimentación $V_{DD} = \SI{8}{\V}$.}
+    \label{fig:t5_2_p16_enunciado}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+    \item Representar el conjunto de características de salida ($I_D$ en función de $V_{DS}$) para el transistor $T_2$ correspondientes a voltajes de puerta de $0$, $2$, $4$ y $\SI{6}{\V}$, si el voltaje de su drenador varía de $0$ a $\SI{8}{\V}$.
+    \item Sobre las características obtenidas en la pregunta anterior, obtener la línea de carga del circuito.
+    \item Obtener y representar los valores de $V_o$ cuando $V_i$ vale $0$, $2$, $4$ y $\SI{6}{\V}$.
+    \item Repetir la pregunta c) cuando $T_1$ se sustituye por una resistencia de $\SI{20}{\kilo \ohm}$.
+\end{enumerate}
+\tcblower
+\textbf{Fundamentos físicos y origen de las ecuaciones del modelo}
+
+Antes de abordar los distintos apartados, identificamos la naturaleza de los transistores y el origen de las expresiones que gobiernan su funcionamiento:
+
+\begin{enumerate}
+    \item \textbf{Tipo de transistor y modo de operación:} Observando el símbolo circuital de ambos dispositivos, la flecha del sustrato ($B$) apunta hacia el canal (indicando una unión $P-N$ sustrato-canal), las corrientes de drenador son positivas ($I_D > 0$, entrando por el drenador) y el voltaje umbral es positivo ($V_T = +\SI{2}{\V} > 0$). Esto confirma que tanto $T_1$ como $T_2$ son \textbf{transistores MOSFET de canal N (NMOS) en modo de enriquecimiento (realce)}: en equilibrio térmico ($V_{GS} = \SI{0}{\V}$) no existe canal conductor y es necesario aplicar $V_{GS} > V_T$ para inducir una capa de inversión de electrones entre fuente y drenador.
+
+    \item \textbf{Origen de las ecuaciones de corriente (aproximación del canal gradual):} Las fórmulas proporcionadas corresponden al modelo cuadrático del MOSFET bajo la aproximación del canal gradual con factor de cuerpo despreciable ($K \approx 0$) y sustrato cortocircuitado con la fuente ($V_{BS} = \SI{0}{\V}$), donde $\beta = \frac{Z \mu_n C_{ox}}{L}$ agrupa los parámetros geométricos y tecnológicos del canal:
+    \begin{itemize}
+        \item \textbf{Región de no saturación (lineal u óhmica):} Cuando $V_{GS} > V_T$ y $0 \leq V_{DS} < V_{Dsat}$, la capa de inversión de electrones conecta de forma continua la fuente ($y = 0$) con el drenador ($y = L$). Al aumentar $V_{DS}$, el potencial local del canal $V(y)$ crece hacia el drenador, reduciendo la diferencia de potencial efectiva puerta-canal $[V_{GS} - V(y)]$ y estrechando el canal hacia el drenador. Integrando la corriente de arrastre $I_D = Z \mu_n |Q_n(y)| \frac{dV}{dy}$ entre $V(0)=0$ y $V(L)=V_{DS}$ se obtiene la ecuación parabólica:
+        \[
+        I_D = \beta \left[ (V_{GS} - V_T)V_{DS} - \frac{V_{DS}^2}{2} \right]
+        \]
+        \item \textbf{Frontera de saturación ($V_{Dsat}$):} La capa de inversión desaparece en el extremo del drenador ($y = L$) cuando el potencial allí alcanza el máximo compatible con la inversión fuerte, es decir, cuando la tensión efectiva puerta-drenador cae hasta el umbral ($V_{GD} = V_{GS} - V_{DS} = V_T$). De aquí surge la condición de estrangulamiento (\textit{pinch-off}), que coincide matemáticamente con el máximo de la parábola anterior ($\frac{\partial I_D}{\partial V_{DS}} = 0$):
+        \[
+        V_{Dsat} = V_{GS} - V_T
+        \]
+        \item \textbf{Región de saturación:} Para $V_{DS} \geq V_{Dsat}$, el punto de estrangulamiento queda anclado al potencial $V_{Dsat}$ respecto a la fuente y todo incremento adicional $(V_{DS} - V_{Dsat})$ cae en la estrecha región de vaciamiento junto al drenador. Despreciando la modulación de longitud de canal, la corriente queda fijada en el valor evaluado en $V_{DS} = V_{Dsat} = V_{GS} - V_T$:
+        \[
+        I'_D = \beta \left[ (V_{GS} - V_T)(V_{GS} - V_T) - \frac{(V_{GS} - V_T)^2}{2} \right] = \frac{\beta}{2}(V_{GS} - V_T)^2
+        \]
+    \end{itemize}
+
+    \item \textbf{Asignación de terminales y tensiones nodales:} En un MOSFET de canal N, los electrones fluyen desde el terminal de menor potencial (\textbf{fuente}, $S$) hacia el de mayor potencial (\textbf{drenador}, $D$), entrando la corriente convencional $I_D$ por el drenador. Expresando el parámetro de transconductancia en unidades prácticas, $\beta = \SI{4e-5}{\ampere/\V^2} = \SI{40}{\uA/\V^2}$ ($\frac{\beta}{2} = \SI{20}{\uA/\V^2}$), identificamos las tensiones entre terminales:
+    \begin{itemize}
+        \item \textbf{Transistor excitador $T_2$:} Fuente y sustrato a tierra ($V_{S2} = \SI{0}{\V}$), puerta en la entrada ($V_{G2} = V_i$) y drenador en el nodo de salida ($V_{D2} = V_o$):
+        \[
+        V_{GS,2} = V_{G2} - V_{S2} = V_i, \qquad V_{DS,2} = V_{D2} - V_{S2} = V_o
+        \]
+        \item \textbf{Transistor de carga $T_1$:} Puerta y drenador cortocircuitados a la alimentación ($V_{G1} = V_{D1} = V_{DD} = \SI{8}{\V}$), y fuente y sustrato conectados al nodo de salida ($V_{S1} = V_o$):
+        \[
+        V_{GS,1} = V_{G1} - V_{S1} = 8 - V_o, \qquad V_{DS,1} = V_{D1} - V_{S1} = 8 - V_o = 8 - V_{DS,2}
+        \]
+    \end{itemize}
+\end{enumerate}
+
+\begin{center}
+    \includegraphics[width=0.65\textwidth]{imagenes/tema5-2/T5-2_P16_terminales.png}
+\end{center}
+
+\textbf{a) Características de salida del transistor $T_2$ ($I_{D2}$ frente a $V_{DS,2}$)}
+
+Evaluamos las ecuaciones de $T_2$ para cada valor indicado de la tensión de puerta $V_{GS,2} = V_i$ en el intervalo $V_{DS,2} \in [\SI{0}{\V}, \SI{8}{\V}]$:
+
+\begin{itemize}[leftmargin=*]
+
+    \item \textbf{Para $V_{GS,2} = \SI{0}{\V}$ y $V_{GS,2} = \SI{2}{\V}$:}
+    Al cumplirse $V_{GS,2} \leq V_T = \SI{2}{\V}$, no se induce capa de inversión de electrones y el transistor permanece en \textbf{corte} ($I_{D2} = \SI{0}{\uA}$) en todo el rango de $V_{DS,2}$.
+
+    \item \textbf{Para $V_{GS,2} = \SI{4}{\V}$:}
+    El dispositivo conduce ($V_{GS,2} > V_T$). Su tensión de saturación es
+    \[
+        V_{Dsat,2} = V_{GS,2} - V_T = 4 - 2 = \SI{2}{\V},
+    \]
+    y su corriente constante en saturación vale
+    \[
+        I'_{D2} = 20(4 - 2)^2 = \SI{80}{\uA}.
+    \]
+    Por tanto,
+    \[
+    I_{D2} =
+    \begin{cases}
+        80V_{DS,2} - 20V_{DS,2}^2, &
+        \begin{array}{l}
+            0 \leq V_{DS,2} < \SI{2}{\V} \\
+            \text{(no saturación)}
+        \end{array}
+        \\[10pt]
+        \SI{80}{\uA}, &
+        \begin{array}{l}
+            \SI{2}{\V} \leq V_{DS,2} \leq \SI{8}{\V} \\
+            \text{(saturación)}
+        \end{array}
+    \end{cases}
+    \]
+
+    \item \textbf{Para $V_{GS,2} = \SI{6}{\V}$:}
+    La tensión de saturación es
+    \[
+        V_{Dsat,2} = 6 - 2 = \SI{4}{\V},
+    \]
+    y la corriente en saturación alcanza
+    \[
+        I'_{D2} = 20(6 - 2)^2 = \SI{320}{\uA}.
+    \]
+    Por tanto,
+    \[
+    I_{D2} =
+    \begin{cases}
+        160V_{DS,2} - 20V_{DS,2}^2, &
+        \begin{array}{l}
+            0 \leq V_{DS,2} < \SI{4}{\V} \\
+            \text{(no saturación)}
+        \end{array}
+        \\[10pt]
+        \SI{320}{\uA}, &
+        \begin{array}{l}
+            \SI{4}{\V} \leq V_{DS,2} \leq \SI{8}{\V} \\
+            \text{(saturación)}
+        \end{array}
+    \end{cases}
+    \]
+
+\end{itemize}
+
+\begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.5}
+    \setlength{\tabcolsep}{5pt}
+
+    \begin{tabularx}{\textwidth}{
+        |>{\centering\arraybackslash}X
+        |>{\centering\arraybackslash}X
+        |>{\centering\arraybackslash}X
+        |>{\centering\arraybackslash}X|
+    }
+        \hline
+        \textbf{$V_i = V_{GS,2}$ ($\si{\V}$)} &
+        \textbf{Estado de conducción} &
+        \textbf{$V_{Dsat,2} = V_{GS,2} - 2$ ($\si{\V}$)} &
+        \textbf{$I'_{D2,\text{sat}} = 20(V_i - 2)^2$ ($\si{\uA}$)} \\
+        \hline
+        $0$ & Corte & -- & $0$ \\
+        \hline
+        $2$ & Corte (umbral) & $0$ & $0$ \\
+        \hline
+        $4$ & Conducción & $2$ & $80$ \\
+        \hline
+        $6$ & Conducción & $4$ & $320$ \\
+        \hline
+    \end{tabularx}
+
+    \captionof{table}{Valores característicos de frontera de saturación de las curvas de salida del transistor $T_2$.}
+    \label{tab:t5_2_p16_a}
+\end{center}
+
+\begin{center}
+    \includegraphics[width=0.65\textwidth]{imagenes/tema5-2/T5-2_P16_familia.png}
+\end{center}
+
+\textbf{b) Línea de carga del circuito con carga activa $T_1$}
+
+El elemento conectado entre la alimentación $V_{DD} = \SI{8}{\V}$ y el drenador de $T_2$ (el transistor $T_1$) impone una relación fija entre la corriente que circula por $T_2$ y la caída de tensión en sus bornes $V_{DS,2}$, denominada \textbf{línea de carga}.
+
+\begin{enumerate}
+    \item \textbf{Igualdad de corrientes (Ley de Corrientes de Kirchhoff):} Dado que la corriente de puerta de ambos MOSFET es nula ($I_{G1} = I_{G2} = 0$) y la salida se evalúa en circuito abierto, toda la corriente que atraviesa $T_1$ entra en el drenador de $T_2$:
+    \[
+    I_{D2} = I_{D1}
+    \]
+
+    \item \textbf{Régimen permanente de saturación de $T_1$:} Al estar la puerta y el drenador de $T_1$ cortocircuitados ($V_{G1} = V_{D1}$), se cumple $V_{DS,1} = V_{GS,1}$. Mientras $T_1$ conduzca ($V_{GS,1} > V_T \iff 8 - V_{DS,2} > 2 \iff V_{DS,2} < \SI{6}{\V}$), la condición de saturación ($V_{DS,1} \geq V_{GS,1} - V_T$) equivale a:
+    \[
+    V_{GS,1} \geq V_{GS,1} - \SI{2}{\V} \iff 0 \geq -\SI{2}{\V}
+    \]
+    Esta desigualdad se satisface idénticamente para cualquier tensión, por lo que \textbf{$T_1$ opera siempre en saturación} mientras conduce, y entra en \textbf{corte} ($I_{D1} = \SI{0}{\uA}$) cuando $V_{DS,2} \geq \SI{6}{\V}$ (es decir, $V_{GS,1} \leq \SI{2}{\V}$).
+    
+\begin{center}
+    \includegraphics[width=0.65\textwidth]{imagenes/tema5-2/T5-2_P16_caractT1.png}
+\end{center}
+
+    \item \textbf{Ecuación de la línea de carga:} Sustituyendo $V_{GS,1} = 8 - V_{DS,2}$ en la ecuación de saturación de $T_1$, obtenemos la línea de carga no lineal en el plano $(V_{DS,2}, I_{D2})$:
+    \[
+    I_{D2} = I'_{D1} = \begin{cases}
+    \dfrac{\beta}{2}(8 - V_{DS,2} - 2)^2 = 20(6 - V_{DS,2})^2 \quad (\si{\uA}) & \text{si } 0 \leq V_{DS,2} < \SI{6}{\V} \\[8pt]
+    \SI{0}{\uA} & \text{si } \SI{6}{\V} \leq V_{DS,2} \leq \SI{8}{\V}
+    \end{cases}
+    \]
+\end{enumerate}
+
+Para trazar esta parábola invertida sobre las curvas de salida de $T_2$ evaluamos sus puntos notables: para $V_{DS,2} = \SI{0}{\V}$ vale $I_{D2} = \SI{720}{\uA}$; para $V_{DS,2} = \SI{2}{\V}$ vale $\SI{320}{\uA}$; para $V_{DS,2} = \SI{4}{\V}$ vale $\SI{80}{\uA}$; y para $V_{DS,2} \geq \SI{6}{\V}$ se anula ($I_{D2} = \SI{0}{\uA}$).
+
+\begin{center}
+    \includegraphics[width=0.72\textwidth]{imagenes/tema5-2/T5-2_P16_a.png}
+    \captionof{figure}{Familia de características de salida $I_{D2} - V_{DS,2}$ del transistor $T_2$ junto con la línea de carga parabólica impuesta por el transistor $T_1$.}
+    \label{fig:t5_2_p16_a}
+\end{center}
+
+\textbf{c) Cálculo y representación de $V_o$ para $V_i = 0, 2, 4$ y $\SI{6}{\V}$}
+
+Recordando que $V_o = V_{DS,2}$, el punto de operación para cada tensión de entrada $V_i$ viene dado por la intersección de la curva característica correspondiente de $T_2$ con la línea de carga de $T_1$ ($I_{D2} = I_{D1}$):
+
+\begin{itemize}
+    \item \textbf{Para $V_i = \SI{0}{\V}$ y $V_i = \SI{2}{\V}$:} Al ser $V_{GS,2} \leq V_T$, el transistor $T_2$ está en \textbf{corte} ($I_{D2} = \SI{0}{\uA}$). Imponiendo $I_{D1} = \SI{0}{\uA}$ en la línea de carga, el nodo de salida se carga a través de $T_1$ hasta el límite de conducción de este último ($V_{GS,1} = V_T \implies 8 - V_o = 2$):
+    \[
+    V_o = \SI{6}{\V}
+    \]
+
+    \item \textbf{Para $V_i = \SI{4}{\V}$:} El transistor $T_2$ conduce. Planteamos la hipótesis de que ambos transistores operan simultáneamente en \textbf{saturación} ($I'_{D1} = I'_{D2}$):
+    \[
+    20(6 - V_o)^2 = 20(4 - 2)^2 \implies (6 - V_o)^2 = 4 \implies 6 - V_o = 2 \implies V_o = \SI{4}{\V}
+    \]
+    (donde tomamos la raíz positiva $6 - V_o > 0$ porque $T_1$ conduce). Comprobamos ahora la condición de saturación de $T_2$: $V_{DS,2} = \SI{4}{\V} \geq V_{GS,2} - V_T = 4 - 2 = \SI{2}{\V}$. Al cumplirse la desigualdad, la hipótesis es válida y la salida es:
+    \[
+    V_o = \SI{4}{\V} \quad (\text{con } I_D = \SI{80}{\uA})
+    \]
+
+    \item \textbf{Para $V_i = \SI{6}{\V}$:} Si ambos estuvieran en saturación se tendría $6 - V_o = 6 - 2 \implies V_o = \SI{2}{\V}$, lo que contradice la condición de saturación de $T_2$ ($V_{DS,2} = \SI{2}{\V} < V_{GS,2} - V_T = 6 - 2 = \SI{4}{\V}$). En consecuencia, $T_2$ trabaja en la \textbf{región de no saturación} mientras $T_1$ permanece en saturación ($I'_{D1} = I_{D2}$):
+    \[
+    20(6 - V_o)^2 = 40 \left[ (6 - 2)V_o - \frac{V_o^2}{2} \right] \implies (6 - V_o)^2 = 8V_o - V_o^2
+    \]
+    Desarrollando y ordenando términos:
+    \[
+    36 - 12V_o + V_o^2 = 8V_o - V_o^2 \implies 2V_o^2 - 20V_o + 36 = 0 \implies V_o^2 - 10V_o + 18 = 0
+    \]
+    Resolviendo la ecuación cuadrática:
+    \[
+    V_o = \frac{10 \pm \sqrt{100 - 72}}{2} = 5 \pm \sqrt{7} \implies \begin{cases} V_{o1} \approx \SI{2.35}{\V} \\ V_{o2} \approx \SI{7.65}{\V} \end{cases}
+    \]
+    Para que $T_2$ esté en no saturación y $T_1$ conduzca debe cumplirse $0 \leq V_o < \SI{4}{\V}$, por lo que descartamos $V_{o2} \approx \SI{7.65}{\V}$ y obtenemos:
+    \[
+    V_o \approx \SI{2.35}{\V} \quad (\text{con } I_D \approx \SI{265.8}{\uA})
+    \]
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.65\textwidth]{imagenes/tema5-2/T5-2_P16_puntos.png}
+\end{center}
+
+\begin{center}
+    \includegraphics[width=0.65\textwidth]{imagenes/tema5-2/T5-2_P16_c.png}
+    \captionof{figure}{Característica de transferencia $V_o$ frente a $V_i$ del inversor con carga activa $T_1$, señalando los puntos obtenidos para $V_i = 0, 2, 4$ y $\SI{6}{\V}$.}
+    \label{fig:t5_2_p16_c}
+\end{center}
+
+\textbf{d) Sustitución de $T_1$ por una resistencia de carga $R_D = \SI{20}{\kilo \ohm}$}
+
+Al reemplazar el transistor $T_1$ por una resistencia lineal $R_D = \SI{20}{\kilo \ohm}$ conectada entre $V_{DD} = \SI{8}{\V}$ y el drenador de $T_2$, la Ley de Tensiones de Kirchhoff (LTK) aplicada a la malla de salida establece la ecuación de la \textbf{recta de carga resistiva}:
+
+\begin{center}
+    \includegraphics[width=0.45\textwidth]{imagenes/tema5-2/T5-2_P16_b.png}
+    \captionof{figure}{Esquema del inversor NMOS con resistencia de carga $R_D = \SI{20}{\kilo \ohm}$ y recta de carga asociada.}
+    \label{fig:t5_2_p16_b}
+\end{center}
+
+\[
+V_{DD} = R_D I_{D2} + V_{DS,2} \implies I_{D2} = \frac{V_{DD} - V_{DS,2}}{R_D} = \frac{8 - V_o}{\SI{20}{\kilo \ohm}} = 400 - 50 V_o \quad (\si{\uA})
+\]
+Los puntos de corte de esta recta de carga con los ejes coordenados son $(V_{DS,2} = \SI{8}{\V}, I_{D2} = \SI{0}{\uA})$ y $(V_{DS,2} = \SI{0}{\V}, I_{D2} = \SI{400}{\uA})$.
+
+Con carga resistiva, la tensión de salida $V_o$ depende de la corriente $I_{D2}$, por lo que no se conoce de antemano si $T_2$ opera en saturación o en no saturación. Para resolver cada caso seguimos el \textbf{método de hipótesis y verificación}: suponemos primero saturación, calculamos $V_o$ y comprobamos si cumple $V_{DS,2} \geq V_{GS,2} - V_T$; si no la cumple, recalculamos usando la ecuación de no saturación.
+
+\begin{itemize}
+    \item \textbf{Para $V_i = \SI{0}{\V}$ y $V_i = \SI{2}{\V}$:} Al cumplirse $V_{GS,2} \leq V_T = \SI{2}{\V}$, el transistor $T_2$ permanece en \textbf{corte} ($I_{D2} = \SI{0}{\uA}$). Al no existir caída de tensión en la resistencia $R_D$, toda la tensión de alimentación aparece en la salida:
+    \[
+    V_o = V_{DD} - R_D(0) = \SI{8}{\V}
+    \]
+
+    \item \textbf{Para $V_i = \SI{4}{\V}$:} El transistor conduce ($V_{GS,2} = \SI{4}{\V} > \SI{2}{\V}$). Suponiendo inicialmente que $T_2$ opera en \textbf{saturación}, su corriente es $I'_{D2} = 20(4 - 2)^2 = \SI{80}{\uA} = \SI{0.08}{\mA}$. Sustituyendo en la ecuación de la recta de carga:
+    \[
+    V_o = \SI{8}{\V} - (\SI{20}{\kilo \ohm})(\SI{0.08}{\mA}) = 8 - 1.6 = \SI{6.4}{\V}
+    \]
+    Verificamos la condición de saturación ($V_{DS,2} \geq V_{GS,2} - V_T$):
+    \[
+    V_{DS,2} = \SI{6.4}{\V} \geq 4 - 2 = \SI{2}{\V}
+    \]
+    Al cumplirse la desigualdad, la hipótesis de saturación es correcta y el voltaje de salida resulta:
+    \[
+    V_o = \SI{6.4}{\V}
+    \]
+
+    \item \textbf{Para $V_i = \SI{6}{\V}$:} Suponiendo de nuevo que $T_2$ opera en \textbf{saturación}, la corriente sería $I'_{D2} = 20(6 - 2)^2 = \SI{320}{\uA} = \SI{0.32}{\mA}$, lo que implicaría:
+    \[
+    V_o = \SI{8}{\V} - (\SI{20}{\kilo \ohm})(\SI{0.32}{\mA}) = 8 - 6.4 = \SI{1.6}{\V}
+    \]
+    Al comprobar la condición de saturación ($V_{DS,2} \geq V_{GS,2} - V_T = 6 - 2 = \SI{4}{\V}$), observamos que $V_{DS,2} = \SI{1.6}{\V} < \SI{4}{\V}$. La hipótesis falla, demostrando que $T_2$ trabaja en la \textbf{región de no saturación}.
+
+    Igualamos entonces la corriente de la recta de carga con la expresión de corriente de $T_2$ en no saturación (expresadas en $\si{\uA}$):
+    \[
+    50(8 - V_o) = 40 \left[ (6 - 2)V_o - \frac{V_o^2}{2} \right] \implies 400 - 50V_o = 160V_o - 20V_o^2
+    \]
+    Agrupando términos:
+    \[
+    20V_o^2 - 210V_o + 400 = 0 \implies 2V_o^2 - 21V_o + 40 = 0
+    \]
+    Resolviendo la ecuación de segundo grado:
+    \[
+    V_o = \frac{21 \pm \sqrt{441 - 320}}{4} = \frac{21 \pm \sqrt{121}}{4} = \frac{21 \pm 11}{4} \implies \begin{cases} V_{o1} = \dfrac{10}{4} = \SI{2.5}{\V} \\[6pt] V_{o2} = \dfrac{32}{4} = \SI{8.0}{\V} \end{cases}
+    \]
+    Descartamos la raíz $V_{o2} = \SI{8.0}{\V}$ puesto que en no saturación debe verificarse $0 \leq V_o < V_{GS,2} - V_T = \SI{4}{\V}$. Por tanto, el voltaje de salida es:
+    \[
+    V_o = \SI{2.5}{\V} \quad (\text{con } I_D = \SI{275}{\uA})
+    \]
+\end{itemize}
+
+\begin{center}
+    \includegraphics[width=0.65\textwidth]{imagenes/tema5-2/T5-2_P16_recta.png}
+\end{center}
+
+\begin{center}
+    \includegraphics[width=0.65\textwidth]{imagenes/tema5-2/T5-2_P16_d.png}
+    \captionof{figure}{Característica de transferencia $V_o$ frente a $V_i$ del inversor NMOS con resistencia de carga $R_D = \SI{20}{\kilo \ohm}$.}
+    \label{fig:t5_2_p16_d}
+\end{center}
+
+\textbf{Cuestiones finales de análisis y comparación}
+
+\begin{enumerate}
+    \item \textbf{¿Por qué el nivel lógico alto de salida ($V_{OH}$) alcanza los $\SI{8}{\V}$ con carga resistiva pero queda limitado a $\SI{6}{\V}$ con carga activa $T_1$?}
+    
+    Con carga resistiva, cuando $T_2$ está en corte ($I_{D2} = 0$) no existe caída de tensión en $R_D$, por lo que $V_{OH} = V_{DD} = \SI{8}{\V}$. En cambio, al utilizar un transistor NMOS de enriquecimiento $T_1$ conectado como diodo ($V_{G1} = V_{DD}$), la tensión puerta-fuente de $T_1$ disminuye a medida que sube la salida ($V_{GS,1} = V_{DD} - V_o$). Cuando $V_o$ alcanza $V_{DD} - V_T = \SI{6}{\V}$, la tensión $V_{GS,1}$ cae hasta $V_T = \SI{2}{\V}$ y el canal conductor de $T_1$ desaparece, impidiendo que la salida continúe cargándose hacia $V_{DD}$. Este fenómeno se denomina \textit{degradación del nivel alto por tensión umbral}.
+
+    \item \textbf{¿Por qué en el tramo en que ambos transistores operan en saturación la característica de transferencia $V_o(V_i)$ es estrictamente lineal con ganancia constante?}
+    
+    Cuando $T_1$ y $T_2$ conducen simultáneamente en saturación (en este circuito, para $\SI{2}{\V} < V_i \leq \SI{5}{\V}$), igualar sus corrientes cuadráticas cancela la dependencia no lineal:
+    \[
+    \frac{\beta_1}{2}(V_{GS,1} - V_T)^2 = \frac{\beta_2}{2}(V_{GS,2} - V_T)^2 \implies V_{DD} - V_o - V_T = \sqrt{\frac{\beta_2}{\beta_1}}(V_i - V_T)
+    \]
+    Como ambos transistores son idénticos ($\beta_1 = \beta_2$), se obtiene la relación lineal $V_o = V_{DD} - V_i = 8 - V_i$, cuya pendiente (ganancia diferencial de pequeña señal) es constante e igual a $A_v = \frac{dV_o}{dV_i} = -\sqrt{\frac{\beta_2}{\beta_1}} = -1$.
+    
+\begin{center}
+    \includegraphics[width=0.5\textwidth]{imagenes/tema5-2/T5-2_P16_comparacion.png}
+\end{center}
+
+    \item \textbf{¿Por qué en microelectrónica integrada se emplea el transistor de carga $T_1$ frente a la resistencia $R_D$, y qué inconveniente energético comparten ambos inversores?}
+    
+    En circuitos integrados MOS, fabricar una resistencia difusa o de polisilicio de $\SI{20}{\kilo \ohm}$ ocupa un área de silicio decenas de veces superior a la de un transistor MOSFET mínimo, reduciendo drásticamente la densidad de integración. No obstante, ambos diseños NMOS comparten un inconveniente fundamental: cuando la entrada está a nivel lógico alto ($V_i = \SI{6}{\V}$), existe un camino conductor continuo entre $V_{DD}$ y masa por el que circula una corriente estacionaria ($I_D \approx \SI{265.8}{\uA}$ con carga activa y $\SI{275}{\uA}$ con carga resistiva), generando una disipación de potencia estática permanente ($P_{\text{est}} = V_{DD} I_D \approx \SI{2.13}{\mW}$ y $\SI{2.20}{\mW}$, respectivamente). Este problema se resuelve sustituyendo el transistor superior por un \textbf{PMOS complementario} (tecnología \textbf{CMOS}), logrando así potencia estática nula y salida completa de rail a rail ($\SI{0}{\V}$ a $\SI{8}{\V}$).
+\end{enumerate}
+
+\begin{center}
+    \includegraphics[width=0.5\textwidth]{imagenes/tema5-2/T5-2_P16_potencia.png}
+\end{center}
+\end{problema}
 
 
 
